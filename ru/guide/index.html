@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Руководство Artёmio</title>
+  <meta name="description" content="ИИ-помощник с открытым исходным кодом для работы с экраном, речью и документами. Artёmio расшифровывает разговоры в реальном времени и отвечает на вопросы по скриншотам, коду и файлам проекта. Работает с Codex, Claude Code и локальными моделями.">
+  <meta name="theme-color" content="#fafaff">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://avslyv.github.io/getartemio/ru/guide/">
+  <meta property="og:title" content="Руководство Artёmio">
+  <meta property="og:description" content="ИИ-помощник с открытым исходным кодом для работы с экраном, речью и документами. Artёmio расшифровывает разговоры в реальном времени и отвечает на вопросы по скриншотам, коду и файлам проекта. Работает с Codex, Claude Code и локальными моделями.">
+  <meta property="og:image" content="https://avslyv.github.io/getartemio/assets/media/banner-ru.png">
+  <link rel="canonical" href="https://avslyv.github.io/getartemio/ru/guide/">
+  <link rel="alternate" hreflang="en" href="https://avslyv.github.io/getartemio/guide/">
+  <link rel="alternate" hreflang="ru" href="https://avslyv.github.io/getartemio/ru/guide/">
+  <link rel="icon" type="image/png" href="../../assets/artemio.png">
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css?v=865d5bd97f17">
+  <link rel="stylesheet" href="../../guide.css?v=01d7d4d79e3b">
+  <script defer src="../../site.js?v=1b16440f77ae"></script>
+</head>
+<body id="top" class="guide">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../"><img width="46" height="46" src="../../assets/artemio.png" alt="">Artёmio</a>
+      <nav id="navigation" aria-label="Основное меню">
+        <a href="../#features">Возможности</a>
+        <a href="../#demos">Демо</a>
+        <a href="../#models">Модели</a>
+        <a href="../#start">Быстрый старт</a>
+        <a class="button small" href="../">Главная <svg class="icon icon-external" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </nav>
+      <div class="tools">
+        <div class="locale" role="group" aria-label="Язык">
+          <a lang="en" hreflang="en" aria-label="English" href="../../guide/" data-switch>EN</a><a lang="ru" hreflang="ru" aria-label="Русский" aria-current="page" href="#top">RU</a>
+        </div>
+        <a class="button small" href="../">Главная <svg class="icon icon-external" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <button type="button" class="menu" aria-label="Меню" aria-controls="navigation" aria-expanded="false"><svg class="icon icon-menu" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg class="icon icon-close" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap guide-shell">
+    <aside>
+      <a class="home-link" href="../">← На главную</a>
+      <details class="contents" open>
+        <summary>Содержание</summary>
+        <nav aria-label="Содержание"><a class="level-2" href="#where-artёmio-can-help">Где пригодится Artёmio</a>
+<a class="level-2" href="#how-artёmio-helps-during-a-technical-interview">Как Artёmio помогает на техническом собеседовании</a>
+<a class="level-2" href="#demos">Примеры</a>
+<a class="level-2" href="#quick-start">Быстрый старт</a>
+<a class="level-3" href="#project-meetings">Работа со встречами проекта</a>
+<a class="level-2" href="#how-it-compares">Сравнение с аналогами</a>
+<a class="level-2" href="#languages">Языки</a>
+<a class="level-3" href="#speech-model-downloads">Загрузка речевых моделей</a>
+<a class="level-2" href="#what-it-does">Возможности</a>
+<a class="level-3" href="#built-in-modes">Встроенные режимы</a>
+<a class="level-2" href="#windows">Windows</a>
+<a class="level-2" href="#linux">Linux</a>
+<a class="level-2" href="#macos-requirements">Требования для macOS</a>
+<a class="level-2" href="#build-and-run">Сборка и запуск на macOS</a>
+<a class="level-3" href="#permissions-and-signing">Разрешения и подпись</a>
+<a class="level-2" href="#connect-models">Подключение моделей</a>
+<a class="level-3" href="#antigravity-profiles">Профили Antigravity</a>
+<a class="level-2" href="#controls">Управление</a>
+<a class="level-2" href="#limits">Ограничения</a>
+<a class="level-2" href="#data-and-account-usage">Данные и аккаунты</a>
+<a class="level-2" href="#tech-stack">Технологии</a>
+<a class="level-2" href="#development-and-tests">Разработка и тесты</a>
+<a class="level-3" href="#repository-layout">Структура репозитория</a>
+<a class="level-3" href="#interface-translations">Перевод интерфейса</a>
+<a class="level-2" href="#licensing">Лицензирование</a>
+<a class="level-2" href="#acknowledgements-and-third-party-notices">Благодарности и сторонние компоненты</a>
+<a class="level-2" href="#signed-builds-and-updates-for-artёmio">Подписанные сборки и обновления Artёmio</a>
+<a class="level-3" href="#how-updates-work">Как работает обновление</a>
+<a class="level-3" href="#licensing-and-source-code">Права и исходный код</a>
+<a class="level-3" href="#preparing-a-release">Подготовка выпуска</a>
+<a class="level-3" href="#publishing-and-testing-a-release">Публикация и проверка</a>
+<a class="level-2" href="#artёmio-prompts">Промпты Artёmio</a>
+<a class="level-3" href="#editing-a-built-in-prompt">Как изменить встроенную инструкцию</a>
+<a class="level-3" href="#catalog-structure">Как устроен каталог</a>
+<a class="level-3" href="#how-artёmio-saves-custom-prompts">Как сохраняются пользовательские тексты</a></nav>
+      </details>
+    </aside>
+    <div class="guide-column">
+      <h1>Руководство Artёmio</h1>
+      <search>
+        <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input aria-label="Поиск по руководству" placeholder="Поиск по руководству…" type="search" autocomplete="off">
+        <div class="results" hidden></div>
+      </search>
+      <article class="prose"><p class="guide-banner">
+  <a href="../"><img loading="lazy" src="../../assets/media/banner-ru.png" alt="Уже платите за Codex или Claude Code? Получайте подсказки ИИ на встречах и собеседованиях без доплаты за Artёmio."></a>
+</p>
+
+
+<p class="guide-badges"><a data-badge="https://flat.badgen.net/github/release/avslyv/artemio/latest?color=3781f7" href="https://github.com/avslyv/artemio/releases/latest">Последний релиз</a><a data-badge="https://flat.badgen.net/github/assets-dl/avslyv/artemio/total?label=downloads&color=ec7030" href="https://github.com/avslyv/artemio/releases">Загрузки файлов релизов</a><a data-badge="https://flat.badgen.net/badge/CI/tests/2da44e?icon=github" href="https://github.com/avslyv/artemio/actions?query=workflow%3ATests+branch%3Amain">Запуски тестов CI в ветке main</a><a href="#licensing"><img loading="lazy" src="../../assets/badges/agpl.svg" alt="Artёmio · AGPL-3.0-only"></a><a href="#quick-start"><img loading="lazy" src="../../assets/badges/platforms.svg" alt="Поддерживаемые платформы · macOS, Windows, Linux"></a><a href="https://www.electronjs.org/"><img loading="lazy" src="../../assets/badges/built-with-electron.svg" alt="Создано на Electron 45"></a><br><a data-badge="https://flat.badgen.net/github/stars/avslyv/artemio?icon=github&color=d8b800" href="https://github.com/avslyv/artemio">Звёзды на GitHub</a><a data-badge="https://flat.badgen.net/badge/discussions/ask%20or%20share/8957e5?icon=github" href="https://github.com/avslyv/artemio/issues">Задать вопрос или поделиться идеей в GitHub Issues</a></p>
+<p class="guide-intro">
+  <strong>ИИ-помощник с открытым исходным кодом для работы с экраном, речью и документами.</strong><br>
+  Artёmio расшифровывает разговоры в реальном времени и отвечает на вопросы по скриншотам, коду и файлам проекта.<br>
+  Работает с Codex, Claude&#160;Code и локальными&#160;моделями.
+</p>
+<nav aria-label="Ссылки проекта" class="guide-links"><a href="../">Сайт</a><a href="https://github.com/avslyv/artemio/releases/latest">Скачать</a><a aria-current="page" href="#top">Документация</a><a href="../#start">Инструкции</a><a href="https://github.com/avslyv/artemio/releases">История версий</a><a href="https://github.com/avslyv/artemio/issues/new">Сообщить об ошибке</a></nav><p><strong>«А как это работает у нас в проекте?»</strong> Задайте вопрос голосом или текстом. Artёmio учтёт последние реплики на созвоне, материалы проекта и приложенный скриншот. Подсказка появится прямо поверх редактора кода или окна встречи.</p>
+<p><img loading="lazy" src="../../assets/icons/chat.svg" alt="">&#160;<strong>Продолжайте свои чаты.</strong> Если вы уже вошли в Codex или Claude Code через CLI, откройте нужный чат прямо в Artёmio. Действуют лимиты вашего тарифа.</p>
+<p><img loading="lazy" src="../../assets/icons/project.svg" alt="">&#160;<strong>Подключите свой проект.</strong> Добавьте в чат Codex одну или несколько папок с кодом и попросите ИИ разобрать нужный модуль. Нажмите <strong>Live</strong>, чтобы обсудить решение голосом.</p>
+<p><img loading="lazy" src="../../assets/icons/models.svg" alt="">&#160;<strong>Выбирайте, где работает ИИ.</strong> Запустите модель локально через <strong>Ollama</strong> или <strong>LM Studio</strong> либо <a href="#connect-models">подключите свой API</a>, совместимый с OpenAI.</p>
+<p><img loading="lazy" src="../../assets/icons/settings.svg" alt="">&#160;<strong>Настройте Artёmio под себя.</strong> Создайте свой режим для ревью кода, настройте шаблон заметок для дейли или соберите свою версию приложения из исходного кода (<code>src/</code>).</p>
+<h2 id="where-artёmio-can-help">Где пригодится Artёmio</h2>
+<ul>
+<li><strong>На дейли.</strong> «Что делает наш модуль уведомлений, если почтовый сервис не отвечает?» Artёmio найдёт в коде проекта логику повторной отправки и подскажет, сколько попыток сделает модуль и с каким интервалом.</li>
+<li><strong>На собеседовании.</strong> «Как в Python отправить 100 запросов асинхронно, но не больше пяти одновременно?» Artёmio покажет, как ограничить конкурентность с помощью <code>asyncio.Semaphore(5)</code>, и объяснит, когда сможет стартовать шестой запрос.</li>
+<li><strong>В повседневной жизни.</strong> «На чём мы вчера остановились с ботом? Что успеем доделать за полчаса?» Откройте в Artёmio существующий чат проекта из Codex, нажмите <strong>Live</strong> и обсудите план своими словами. ИИ учтёт недавнюю переписку и ответит вслух.</li>
+</ul>
+<h2 id="how-artёmio-helps-during-a-technical-interview">Как Artёmio помогает на техническом собеседовании</h2>
+<p>Интервьюер показывает код на экране, а условие задачи объясняет вслух. Во время сеанса <a href="#controls">одним сочетанием клавиш</a> можно отправить в чат и снимок экрана, и расшифровку вопроса.</p>
+<div class="table-scroll"><table class="interview-table">
+
+<tbody><tr>
+    <td>
+      <img loading="lazy" src="../../assets/media/interview-coding.webp" alt="Функция fib на Python хранит два соседних числа Фибоначчи">
+      <p><strong>Лайвкодинг&#160;по&#160;скриншоту</strong></p>
+      <p>«Можно вычислить число Фибоначчи без рекурсии?»</p>
+      <p>Artёmio предложит заменить рекурсию циклом и объяснит, почему достаточно хранить два соседних числа. Время работы — O(n).</p>
+    </td>
+    <td>
+      <img loading="lazy" src="../../assets/media/interview-materials.webp" alt="Резюме, описание сервиса заказов и результаты нагрузочных тестов">
+      <p><strong>Пример&#160;из&#160;вашего&#160;опыта</strong></p>
+      <p>«Как вы ускорили оформление заказа?»</p>
+      <p>По резюме Artёmio напомнит, за какую часть API вы отвечали. В базе знаний найдёт замеры времени ответа до и после оптимизации.</p>
+    </td>
+    <td>
+      <img loading="lazy" src="../../assets/media/interview-architecture.webp" alt="Схема чата с выделенным путём от Chat API к Postgres, когда получатель не в сети">
+      <p><strong>System&#160;Design&#160;со&#160;схемой</strong></p>
+      <p>«Как доставить сообщение, если адресат не в сети?»</p>
+      <p>Artёmio построит схему чата с двумя сценариями. Выберите Offline, чтобы увидеть, где хранится сообщение до подключения адресата.</p>
+    </td>
+  </tr></tbody></table></div><h2 id="demos">Примеры</h2>
+<p><strong>От схемы до запроса SQL.</strong> Два покупателя одновременно хотят купить последний товар. Посмотрите на схеме Codex, куда уходит запрос при попадании в кэш и при промахе. Переключитесь на Claude Code и уточните в том же чате, как зарезервировать товар.</p>
+<p class="guide-demo">
+  <video loop playsinline muted preload="none" poster="../../assets/media/design.png" src="../../assets/media/system-design.mp4">Выбор пути на схеме Codex и ответ Claude Code о резервировании товара в том же чате</video>
+</p>
+<details>
+<summary><strong>От вопроса на встрече до списка задач</strong> · Показать второй пример</summary><p>Можно ли в пятницу пригласить 500 команд? По расшифровке и плану запуска Artёmio предлагает начать с 50. В чате можно проверить источник, а в разделе «Сеанс» составить заметки с исполнителями и сроками.</p>
+<p class="guide-demo">
+  <video loop playsinline muted preload="none" poster="../../assets/media/notes.png" src="../../assets/media/meeting.mp4">Вопрос на встрече, ссылка на фрагмент плана запуска в ответе и заметки рядом с расшифровкой</video>
+</p>
+</details><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Контекст проекта и база знаний</th>
+<th>Расшифровка и заметки</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img loading="lazy" src="../../assets/media/context.png" alt="Профиль проекта Atlas с выбранными материалами и справочными документами"></td>
+<td><img loading="lazy" src="../../assets/media/notes.png" alt="Реплики участников, решение и две задачи с исполнителями"></td>
+</tr>
+</tbody></table></div>
+<p class="demo-note">Время ответа в демо условное. На практике оно зависит от внешнего сервиса (API) или вашей локальной модели.</p>
+<h2 id="quick-start">Быстрый старт</h2>
+<ol>
+<li>Установите или соберите приложение для <a href="#macos-requirements">macOS</a>, <a href="#windows">Windows</a> или <a href="#linux">Linux</a>. При первом запуске выберите, разрешить ли доступ к микрофону и экрану. Нажмите <strong>Далее</strong>, чтобы выбрать сервис, или <strong>Пропустить</strong>, чтобы сразу перейти на главную. После завершения настройки по умолчанию загружается <strong>GigaAM v4</strong> (около 242 МБ).</li>
+<li>В разделе <strong>Панель управления → Настройки → Аккаунт</strong> <a href="#connect-models">подключите модель</a>. Для локальных ответов запустите Ollama или LM Studio на этом компьютере и выберите скачанную модель. Для снимков экрана нужна поддержка изображений.</li>
+<li>В разделе <strong>Главная</strong> выберите <strong>Новая встреча</strong> или <strong>Продолжить чат проекта</strong>. Выберите режим под вашу задачу, например <strong>Рабочая встреча</strong> или <strong>Переговоры</strong>. В плавающем окне рядом с режимом можно выбрать профиль с вашими материалами.</li>
+<li>Выберите <strong>Быстрые настройки → Проверить звук</strong>. С согласия участников нажмите <strong>Начать сеанс</strong>. Спросите, например, «Как вежливо предложить другой срок?» и нажмите <strong>Отправить</strong>. Ассистент учтёт последние реплики. При желании сохраните договорённости в разделе <strong>Сеанс → Составить заметки</strong>.</li>
+</ol>
+<p><strong>Перед отправкой в облако</strong> проверьте профиль и вложения. Даже при локальном распознавании речи сервис получает текст и вложения, вошедшие в запрос. При смене сервиса ему может передаваться и предыдущая переписка. <a href="#data-and-account-usage">Какие данные покидают устройство</a></p>
+<h3 id="project-meetings">Работа со встречами проекта</h3>
+<ul>
+<li>В <strong>Контекст → Словарь проекта</strong> выберите профиль и введите пары по одной на строку, например <code>постгрес = PostgreSQL</code>. Кнопка <strong>Проверить словарь</strong> показывает результат для пробной фразы до сохранения. После сохранения новые реплики исправляются локально. На Mac локальный Whisper также получает короткую подсказку с написанием терминов из профиля перед распознаванием. Под исправленным текстом можно раскрыть исходный вариант. Ранее сохранённые встречи остаются без изменений.</li>
+<li>Рядом с <strong>Начать сеанс</strong> нажмите на состояния микрофона и звука компьютера для проверки. Статус показывает результат последней проверки выбранных входов.</li>
+<li>В <strong>Быстрых настройках</strong> включите <strong>Предпросмотр перед отправкой</strong>. Проверьте получателя, текст, инструкции, историю, папки и изображения. Отмена сохраняет черновик. Для распознавания снимков и отправки извлечённого текста предусмотрены отдельные подтверждения. Настройка действует и для автоответов и заметок. GPT Live и онлайн-диктовка Codex передают звук отдельно. При включённом предпросмотре приложение пропускает уточнение поискового запроса через модель.</li>
+<li>Нажмите на название сервиса под ответом, например <strong>Codex</strong> или <strong>Claude Code</strong>. В окне <strong>Время ответа</strong> видно, через сколько секунд на экране появились первые слова и весь ответ. Если известно, когда закончилась последняя реплика в запросе, отсчёт идёт с этого момента. Иначе он начинается с отправки запроса. Время ожидания подтверждения не учитывается. Раскройте <strong>Когда Artёmio получил ответ</strong>, чтобы посмотреть, когда текст пришёл от модели. Если время показа неизвестно, эти данные видны сразу. Замеры хранятся локально.</li>
+<li>В <strong>История → Время до показа ответа</strong> собраны замеры для выбранных чатов. Таблица показывает число ответов, медиану и 95-й процентиль по моделям. Для автоответов отсчёт идёт с конца последней реплики, для ручных запросов — с отправки. Окно оценивает момент показа по двум последовательным кадрам интерфейса. В таблицу входят только ответы, для которых удалось измерить время показа и первых слов, и полного ответа.</li>
+<li>В разделе <strong>Сеанс</strong> разверните заметки и нажмите на время у решения, чтобы выделить исходную реплику. Нажмите <strong>Вернуться к заметке</strong>, чтобы продолжить чтение. Источник указывает модель. Для записей без ссылок приложение может предложить <strong>Похожую реплику</strong> по совпадению слов.</li>
+<li>По умолчанию поиск в <strong>Истории</strong> охватывает все чаты. Если профилей несколько, выберите нужный в списке <strong>Профиль контекста</strong>. Чтобы скрыть обычную переписку, отметьте <strong>Только чаты с расшифровкой или заметками</strong>. Слова запроса могут встречаться в разных частях одного чата. Нажмите на результат, чтобы открыть реплику, заметки или чат.</li>
+</ul>
+<h2 id="how-it-compares">Сравнение с аналогами</h2>
+<p>В Artёmio можно настроить подсказки под свою роль и цель встречи, подключить собственные материалы и выбрать, когда получать помощь. Для работы без интернета после загрузки моделей выберите локальное распознавание речи и локальную модель в Ollama или LM Studio.</p>
+<details>
+<summary>Сравнить платформы, локальные модели и подключения</summary><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Приложение</th>
+<th>ОС</th>
+<th>Встроенная локальная расшифровка</th>
+<th>Локальные ответы</th>
+<th>Продолжение чата Codex или Claude Code</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Artёmio</strong></td>
+<td><strong>macOS, Windows, Linux</strong></td>
+<td><strong><img loading="lazy" src="../../assets/icons/transcription.svg" alt="">&#160;GigaAM, Whisper, Parakeet</strong></td>
+<td><strong><img loading="lazy" src="../../assets/icons/models.svg" alt="">&#160;Ollama, LM Studio, свой API</strong></td>
+<td><strong><img loading="lazy" src="../../assets/icons/chat.svg" alt="">&#160;Оба сервиса, по списку или ID</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/sohzm/cheating-daddy#readme">Cheating Daddy</a></td>
+<td>macOS, Windows¹</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://docs.screenpipe.com/getting-started">Screenpipe</a></td>
+<td>macOS, Windows, Linux</td>
+<td><a href="https://docs.screenpipe.com/private-meeting-notes">Whisper</a></td>
+<td><a href="https://docs.screenpipe.com/local-or-cloud-ai">Ollama</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://pluely.com/">Pluely</a></td>
+<td>macOS, Windows, Linux</td>
+<td>—</td>
+<td><a href="https://docs.pluely.com/docs/settings/connect-a-cli">Ollama</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PSYEONE/interviewr-ai#readme">Interviewr AI</a></td>
+<td>Linux</td>
+<td>whisper.cpp</td>
+<td>Ollama</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pyk-boo/ai-interview-helper#readme">AI Interview Helper</a></td>
+<td>Windows, macOS из исходников</td>
+<td>—</td>
+<td>Ollama</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://cluely.com/download">Cluely</a></td>
+<td>macOS, Windows</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.finalroundai.com/download">Final Round AI</a></td>
+<td>macOS, Windows</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.lockedinai.com/">LockedIn AI</a></td>
+<td>macOS, Windows</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.interviewcoder.co/comparison">Interview Coder</a></td>
+<td>macOS, Windows</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<p>Проверено по публичной документации 15 декабря 2026 года. <strong>Прочерк</strong> означает, что в источниках по ссылкам не удалось подтвердить этот сценарий. Возможности зависят от версии и тарифа. ¹ У Cheating Daddy есть и экспериментальная сборка для Linux с записью только с микрофона.</p>
+<p>В Artёmio подключение Codex и Claude Code через CLI бесплатно. У провайдеров действуют свои лимиты и тарифы на API. В <a href="https://docs.pluely.com/docs/settings/connect-a-cli">Pluely для подключения CLI нужна платная лицензия</a>. У <a href="https://github.com/sohzm/cheating-daddy#readme">Cheating Daddy</a> есть бесплатный вариант со своим ключом Gemini или Groq.</p>
+<p><a href="https://docs.screenpipe.com/connect-your-assistant">Screenpipe</a> и <a href="https://www.lockedinai.com/mcp">LockedIn AI</a> дают внешним помощникам доступ к своим данным через MCP. В последнем столбце отмечена возможность выбрать существующий чат CLI и продолжить его в самом приложении.</p>
+</details><h2 id="languages">Языки</h2>
+<p>Откройте <strong>Панель управления → Настройки → Основные</strong>. В разделе <strong>Интерфейс</strong> независимо выбираются язык меню и язык ответов. В разделе <strong>Звук → Распознавание речи</strong> выбирается модель расшифровки.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Возможность</th>
+<th>Языки и доступность</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Интерфейс и встроенные инструкции</td>
+<td>Русский, английский</td>
+</tr>
+<tr>
+<td>Возможные переводы интерфейса</td>
+<td>Испанский, французский, немецкий и португальский. Список предварительный, порядок и сроки пока не определены. <a href="#interface-translations">Как добавить перевод</a></td>
+</tr>
+<tr>
+<td>Ответы модели</td>
+<td>Автоматически, как в интерфейсе, русский, английский, французский, испанский, немецкий, итальянский, португальский. Качество зависит от модели.</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/ai-babai/gigaam-v4-onnx">GigaAM v4</a> · по умолчанию</td>
+<td>Русский и английский</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/openai/whisper-large-v3-turbo">Whisper large-v3-turbo</a></td>
+<td>Автоопределение языка. В карточке модели указано 99 языков. Вручную можно выбрать русский или английский.</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">NVIDIA Parakeet TDT 0.6B v3</a></td>
+<td>Автоопределение 25 европейских языков, включая русский и английский</td>
+</tr>
+<tr>
+<td>Распознавание текста документов (OCR)</td>
+<td>Русский и английский</td>
+</tr>
+</tbody></table></div>
+<h3 id="speech-model-downloads">Загрузка речевых моделей</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Локальная модель</th>
+<th>macOS на Apple Silicon</th>
+<th>Windows и Linux</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GigaAM v4</td>
+<td>242 МБ · процессор</td>
+<td>242 МБ · процессор</td>
+</tr>
+<tr>
+<td>Whisper large-v3-turbo</td>
+<td>1,6 ГБ · MLX</td>
+<td>1,04 ГБ · процессор</td>
+</tr>
+<tr>
+<td>Parakeet TDT v3</td>
+<td>2,51 ГБ · MLX</td>
+<td>670 МБ · процессор</td>
+</tr>
+</tbody></table></div>
+<p>Указан примерный объём первой загрузки. Если выбранной модели ещё нет, Artёmio скачает её, покажет ход загрузки и предложит повторить попытку при сбое. На процессоре модели работают через sherpa-onnx. Перед сменой модели или языка приостановите запись и дождитесь завершения расшифровки. Файлы и версии моделей (<code>src/speech/speech-model.cjs</code>)</p>
+<p><strong>Диктовка Codex</strong> — экспериментальный онлайн-режим. Artёmio использует вход через Codex и отправляет фрагменты речи в ChatGPT через недокументированный адрес <code>backend-api/transcribe</code>. При ошибке авторизации или распознавания до конца записи используется локальный Parakeet. Возможно, его потребуется скачать. При следующем запуске записи Artёmio снова попробует диктовку Codex.</p>
+<h2 id="what-it-does">Возможности</h2>
+<ul>
+<li><strong>Личные подсказки.</strong> Попросите объяснить реплику, подготовить короткий ответ или уточнить условия, которые предлагает собеседник. В инструкциях можно указать вашу роль, цель встречи и желаемый тон ответа.</li>
+<li><strong>Материалы встречи.</strong> Задайте вопрос о слайде на экране или найдите нужный пункт в документе. После встречи можно составить заметки по своему шаблону и вернуться к разговору в разделе <strong>История</strong>.</li>
+<li><strong>Голос.</strong> Записывайте звук микрофона и компьютера по отдельности, подавляйте эхо и включайте метки говорящих. На macOS можно озвучивать готовые ответы через выбранное устройство. Если в Codex доступен голосовой режим, для диалога с моделью есть <strong>GPT Live</strong>.</li>
+<li><strong>Плавающее окно.</strong> Меняйте прозрачность, размер текста, источник звука и экран для снимков. Режим конфиденциальности скрывает значки в Dock и строке меню macOS, а в Windows — кнопку на панели задач. Перед демонстрацией экрана проверьте <a href="#limits">ограничения защиты окна</a>.</li>
+<li><strong>Файлы.</strong> Прикрепляйте тексты, PDF, документы Office и OpenDocument, EPUB, сканы и изображения. <a href="#limits">Форматы и ограничения</a></li>
+</ul>
+<p>В разделе <strong>Панель управления → Режимы</strong> можно выбрать один из <strong>19 встроенных режимов</strong>, скопировать готовый вариант или создать свои инструкции и шаблон заметок.</p>
+<h3 id="built-in-modes">Встроенные режимы</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Для чего</th>
+<th>Режимы</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Общение</td>
+<td>Общий, Без дополнений</td>
+</tr>
+<tr>
+<td>Работа</td>
+<td>Рабочая встреча, Продажи, Подбор сотрудников, Переговоры, Разбор ошибки, Переводчик</td>
+</tr>
+<tr>
+<td>Собеседования</td>
+<td>Собеседование, Вопросы об опыте, Собеседование по программированию, Проектирование систем, Разбор кейса, Первый разговор с рекрутером</td>
+</tr>
+<tr>
+<td>Учёба и проверка знаний</td>
+<td>Лекция, Онлайн-тестирование, Экзамен, Тренировка к экзамену, Защита проекта</td>
+</tr>
+</tbody></table></div>
+<p>Режим <strong>«Без дополнений»</strong> отключает инструкции режима, пользовательский контекст и поиск по базе знаний. Уже отправленные материалы остаются в переписке. Если в чате Codex выбраны папки проекта, их пути по-прежнему передаются с запросом.</p>
+<h2 id="windows">Windows</h2>
+<p>Запустите <code>artemio-0.1.0-windows-x64-setup.exe</code>, чтобы установить Artёmio для своей учётной записи Windows и добавить его в меню «Пуск». Перед переустановкой или удалением закройте приложение через значок в области уведомлений. Для портативного запуска распакуйте ZIP для x64 или ARM64 и откройте <code>artemio.exe</code> из распакованной папки. Подпись зависит от <a href="#signed-builds-and-updates-for-artёmio">настроек выпуска</a>. Оба формата включают Electron, захват звука через WASAPI и среду выполнения ONNX для распознавания речи.</p>
+<ul>
+<li>После завершения мастера со стандартными настройками Artёmio скачивает GigaAM v4 в <code>%APPDATA%\Artёmio\models</code>. После переустановки или удаления программы кэш и история остаются в профиле Windows. <a href="#speech-model-downloads">Другие речевые модели</a></li>
+<li>Windows 10 и 11 поддерживают запись с микрофона и системный звук с устройства вывода по умолчанию. В Windows 11 также можно выбрать звук отдельного приложения в разделе <strong>Панель управления → Настройки → Основные → Звук</strong>. Если доступ к микрофону заблокирован, разрешите его для классических приложений в параметрах конфиденциальности Windows.</li>
+<li><a href="#connect-models">Подключите модель</a> в настройках или установите <a href="https://developers.openai.com/codex/auth">Codex CLI</a> либо <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> и войдите в аккаунт. Для CLI Artёmio ищет исполняемый файл Windows. Полный путь к <code>.exe</code> можно задать через <code>ARTEMIO_CODEX</code> или <code>ARTEMIO_CLAUDE</code>.</li>
+<li>Для импорта документов Office, OpenDocument, EPUB, сканов и PDF нужен Python 3 с лаунчером <code>py.exe</code>. Чтобы импортировать PDF, установите зависимость командой <code>py -3 -m pip install pypdf</code>.</li>
+<li>Для распознавания сканов установите Tesseract с английским и русским языковыми пакетами и добавьте <code>tesseract</code> в PATH. Для сканов PDF также нужен <code>pdftoppm</code> из Poppler в PATH.</li>
+</ul>
+<p>Для сборки установите Node.js 22.12 или новее, npm и .NET 9 SDK, затем выполните <code>npm ci</code>. Чтобы собрать установщик x64, добавьте <code>makensis</code> из NSIS в <code>PATH</code> и запустите <code>npm run build:windows:installer</code>. Портативный ZIP создаёт команда <code>npm run build:windows -- x64</code> или <code>npm run build:windows -- arm64</code>. Сборки появятся в <code>.build/windows</code>. Эти же команды можно запустить на macOS. Для разработки на Windows один раз выполните сборку под архитектуру своего ПК, чтобы получить модуль захвата звука. После этого запускайте <code>npm start</code>.</p>
+<h2 id="linux">Linux</h2>
+<p>В Debian, Ubuntu или Mint установите пакет командой <code>sudo apt install ./artemio_0.1.0_amd64.deb</code>. Для 64-битного ARM используйте пакет <code>arm64</code>. Запустите <strong>Artёmio</strong> из меню приложений. В других дистрибутивах с glibc распакуйте архив <code>tar.gz</code> для своей архитектуры и запустите <code>./artemio</code> из распакованной папки. Для портативной версии нужны системные библиотеки Electron и утилиты PulseAudio <code>pactl</code> и <code>parec</code>.</p>
+<ul>
+<li>По умолчанию Artёmio скачивает GigaAM v4 в <code>${XDG_CONFIG_HOME:-$HOME/.config}/Artёmio/models</code>. <a href="#speech-model-downloads">Другие речевые модели</a></li>
+<li>Приложение записывает выбранный микрофон и звук с устройства вывода по умолчанию через PulseAudio или службу <code>pipewire-pulse</code>. После смены устройства вывода запустите запись заново.</li>
+<li>Сочетания клавиш по умолчанию совпадают с Windows. В Wayland выбор экрана и глобальные сочетания зависят от окружения рабочего стола, а размещением окна управляет композитор. Окно может быть видно на снимках экрана и при демонстрации экрана. <a href="https://www.electronjs.org/blog/tech-talk-wayland">Документация Electron о Wayland</a></li>
+<li><a href="#connect-models">Подключите модель</a> в настройках или установите Codex CLI либо Claude Code и войдите в аккаунт. Для импорта документов Office, OpenDocument, EPUB, сканов и PDF нужен <code>python3</code>, а для PDF дополнительно нужен пакет <code>pypdf</code>.</li>
+<li>Для распознавания сканов установите Tesseract с английским и русским языковыми пакетами, а для сканов PDF — также Poppler. В Debian и Ubuntu это пакеты <code>tesseract-ocr</code>, <code>tesseract-ocr-eng</code>, <code>tesseract-ocr-rus</code> и <code>poppler-utils</code>.</li>
+</ul>
+<p>Для сборки установите Node.js 22.12 или новее и выполните <code>npm ci</code>. Затем запустите <code>npm run build:linux -- x64</code> или <code>npm run build:linux -- arm64</code>. Чтобы также собрать пакет Debian, добавьте <code>--deb</code> на машине с <code>dpkg-deb</code>. Сборки появятся в <code>.build/linux</code>. Для разработки в Linux установите утилиты PulseAudio и запустите <code>npm start</code>.</p>
+<h2 id="macos-requirements">Требования для macOS</h2>
+<ul>
+<li>Mac с Apple Silicon и macOS 15 или новее.</li>
+<li>Для сборки из исходников нужны Node.js 22.12 или новее, npm, автономная сборка CPython 3.12 и инструменты командной строки Xcode (<code>xcode-select --install</code>).</li>
+<li>Хотя бы один сервис для ответов. Можно <a href="#connect-models">подключить локальный сервер или облачный API</a> либо использовать одно из этих подключений через CLI.<ul>
+<li><a href="https://developers.openai.com/codex/auth">Codex</a> с выполненным входом в настольном приложении или отдельном Codex CLI на этом Mac.</li>
+<li><a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> с выполненным входом или настроенным провайдером API.</li>
+<li><a href="https://antigravity.google/docs/cli/getting-started/">Antigravity CLI</a> с аккаунтом Google в выбранном профиле CLI.</li>
+</ul>
+</li>
+<li>Интернет для облачных сервисов и первой загрузки локальной модели распознавания речи.</li>
+</ul>
+<h2 id="build-and-run">Сборка и запуск на macOS</h2>
+<p>Для обновления закройте Artёmio и выполните <code>make install</code>, затем <code>make run</code>. Установщик обновляет существующую копию в <code>/Applications</code> или <code>~/Applications</code> и сохраняет символическую ссылку между ними. При первой установке используется <code>~/Applications</code>. В приложение входят Python, библиотеки и скрипты. Для запуска папка с исходниками не нужна.</p>
+<p>Для первой сборки создайте окружение с автономным интерпретатором, например командой <code>uv venv --python 3.12 --managed-python --seed .venv</code>. Выполните <code>make</code>, чтобы увидеть список команд. <code>make setup</code> устанавливает зависимости из файлов блокировки и готовит локальную подпись. <code>make build</code> создаёт подписанный пакет в <code>.build/package</code> без установки. <code>make dev</code> запускает приложение из исходников с отдельными данными. <code>make dev-ui</code> открывает пример переписки. <code>make check</code> запускает линтеры и офлайн-тесты.</p>
+<p>Для ручной сборки на macOS установите зависимости JavaScript и Python из корня проекта.</p>
+<pre><code class="language-sh">npm ci
+uv venv --python 3.12 --managed-python --seed .venv
+.venv/bin/python -m pip install -r requirements.lock
+</code></pre>
+<p>Подготовьте локальный сертификат подписи и запустите офлайн-проверки.</p>
+<pre><code class="language-sh">node scripts/signing.cjs --setup
+npm test
+npm run test:native
+</code></pre>
+<p>Закройте Artёmio перед следующим шагом. Сборка компилирует модуль захвата на Swift, упаковывает Electron-приложение для ARM64 и устанавливает его.</p>
+<pre><code class="language-sh">npm run build
+make run
+</code></pre>
+<p>После сборки модуля захвата вы также можете запустить версию для разработки командой <code>npm start</code>. macOS может отдельно запросить для неё разрешения.</p>
+<p>По умолчанию GigaAM v4 работает на процессоре. Whisper и Parakeet используют MLX и могут брать подходящие версии из кэша Hugging Face. Новые файлы сохраняются в <code>~/Library/Application Support/Artёmio/models</code>. Локальная модель загружается в память при запуске записи и выгружается через 45 минут бездействия, когда расшифровка завершена. <a href="#speech-model-downloads">Размеры загрузок</a></p>
+<h3 id="permissions-and-signing">Разрешения и подпись</h3>
+<p>Разрешите доступ к микрофону, когда macOS запросит его. Для снимков экрана и записи звука компьютера включите Artёmio в разделе <strong>Системные настройки → Конфиденциальность и безопасность → Запись экрана и системного аудио</strong>. Если система попросит, перезапустите приложение. Для звука компьютера Artёmio использует Core Audio process taps, а для микрофона — отдельную сессию AVFoundation. При записи звука система может показывать индикаторы записи.</p>
+<p>При первой установке создаётся сертификат <code>Artёmio Personal Signing</code> в отдельной локальной связке ключей. Сохраняйте папку <code>~/Library/Application Support/Artёmio Signing/</code> целиком. Если сертификат хранится в другой папке, перед настройкой, тестами и сборкой укажите в <code>ARTEMIO_SIGNING_DIR</code> путь к папке с файлом <code>identity.json</code>.</p>
+<p>При личной сборке и установке <code>codesign</code> проверяет новую версию Artёmio и модуль захвата по требованиям подписи установленной копии. Если сертификат или идентификатор изменился, обновление останавливается до замены приложения. Если файлы подписи потеряны, <code>make setup</code> при наличии установленной копии остановится. Восстановите папку подписи из резервной копии и повторите сборку.</p>
+<p>По умолчанию сборка подписывается личным сертификатом. Для распространения доступны <a href="#signed-builds-and-updates-for-artёmio">Developer ID, нотариализация и канал обновлений</a>.</p>
+<p><strong>Микрофон через браузер (экспериментально, macOS).</strong> Сначала скачайте GigaAM v4 с обычным микрофоном. В разделе <strong>Основные → Звук</strong> выберите поддерживаемый браузер на Chromium и нажмите <strong>Настроить расширение браузера…</strong>. Разрешите расширению Artёmio Microphone доступ к микрофону в браузере. Для записи через браузер нужна уже загруженная модель GigaAM. Если браузер был открыт при обновлении Artёmio, полностью закройте и снова запустите его, чтобы расширение подключилось через обновлённый вспомогательный процесс.</p>
+<h2 id="connect-models">Подключение моделей</h2>
+<p>Откройте <strong>Панель управления → Настройки → Аккаунт</strong> или выберите <strong>Настройки подключения…</strong> в меню сервисов. В настройках доступны все десять вариантов. Для подключения по API заполните нужные поля, нажмите <strong>Сохранить и подключиться</strong> и выберите модель. Если API-сервер не показывает модель в списке, введите её точный ID в настройках подключения.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Сервис</th>
+<th>Настройка</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LM Studio</td>
+<td>Запустите сервер API в LM Studio. Стандартный адрес — <code>http://localhost:1234/v1</code>. Введите токен, если на сервере включена авторизация.</td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>Запустите Ollama и установите модель для чата. Стандартный адрес — <code>http://localhost:11434/v1</code>.</td>
+</tr>
+<tr>
+<td>OpenAI API</td>
+<td>Введите ключ OpenAI API. Artёmio обращается к официальному адресу <code>https://api.openai.com/v1</code>.</td>
+</tr>
+<tr>
+<td>Google Gemini</td>
+<td>Введите ключ Google Gemini API.</td>
+</tr>
+<tr>
+<td>OpenRouter, Anthropic API</td>
+<td>Введите ключ выбранного сервиса. Для Anthropic API используется ключ Claude Platform.</td>
+</tr>
+<tr>
+<td>Свой API-сервер</td>
+<td>Укажите адрес сервера с API, совместимым с OpenAI, например <code>http://localhost:8000/v1</code>, и ключ, если сервер его требует. Сервер должен поддерживать Chat Completions.</td>
+</tr>
+<tr>
+<td>Codex, Claude Code, Antigravity</td>
+<td>Выберите профиль и войдите через настольное приложение или CLI сервиса. Artёmio подключается через локальный CLI.</td>
+</tr>
+</tbody></table></div>
+<p>Для получения списка моделей, работы с историей сеансов и части текстовых запросов Artёmio также использует Claude Agent SDK. Подписка на Claude Code не гарантирует доступ ко всем функциям SDK. Требования к API-ключу и облачным провайдерам приведены в <a href="https://code.claude.com/docs/en/legal-and-compliance">условиях Anthropic</a>.</p>
+<p>Чаты по API сохраняются в локальной истории Artёmio. Откройте чат снова, чтобы продолжить переписку на выбранной модели. Для Codex, Claude Code и Antigravity CLI также можно открыть чат, сохранённый на стороне сервиса. Все подключения принимают текст и расшифровку речи. Для снимков экрана нужна модель с поддержкой изображений.</p>
+<p>Для внешних серверов API нужен HTTPS. На этом компьютере HTTP работает без подтверждения через <code>localhost</code>, <code>127.0.0.0/8</code> и <code>[::1]</code>.</p>
+<p>Для сервера в локальной сети введите его частный IP-адрес, например <code>http://192.168.1.20:11434/v1</code>. Нажмите <strong>Сохранить и подключиться</strong>, проверьте адрес в предупреждении и выберите <strong>Разрешить HTTP</strong>, только если доверяете сети. Ключ API, сообщения и изображения передаются без шифрования. Artёmio запоминает разрешение для этого провайдера и адреса. При смене IP, порта или пути потребуется новое подтверждение.</p>
+<p>Поддерживаются частные адреса IPv4 (<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>) и IPv6 (<code>fc00::/7</code>). Для доменных имён, кроме <code>localhost</code>, используйте HTTPS.</p>
+<p>Artёmio хранит ключи отдельно от истории и использует шифрование ОС, если оно доступно. Без защищённого хранилища ключ действует до выхода из приложения. Его можно заменить или удалить в настройках. При смене адреса API старый ключ удаляется, если вы не указали новый.</p>
+<p><strong>Продолжение чатов Codex, Claude Code и Antigravity.</strong> На странице <strong>Панель управления → Главная</strong> выберите сервис и профиль аккаунта, затем раскройте раздел продолжения чата. Выберите недавний чат и нажмите <strong>Открыть в Artёmio</strong>. Для Codex, Claude Code и Antigravity CLI также можно ввести полный ID вручную. Для Codex подходит и ссылка <code>codex://threads/…</code>. В плавающем окне видна переписка, отправленная через Artёmio.</p>
+<h3 id="antigravity-profiles">Профили Antigravity</h3>
+<ol>
+<li>Установите актуальную версию <a href="https://antigravity.google/docs/cli/getting-started/">Antigravity CLI</a>.</li>
+<li>Выберите <strong>Antigravity</strong> в разделе <strong>Настройки → Аккаунт</strong>. Режим <strong>Автоматически</strong> использует профиль CLI по умолчанию. Чтобы добавить другой профиль, нажмите <strong>Выбрать папку профиля…</strong> и укажите его папку данных Antigravity.</li>
+<li>Нажмите <strong>Открыть Antigravity</strong> или <strong>Войти в Antigravity через Терминал…</strong> и войдите в аккаунт Google. Artёmio проверит выбранный профиль при возврате из приложения или переподключится после успешного входа через Терминал.</li>
+<li>В разделе <strong>Панель управления → Главная</strong> раскройте <strong>Продолжить существующий чат Antigravity</strong>. Выберите чат Desktop или CLI из подключённого профиля и нажмите <strong>Открыть в Artёmio</strong>. Для чата CLI также можно ввести полный ID.</li>
+</ol>
+<p>Artёmio использует <code>agy acp</code> для ответов и возобновляет свои чаты Antigravity из истории в том же профиле. Переменная <code>ARTEMIO_ANTIGRAVITY</code> задаёт путь к CLI. Профиль по умолчанию выбирается из <code>ARTEMIO_ANTIGRAVITY_HOME</code>, затем <code>AGY_HOME</code>, затем <code>~/.gemini</code>. Для Google Gemini в тех же настройках есть отдельное подключение по ключу API.</p>
+<p>Чаты настольного приложения отображаются с пометкой <strong>Antigravity Desktop</strong>, если они сохранены локально в выбранном профиле. При первом открытии Artёmio импортирует чат и продолжает его контекст в локальной копии в папке <code>artemio-imports/</code> этого профиля. Копию можно снова открыть из истории Artёmio. Исходная переписка в Desktop сохраняется.</p>
+<h2 id="controls">Управление</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>macOS</th>
+<th>Windows / Linux</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Поиск по текущему чату</td>
+<td>⌘ + F</td>
+<td>Ctrl + F</td>
+</tr>
+<tr>
+<td>Отправить сообщение, вложения и новую речь</td>
+<td>⌘ + Enter</td>
+<td>Ctrl + Alt + Enter</td>
+</tr>
+<tr>
+<td>Прикрепить снимок экрана</td>
+<td>⌘ + Shift + Enter</td>
+<td>Ctrl + Alt + Shift + Enter</td>
+</tr>
+<tr>
+<td>Предыдущий / следующий ответ</td>
+<td>⌘ + ← / →</td>
+<td>Ctrl + Alt + ← / →</td>
+</tr>
+<tr>
+<td>Начать / завершить сеанс</td>
+<td>⌘ + Shift + S</td>
+<td>Ctrl + Alt + Shift + S</td>
+</tr>
+<tr>
+<td>Скрыть/показать все окна</td>
+<td>⌘ + Shift + H</td>
+<td>Ctrl + Alt + Shift + H</td>
+</tr>
+<tr>
+<td>Сделать снимок и отправить (быстрая отправка)</td>
+<td>Ctrl + Option + <code>\</code></td>
+<td>Ctrl + Alt + <code>\</code></td>
+</tr>
+<tr>
+<td>Начать запись / поставить на паузу</td>
+<td>Ctrl + Option + L</td>
+<td>Ctrl + Alt + L</td>
+</tr>
+<tr>
+<td>Новый чат</td>
+<td>Ctrl + Option + N</td>
+<td>Ctrl + Alt + N</td>
+</tr>
+<tr>
+<td>Включить / выключить распознавание текста на снимках</td>
+<td>Ctrl + Option + T</td>
+<td>Ctrl + Alt + T</td>
+</tr>
+<tr>
+<td>Показать / скрыть окно</td>
+<td>Ctrl + Option + Space</td>
+<td>Ctrl + Alt + Space</td>
+</tr>
+<tr>
+<td>Перейти к вводу сообщения</td>
+<td>Ctrl + Option + P</td>
+<td>Ctrl + Alt + P</td>
+</tr>
+<tr>
+<td>Сдвинуть окно (удерживайте клавиши для перемещения)</td>
+<td>⌘ + Shift + стрелка</td>
+<td>Ctrl + Alt + Shift + стрелка</td>
+</tr>
+<tr>
+<td>Прокрутить ответы в Artёmio</td>
+<td>⌘ + ↑ / ↓</td>
+<td>Ctrl + ↑ / ↓</td>
+</tr>
+<tr>
+<td>Отправить быстрый ответ в Artёmio</td>
+<td>от ⌘ + 1 до ⌘ + 9</td>
+<td>от Ctrl + 1 до Ctrl + 9</td>
+</tr>
+<tr>
+<td>Открыть панель управления в Artёmio</td>
+<td>⌘ + ,</td>
+<td>Ctrl + ,</td>
+</tr>
+<tr>
+<td>Повторно озвучить последний ответ</td>
+<td>Ctrl + Option + R</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<p>В разделе <strong>Панель управления → Настройки → Сочетания клавиш</strong> можно изменить клавиши и тексты быстрых ответов, прикрепить к каждому ответу изображения или документы. При обновлении Artёmio заменяет прежние стандартные сочетания, только если новые клавиши свободны. Кнопка <strong>Восстановить по умолчанию</strong> возвращает сочетания из таблицы.</p>
+<p>По умолчанию быстрые ответы работают, когда окно Artёmio в фокусе. Для прокрутки в macOS достаточно, чтобы плавающее окно было видно. В Windows и Linux сначала переключитесь в него. Быстрая отправка использует физическую клавишу обратной косой черты (<strong>à</strong> в раскладке Canadian–CSA).</p>
+<details>
+<summary><strong>Запись, метки говорящих и заметки</strong></summary><ul>
+<li><strong>Начать сеанс</strong> включает запись. Enter отправляет сообщение, вложения и новые реплики. Сочетание для отправки работает и в других приложениях. <strong>Завершить сеанс</strong> останавливает запись. В разделе <strong>Сеанс</strong> нажмите <strong>Составить заметки</strong> или <strong>Обновить заметки</strong>. Для автоматического обновления включите <strong>Настройки → Основные → Ответы → Составлять заметки в конце сеанса</strong>. По умолчанию эта функция выключена. При её включении сервис получает новые фрагменты расшифровки и готовые заметки.</li>
+<li>Перед сохранением заметок Artёmio проверяет, не попали ли в слова на кириллице буквы других алфавитов. Латиница в названиях и терминах допускается. Если по расшифровке нельзя восстановить слово, приложение может отправить тому же сервису один дополнительный запрос с подозрительными словами и короткими отрывками заметок. Предпросмотр запросов действует и на этом этапе. Если проверка не удалась, прежние заметки сохраняются.</li>
+<li>При запуске записи открывается раздел <strong>Сеанс</strong> с расшифровкой и заметками. Текст реплики можно выделить и скопировать. Кнопка <strong>?</strong> рядом с репликой открывает пояснение в отдельном окне поверх сеанса. Ответ под репликой остаётся на месте. Повторное нажатие <strong>?</strong> показывает сохранённое пояснение. Чтобы получить новое, нажмите <strong>Перегенерировать</strong> в этом окне.</li>
+<li><strong>Автоответы</strong> по умолчанию выключены. Включите их в <strong>Быстрых настройках</strong> или в разделе <strong>Панель управления → Настройки → Основные → Ответы</strong>. Artёmio ждёт расшифровки и паузы около двух секунд, подстраиваясь под темп разговора. Приложение может пропускать слова-паразиты и незаконченные реплики. Если кто-то снова заговорит, оно дождётся следующей паузы.</li>
+<li><strong>Подавление эха</strong> включено по умолчанию в разделе <strong>Основные → Звук</strong>. Artёmio использует захваченный звук компьютера, чтобы уменьшить его повтор в записи микрофона перед распознаванием речи. Для изменения настройки приостановите запись.</li>
+<li><strong>Разделение по говорящим</strong> включается в разделе <strong>Основные → Звук</strong> перед началом записи. В расшифровке звука компьютера появляются метки с номерами говорящих. При первом запуске скачается около 33 МБ для локальной модели. Пауза в том же чате сохраняет сопоставление голосов. После перезапуска приложения или смены чата знакомый голос может получить новый номер.</li>
+<li>На macOS включите <strong>«Озвучивать ответы»</strong> и выберите <strong>«Аудиовыход»</strong> в <strong>Быстрых настройках</strong> или разделе <strong>«Основные → Ответы»</strong>. Artёmio озвучивает готовые ответы локальным голосом macOS. Нажмите значок динамика под ответом, чтобы прослушать его снова, или <strong>Ctrl + Option + R</strong>, чтобы повторить последний ответ в текущем чате. Озвучивание прервётся, если отключится устройство или снова заговорит собеседник.</li>
+</ul>
+</details><details>
+<summary><strong>GPT Live и настройки голоса</strong></summary><ul>
+<li><strong>Разговор с GPT Live.</strong> Выберите Codex и нажмите <strong>Live</strong> рядом с полем ввода. Когда появится «Микрофон включён», говорите. GPT отвечает голосом, а обе реплики сохраняются в чате. Кнопка микрофона выключает и включает ваш звук. Нажмите <strong>Завершить Live</strong> или отправьте текст, чтобы продолжить переписку в той же ветке. При скрытии окна разговор завершается.</li>
+<li>Перед разговором откройте <strong>Быстрые настройки → Голос GPT Live</strong> и выберите голос. Если под списком написано «Голос изменится и в ChatGPT», выбор сохранится в подключённом аккаунте ChatGPT. В старых версиях Codex голос меняется только в Artёmio. Если разговор уже идёт, сначала завершите его.</li>
+<li><strong>Файлы во время Live.</strong> Прикрепите снимок или файлы, оставьте поле сообщения пустым и нажмите Enter. Разговор продолжится. Codex отдельным запросом описывает изображения и сокращает большие подборки документов. В Live поступает текст. Если вместе с файлами отправить текстовое сообщение, голосовой разговор завершится и откроется текстовый чат.</li>
+<li>Live ставит запись обычного сеанса на паузу и останавливает озвучивание. Для возврата к помощнику нажмите <strong>Возобновить запись</strong> или <strong>Начать сеанс</strong>. Настройки автоответов и озвучивания сохраняются.</li>
+<li>Для Live нужен доступ к голосовому режиму в Codex. Live использует системные микрофон и аудиовыход по умолчанию. Через WebRTC в OpenAI поступает звук микрофона. Для начала разговора Artёmio передаёт инструкции режима, включённый пользовательский контекст и недавние сообщения чата в пределах лимита Codex. Текст ранее отправленных документов может войти в этот контекст. Системный звук, снимки экрана, черновик, неотправленные вложения и неотправленная расшифровка автоматически в Live не передаются. Artёmio хранит текст реплик без аудиозаписи Live.</li>
+</ul>
+</details><details>
+<summary><strong>Снимки экрана, поиск файлов и вложения</strong></summary><ul>
+<li>Откройте <strong>Быстрые настройки</strong> в плавающем окне, чтобы выбрать микрофон и монитор для снимков, настроить прозрачность окна и размер текста, включить <strong>Пользовательский контекст</strong> или <strong>Базу знаний</strong> и открыть <strong>Управление контекстом…</strong>. Если отключить <strong>Прикреплять несколько снимков</strong>, во вложениях останутся последний снимок экрана и добавленные вручную файлы.</li>
+<li>Перетащите файлы в окно или вставьте снимок из буфера обмена в поле сообщения. Кнопка <strong>Прикрепить снимок экрана</strong> сделает новый снимок. Через скрепку можно выбрать несколько документов и изображений. Во время снимка окно временно скрывается.</li>
+<li>Введите <code>@</code> в поле сообщения, чтобы найти и прикрепить файл. Сначала Artёmio ищет в папке чата, а после двух символов — на компьютере. Сменить начальную папку можно через <strong>Выбрать папку…</strong>. Имена с пробелами заключайте в кавычки, например <code>@"План запуска"</code>. Выберите файл стрелками и нажмите Enter или щёлкните по нему. Файл добавится к следующему сообщению, в том числе в чатах по API.</li>
+<li>Выберите <strong>… → Быстрая отправка · снимок и речь</strong> или нажмите сочетание из таблицы, чтобы сделать снимок и сразу отправить запрос. Для текстовых вопросов без вложений можно включить <strong>Основные → Ответы → Прикладывать снимок экрана к текстовым вопросам</strong>. По умолчанию настройка выключена.</li>
+<li>Чтобы видеть состав запроса, включите <strong>Основные → Ответы → Показывать сведения о запросах под вопросами</strong>.</li>
+</ul>
+</details><details>
+<summary><strong>Смена модели, короткие ответы и повторные запросы</strong></summary><ul>
+<li>Нажмите название сервиса рядом с выбором модели, чтобы его сменить. Перед переключением дождитесь текущего ответа. Под готовым ответом указан сервис, который его прислал.</li>
+<li>Откройте <strong>Модель</strong> или раздел <strong>Панель управления → Настройки → Аккаунт</strong>, чтобы выбрать модель, глубину анализа и скорость ответа. Claude Code предоставляет список моделей и доступные для них параметры. Наведите указатель на подпись сервиса под ответом Claude Code, чтобы увидеть ID модели, который вернул CLI. Ускоренные ответы могут тратить больше лимита. Artёmio покажет, если Claude Code обработал запрос на стандартной скорости вместо запрошенной ускоренной.</li>
+<li>Нажмите <strong>Остановить ответ</strong>, чтобы прервать генерацию, или <strong>Пауза</strong>, чтобы приостановить запись в текущем сеансе. Стрелки под ответом открывают предыдущие ответы.</li>
+<li>Нажмите <strong>⚡</strong> внизу рядом с глазом и выберите <strong>Всегда отвечать кратко</strong> или <strong>Авто</strong>. По умолчанию короткие ответы выключены. Выбор сохраняется для всех чатов. <strong>Авто</strong> учитывает быстрые уточнения, смену говорящих, долгое ожидание первых слов и прямые просьбы ответить кратко. После паузы или при просьбе разобрать вопрос подробно возвращается обычная глубина анализа.</li>
+<li>Если модель ещё не начала отвечать, в меню <strong>⚡</strong> можно выбрать <strong>Остановить и запросить короткий ответ</strong>. Через 10 секунд ожидания вокруг молнии появится рамка. Команда повторно отправляет исходный вопрос и может потратить ещё часть лимита. Настройка для следующих сообщений сохраняется.</li>
+<li>Для короткого ответа Artёmio просит модель сразу дать суть и по возможности снижает глубину анализа на один запрос. Служебная инструкция скрыта из переписки. В подключённых чатах других приложений меняется только глубина, если модель позволяет её снизить. Тарифный режим Fast остаётся прежним. Поиск по базе знаний для короткого ответа идёт только по словам. Заметки, итоги, письма и проверка фактов сохраняют обычные настройки.</li>
+<li>Нажмите на миниатюру снимка, чтобы открыть его крупнее. Под любым готовым ответом есть кнопка копирования и меню <strong>··· → Повторить запрос</strong>. Старый запрос отправляется в конец чата, а для последнего запроса создаётся новая версия ответа.</li>
+</ul>
+</details><details>
+<summary><strong>Режимы, профили и поиск по документам</strong></summary><ul>
+<li>Откройте <strong>Режим</strong>, чтобы выбрать режим или включить <strong>Распознавать текст на снимках</strong>. В разделе <strong>Панель управления → Режимы</strong> можно менять инструкции и шаблон заметок, копировать текущий черновик или создать режим с нуля. Кнопка <strong>Восстановить по умолчанию</strong> возвращает выбранному встроенному режиму исходное название, инструкции и шаблон. Кнопка <strong>Сделать активным</strong> позволяет проверить копию в чате. В предпросмотре видны инструкции, собранные для чата Artёmio. В разделе <strong>Общие промпты</strong> можно отредактировать базовые инструкции и промпт для распознавания снимков.</li>
+<li>Откройте <strong>Панель управления → Контекст</strong>, чтобы настроить пользовательский контекст и базу знаний каждого профиля. Ранее добавленные материалы и новые чаты по умолчанию используют профиль <strong>«Глобальный»</strong>. Создайте профиль для проекта или задачи и выберите его рядом с режимом в чате. Каждый чат запоминает свой выбор.</li>
+<li>В разделе <strong>Пользовательский контекст</strong> нажмите <strong>Добавить файлы в контекст…</strong> или <strong>Вставить текст…</strong>. Сюда подойдут резюме и краткое описание проекта. Когда контекст включён, Artёmio добавляет в инструкции чата полный текст отмеченных файлов и заметок. Оба раздела принимают те же форматы, что и вложения чата.</li>
+<li>Нажмите <strong>Добавить файлы в базу знаний…</strong>, чтобы выбрать справочники или инструкции. Поиск по словам и по смыслу идёт на вашем устройстве. Для смыслового поиска Artёmio один раз скачивает модель <a href="https://huggingface.co/intfloat/multilingual-e5-small">multilingual E5-small</a> объёмом 135 МБ и индексирует документы на устройстве. Во время настройки уже работает поиск по словам. Artёmio ищет в выбранном профиле по сообщению, недавней речи и тексту со снимков, затем передаёт выбранному сервису до пяти фрагментов. Они видны в списке <strong>«Источники из базы знаний»</strong>. Для автоответов и кратких ответов используется только поиск по словам.</li>
+<li>Настройка <strong>«Уточнять поисковые запросы выбранной моделью»</strong> по умолчанию выключена. Если включить её, выбранный сервис получит часть запроса и предложит другие формулировки, когда и поиск по словам, и поиск по смыслу дадут мало совпадений.</li>
+</ul>
+</details><details>
+<summary><strong>Код, схемы и история чатов</strong></summary><ul>
+<li>Синтаксис в блоках кода подсвечивается автоматически. Когда ответ готов, нажмите на название языка над блоком кода, чтобы открыть окно <strong>Язык кода</strong>. <strong>Запомнить для чата</strong> задаёт предпочтительный язык для нового кода в этом чате. <strong>Перегенерировать</strong> отправляет блок выбранному сервису, чтобы переписать его на другом языке, добавляет результат в <strong>Историю кода</strong> и запоминает язык для чата. Исходная версия доступна в той же истории.</li>
+<li>Artёmio просит модель самостоятельно выделять разные пути прохождения данных. Если модель отметила несколько путей, над схемой появятся переключатели сценариев. Выберите сценарий, чтобы подсветить его компоненты и связи. Масштаб можно изменить кнопками, а схему можно перетащить мышью. Схемы баз данных показывают таблицы, ключи и ссылки.</li>
+<li>Откройте <strong>Поиск по чату</strong> через меню <strong>···</strong> или сочетанием клавиш в активном окне Artёmio. Enter и Shift + Enter переключают совпадения, Esc закрывает поиск.</li>
+<li>В <strong>Панели управления → История</strong> можно искать по чатам, заметкам и расшифровкам. <strong>Текущий чат · TXT</strong> сохраняет текущий разговор для чтения. <strong>Экспорт JSON…</strong> позволяет отметить несколько чатов для переноса. <strong>Импорт JSON…</strong> добавляет выбранные чаты из файла чатов или профиля как независимые копии. В режиме <strong>Редактировать</strong> можно экспортировать или удалить выделенные чаты. Связанные сессии открываются в клиенте Codex или Claude Code.</li>
+<li>В меню <strong>…</strong> доступны быстрая отправка, расшифровка, заметки, новый чат и панель управления. В macOS при выключенном режиме конфиденциальности панель управления также открывается через значок в строке меню. Кнопка с глазом переключает режим конфиденциальности, оставляя окно видимым на вашем экране.</li>
+<li>Если чат уже пуст, <strong>Новый чат</strong> (также ⌘ + N на macOS и Ctrl + N на Windows и Linux) сохраняет черновик и вложенные снимки в текущем чате.</li>
+</ul>
+</details><h2 id="limits">Ограничения</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>На один запрос или файл</th>
+<th>Лимит</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Новые реплики для обычного ответа</td>
+<td>24 000 символов</td>
+</tr>
+<tr>
+<td>Расшифровка для итогов, заметок или черновика письма</td>
+<td>160 000 символов</td>
+</tr>
+<tr>
+<td>Один файл</td>
+<td>20 МиБ</td>
+</tr>
+<tr>
+<td>Текст одного документа в чате или элемента пользовательского контекста</td>
+<td>100 000 символов</td>
+</tr>
+<tr>
+<td>Текст одного файла в базе знаний</td>
+<td>1 000 000 символов</td>
+</tr>
+<tr>
+<td>Суммарный текст документов в сообщении, быстром ответе или одной отправке в Live</td>
+<td>200 000 символов</td>
+</tr>
+<tr>
+<td>Фрагменты базы знаний в одном запросе</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Входные данные Claude Code CLI, включая текст и изображения в Base64</td>
+<td>10 МиБ</td>
+</tr>
+</tbody></table></div>
+<p><strong>Длинные разговоры.</strong> Artёmio берёт последние реплики, которые целиком помещаются в лимит. При обновлении заметок модель получает новые фрагменты и предыдущие заметки. У модели может быть меньшее контекстное окно. Если его размер известен, Artёmio оценивает объём запроса с запасом на ответ. При возможном превышении можно вернуться к редактированию или отправить запрос вручную. Автоматически такой запрос не отправляется. Выбор реплик (<code>src/conversation/transcript-window.cjs</code>) · Лимиты запроса (<code>src/conversation/session-request.cjs</code>) · Лимит Claude Code (<code>src/providers/claude/print-request.cjs</code>)</p>
+<p><strong>Файлы и распознавание текста.</strong> Поддерживаются текстовые файлы в UTF-8 или в UTF-16 с меткой порядка байтов, в том числе без расширения. Из документов можно загрузить PDF, DOCX, XLSX, PPTX, шаблоны и форматы Office с макросами, OpenDocument и EPUB. В PDF Artёmio сначала читает текстовый слой. Распознавание включается только на страницах без текста, поэтому надписи внутри иллюстраций на смешанных страницах могут быть пропущены.</p>
+<p>Для OCR подходят PNG, JPEG, BMP, GIF, TIFF и WebP, на macOS также HEIC и HEIF. В macOS используются PDFKit и Vision, в Windows и Linux — pypdf, Tesseract с русским и английским языковыми пакетами и Poppler для сканов. PNG и JPEG также можно передать модели с поддержкой изображений. Команда <strong>Распознавать текст на снимках</strong> отправляет изображения выбранному сервису отдельным запросом. Форматы файлов (<code>src/knowledge/file-formats.cjs</code>)</p>
+<p><strong>Звук.</strong> Текст появляется по мере распознавания фрагментов речи. Короткие и одновременные реплики иногда остаются без метки или приписываются другому участнику. Для подавления эха Artёmio сравнивает сигнал микрофона со звуком выбранного источника. Звук из других источников может остаться в расшифровке.</p>
+<p><strong>Демонстрация экрана.</strong> В режиме конфиденциальности Artёmio просит macOS и Windows исключить плавающее окно из захвата. Некоторые программы, в том числе использующие ScreenCaptureKit на macOS, всё равно могут его показать. В Linux окно не исключается из захвата. Процесс виден в системных инструментах. Перед звонком проверьте результат в программе, через которую будете показывать экран. <a href="https://www.electronjs.org/docs/latest/api/browser-window#winsetcontentprotectionenable-macos-windows">Ограничения Electron</a></p>
+<p><strong>Хранение и обновления.</strong> Artёmio хранит собственную историю на устройстве. Встроенной облачной синхронизации и интеграции с календарём нет. Сборки с подключённым каналом автоматически проверяют и скачивают обновления. На Mac обновление применяется при следующем запуске. Установленная через NSIS версия Windows при включённых автообновлениях запускает установку при обычном выходе после завершения сеанса. Для установки с перезапуском откройте <strong>Настройки → Основные</strong>. Условия для Linux и переносных версий описаны в <a href="#signed-builds-and-updates-for-artёmio">инструкции по выпуску</a>. Для остальных сборок сохранена ручная установка. Подробнее о <a href="#permissions-and-signing">подписи на macOS</a> и <a href="#windows">сборках для Windows</a>.</p>
+<h2 id="data-and-account-usage">Данные и аккаунты</h2>
+<ul>
+<li><strong>Речь.</strong> GigaAM, Whisper и Parakeet работают на устройстве. Диктовка Codex отправляет фрагменты с микрофона и звук компьютера в OpenAI. GPT Live передаёт звук микрофона через WebRTC. В запись могут попасть голоса других людей в помещении.</li>
+<li><strong>Запросы.</strong> Сервис может получить вопрос, расшифровку, изображения, текст документов, инструкции, включённый пользовательский контекст и найденные фрагменты. После смены сервиса следующий запрос может включать прошлые сообщения и поддерживаемые изображения. Автоответы и автоматические заметки могут отправлять данные без отдельного нажатия.</li>
+<li><strong>Локальная работа.</strong> Для ответов без интернета выберите локальную расшифровку и скачанную на этот компьютер модель. Даже запущенный на вашем устройстве CLI может обращаться к облачному сервису. Настройка <strong>Поиск в интернете и более глубокий анализ</strong> разрешает веб-поиск в собственных чатах Artёmio с Codex или Claude Code.</li>
+<li><strong>Расходы.</strong> При входе через ChatGPT используется лимит аккаунта. Запросы по API оплачиваются по тарифам провайдера.</li>
+<li><strong>Gemini API.</strong> <a href="https://ai.google.dev/gemini-api/terms">Условия Google</a> запрещают отправлять в бесплатные сервисы персональные, конфиденциальные и другие чувствительные данные. Перед отправкой проверьте расшифровку встречи, скриншоты и вложения. Ограничение распространяется и на автоматические заметки и ответы.</li>
+</ul>
+<details>
+<summary><strong>Доступ Codex к проекту и подтверждение правок</strong></summary><p>Приложение запускает собственный процесс <code>codex app-server --listen stdio://</code>, используя <code>CODEX_HOME</code> выбранного профиля и существующий вход в Codex. Artёmio может запустить CLI из настольного приложения Codex или ChatGPT и найти Node.js из Homebrew при запуске через Finder. Переменная <code>ARTEMIO_CODEX</code> задаёт путь к конкретному CLI. В собственных чатах Artёmio отключает настроенные MCP-серверы для разработки. Веб-поиск включает настройка <strong>Поиск в интернете и более глубокий анализ</strong>. В этих чатах также отключены память, навыки, хуки, приложения и документы проекта Codex.</p>
+<p>В режиме <strong>«Общий»</strong> попросите Codex найти проект, изучить код или предложить правку. Доступ к локальным файлам работает и при выключенном веб-поиске. Пути и содержимое файлов могут передаваться модели.</p>
+<ol>
+<li>Нажмите на название папки или <strong>«Папка не выбрана»</strong> в шапке чата. Через <strong>«Добавить папки…»</strong> выберите одну или несколько папок проекта. Их пути попадут в контекст чата. Codex начнёт работу в первой папке и при необходимости обратится к остальным. Кнопка <strong>«−»</strong> справа убирает папку из чата. Файлы на диске сохранятся.</li>
+<li>По умолчанию для текстовых и голосовых запросов действует режим <strong>«С подтверждением»</strong>. Проверьте изменения и нажмите <strong>«Применить правки»</strong> или <strong>«Отклонить»</strong>. Закрытие окна и клавиша Esc отменяют правку. Если Codex запросит дополнительный доступ, проверьте команду или список разрешений, прежде чем выбрать <strong>«Выполнить один раз»</strong> или <strong>«Разрешить до конца ответа»</strong>.</li>
+<li>В режиме <strong>«Без подтверждения»</strong> Codex может менять файлы и выполнять команды в выбранных папках по текстовым и голосовым запросам. При добавлении папки этот режим отключается. Artёmio сохраняет папки и настройку отдельно для каждого чата между запусками. Если папка недоступна или её заменили, выберите её заново.</li>
+</ol>
+<p>При включённых автоответах микрофон может уловить чужую просьбу изменить файл. Метка <strong>«Я»</strong> указывает на источник звука и не подтверждает личность говорящего. Звук с компьютера сам по себе правок не запускает.</p>
+</details><details>
+<summary><strong>Профили и привязанные чаты</strong></summary><p>Выберите <strong>Профиль Codex</strong> или <strong>Профиль Claude Code</strong> в разделе <strong>Главная</strong> или <strong>Настройки → Аккаунт</strong>. Режим <strong>Автоматически</strong> использует доступный локальный вход. Для Codex приложение проверяет активный запущенный профиль Switcher, затем запущенный профиль по умолчанию и остальные запущенные профили. Если ни один профиль не запущен, используется профиль по умолчанию. Для Claude Code Artёmio использует профиль по умолчанию или обнаруженный запущенный профиль. Кнопка <strong>Выбрать папку профиля…</strong> добавляет профиль вручную. Переменная <code>ARTEMIO_CODEX_HOME</code> задаёт фиксированный профиль Codex по умолчанию, а <code>ARTEMIO_CLAUDE</code> — путь к исполняемому файлу Claude Code.</p>
+<p>В разделе <strong>Настройки → Аккаунт</strong> виден адрес подключённого аккаунта, если сервис его сообщает. Откройте Codex или Claude из настроек либо воспользуйтесь кнопкой входа через Терминал. Artёmio проверит выбранный профиль при возврате из приложения или переподключит его после успешного входа через Терминал. На macOS, если отдельный CLI Claude Code недоступен, Artёmio может использовать исполняемый файл, установленный Claude Desktop.</p>
+<p>При смене профиля в чате Artёmio запускается новая сессия, а предыдущие сообщения и изображения отправляются вместе со следующим запросом. При смене профиля или сервиса у привязанного чата открывается новый чат Artёmio. Привязанный чат остаётся в <strong>Истории</strong> со своим исходным профилем.</p>
+<p>Существующий чат Codex должен быть доступен настроенному Codex CLI в локальной истории. Можно использовать параметры этого чата или выбрать модель для него в Artёmio. Выбранная модель получает существующий контекст. Для изменений файлов действуют те же правила подтверждения, что и в новом чате Artёmio. Приложение передаёт сообщение, снимки, текст из вложений и новую речь. В локальном окне Artёmio видна переписка, отправленная через него. Открывайте привязанный чат в одном клиенте за раз. Codex App Server работает с локальными чатами Codex, история переписки на chatgpt.com недоступна.</p>
+<p>В существующих чатах Codex по умолчанию выбраны режим <strong>«Общий»</strong> и профиль <strong>«Глобальный»</strong>. На нижней панели можно сменить режим и профиль. Artёmio запоминает выбор для каждого чата. Режим <strong>«Без дополнений»</strong> отключает добавление материалов профиля. Чтобы проверить, какие пути к папкам проекта получил Codex, раскройте детали запроса в отправленном сообщении.</p>
+<p>На странице <strong>Панель управления → Главная</strong> можно загрузить недавние чаты Claude Code или ввести ID локальной сессии. Пункт <strong>Настройки чата Claude Code</strong> оставляет выбор модели Claude Code. Вы также можете выбрать модель для этого чата в Artёmio. Существующая сессия получит сообщение, снимки и новую речь. Открывайте привязанный чат в одном клиенте за раз.</p>
+<p>Artёmio показывает ответы Claude Code по мере поступления через <code>claude -p</code> и передаёт инструкции режима в системном промпте собственных чатов. Настройка <strong>Поиск в интернете и более глубокий анализ</strong> включает WebSearch и WebFetch для таких чатов. В привязанные чаты приложение отправляет только новые материалы в режиме <strong>Без дополнений</strong>, с отключёнными инструментами. Подключение к Claude Code исключает настроенные MCP-серверы и разрешает только указанные выше инструменты. В лимит запроса 10 МиБ входят текст и закодированные изображения.</p>
+</details><details>
+<summary><strong>Локальные данные и перенос истории</strong></summary><p>Данные приложения находятся в <code>~/Library/Application Support/Artёmio/</code> на macOS, <code>%APPDATA%\Artёmio\</code> на Windows и <code>${XDG_CONFIG_HOME:-$HOME/.config}/Artёmio/</code> на Linux.</p>
+<p>В разделе <strong>Настройки → Основные → Перенос профиля</strong> выберите <strong>Экспорт профиля</strong>. На другом компьютере нажмите <strong>Импорт профиля</strong>, откройте файл JSON и отметьте нужные группы и чаты. Галочку <strong>Перенести вложения</strong> можно снять. Для выбора только настроек нажмите <strong>Снять выделение</strong>, затем отметьте <strong>Настройки приложения</strong>.</p>
+<p>Чаты, пользовательские режимы и материалы добавляются копиями. При повторном импорте появятся ещё одни копии. В отмеченных группах заменяются настройки, сочетания клавиш, встроенные режимы и инструкции, быстрые ответы и общий словарь. Картинки сохраняются в новом профиле. У документов переносится сохранённый текст, у файлов контекста создаются текстовые копии. Исходные документы, подготовленные запросы к моделям, связи с внешними сессиями, ключи API, учётные записи, доступ к проектам, настройки устройств и скачанные модели остаются на месте.</p>
+<p><strong>JSON не зашифрован.</strong> В сообщениях, инструкциях и вложениях могут быть личные данные. Храните файл в надёжном месте и импортируйте только файлы, которым доверяете. Лимит одного файла — 128 МБ. Большую историю можно переносить группами через <strong>Историю</strong>. Для импорта нужен JSON, созданный через экспорт Artёmio.</p>
+<p>Для автоматического переноса при первом запуске укажите в <code>ARTEMIO_IMPORT_FROM</code> путь к папке с файлом <code>history.json</code>. Если в стандартном каталоге ещё нет истории, Artёmio скопирует историю, настройки, изображения, данные диагностики и рабочую папку. Исходные файлы сохранятся. Переменная <code>ARTEMIO_DATA_DIR</code> задаёт отдельный каталог и отключает этот импорт. Файлы базы знаний, сохранённые подключения API и разрешения на правки в проектах Codex не переносятся.</p>
+<ul>
+<li><code>history.json</code> — сообщения, расшифровки, заметки, настройки, режимы, пользовательский контекст, миниатюры изображений и ID сессий Codex, Claude Code или Antigravity.</li>
+<li><code>api-connections.json</code> — настройки подключений и зашифрованные ключи API при наличии защищённого хранилища.</li>
+<li><code>images/</code> — прикреплённые изображения.</li>
+<li><code>knowledge/</code> — импортированные документы и локальный индекс для поиска по смыслу.</li>
+<li><code>models/</code> — скачанные модели распознавания речи.</li>
+<li><code>audio-temp/</code> — временные фрагменты WAV, которые обычно удаляются после распознавания.</li>
+<li><code>workspace/</code> — рабочие каталоги процессов Codex, Claude Code и Antigravity CLI, запущенных Artёmio.</li>
+</ul>
+<p>История хранится без ограничения срока. У CLI могут оставаться отдельные копии чатов. После сбоя на диске могут сохраниться временные файлы WAV.</p>
+</details><h2 id="tech-stack">Технологии</h2>
+<p>
+  <img loading="lazy" alt="Electron" src="../../assets/badges/electron.svg">
+  <img loading="lazy" alt="JavaScript" src="../../assets/badges/javascript.svg">
+  <img loading="lazy" alt="Node.js" src="../../assets/badges/nodejs.svg">
+  <img loading="lazy" alt="Swift" src="../../assets/badges/swift.svg">
+  <img loading="lazy" alt="Python" src="../../assets/badges/python.svg">
+  <img loading="lazy" alt=".NET" src="../../assets/badges/dotnet.svg">
+  <img loading="lazy" alt="C#" src="../../assets/badges/csharp.svg">
+  <img loading="lazy" alt="HTML5" src="../../assets/badges/html5.svg">
+  <img loading="lazy" alt="CSS" src="../../assets/badges/css.svg">
+</p>
+<p>
+  <img loading="lazy" alt="GigaAM v4" src="../../assets/badges/gigaam.svg">
+  <img loading="lazy" alt="Whisper large-v3-turbo" src="../../assets/badges/whisper.svg">
+  <img loading="lazy" alt="NVIDIA Parakeet TDT v3" src="../../assets/badges/parakeet.svg">
+  <img loading="lazy" alt="MLX" src="../../assets/badges/mlx.svg">
+  <img loading="lazy" alt="sherpa-onnx" src="../../assets/badges/sherpa-onnx.svg">
+  <img loading="lazy" alt="ONNX Runtime" src="../../assets/badges/onnx-runtime.svg">
+</p><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>Технологии</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Настольное приложение</td>
+<td>Electron, Chromium, Node.js, JavaScript, HTML, CSS, Geist, Electron IPC и <code>safeStorage</code></td>
+</tr>
+<tr>
+<td>Запись звука</td>
+<td>Swift, Core Audio и AVFoundation в macOS · C# / .NET 9, NAudio и WASAPI в Windows · PulseAudio или PipeWire через <code>pipewire-pulse</code> в Linux</td>
+</tr>
+<tr>
+<td>Распознавание речи</td>
+<td>GigaAM v4, OpenAI Whisper large-v3-turbo, NVIDIA Parakeet TDT 0.6B v3, sherpa-onnx, Python 3.12 с MLX (<code>mlx-whisper</code>, <code>parakeet-mlx</code>), pyannote и WeSpeaker</td>
+</tr>
+<tr>
+<td>Голос и браузер</td>
+<td>GPT Live через WebRTC, синтез речи macOS, Chromium Manifest V3, AudioWorklet и Native Messaging</td>
+</tr>
+<tr>
+<td>Модели</td>
+<td>Codex App Server, Claude Code CLI и Claude Agent SDK, Antigravity CLI по протоколу ACP, совместимый с OpenAI API Chat Completions, Anthropic Messages, <code>gpt-tokenizer</code></td>
+</tr>
+<tr>
+<td>Поиск и документы</td>
+<td>BM25, multilingual E5-small, Hugging Face Tokenizers, ONNX Runtime, объединение рангов (RRF), PDFKit, Vision, pypdf, Tesseract, Poppler</td>
+</tr>
+<tr>
+<td>Отображение ответов</td>
+<td>Marked, DOMPurify, KaTeX, Prism Code Editor, highlight.js, Dagre, SVG, Material Icon Theme</td>
+</tr>
+<tr>
+<td>Сборка и проверки</td>
+<td>npm, Make, Electron Packager, NSIS, dpkg-deb, тесты Node.js и Swift, Oxlint, Stylelint, HTML Validate, Ruff, Stryker, GitHub Actions</td>
+</tr>
+</tbody></table></div>
+<p>Зависимости JavaScript (<code>package.json</code>) · Версии пакетов npm (<code>package-lock.json</code>) · Окружение Python (<code>requirements.lock</code>) · Захват звука в Windows (<code>native/windows/Capture.csproj</code>) · Отдельная утилита поиска процесса на C (<code>scripts/find_artemio.c</code>)</p>
+<h2 id="development-and-tests">Разработка и тесты</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Что проверяет</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>npm test</code></td>
+<td>Офлайн-тесты JavaScript. На macOS для проверки подписи нужен сертификат, созданный при настройке.</td>
+</tr>
+<tr>
+<td><code>npm run test:native</code></td>
+<td>Только на macOS. Проверяет модуль захвата звука на Swift с помощью синтетических буферов PCM.</td>
+</tr>
+</tbody></table></div>
+<p>Офлайн-тесты покрывают работу чатов и маршрутизацию запросов, локальные профили, перенос и сохранение истории, поиск по базе знаний, блоки кода и схемы, обработку звука, загрузку модели и её повторный запуск после паузы. Тесты сервисов используют локальные заглушки. CI запускает JavaScript-тесты на Linux. На macOS он проверяет код захвата на Swift и запускает нативные аудиотесты. Тест подписи запускается локально на macOS с настроенным сертификатом. Конфигурация CI (<code>.github/workflows/test.yml</code>)</p>
+<p>Команда <code>npm run test:antigravity:live</code> проверяет реальное подключение к Antigravity CLI. Войдите в аккаунт перед запуском. Тесты проверяют, что сохранённый чат CLI и отдельный тестовый чат в формате Desktop сохраняют контекст после переподключения. Чтобы использовать тестовый профиль, задайте <code>ARTEMIO_ANTIGRAVITY_HOME</code>.</p>
+<details>
+<summary><strong>Линтеры, мутационное тестирование и проверки с реальными сервисами</strong></summary><p>После <code>npm ci</code> команда <code>make lint-js lint-css lint-html</code> запускает Oxlint, Stylelint и HTML Validate. Для <code>make lint-python</code> нужен Python 3.12, а зависимости распознавания речи устанавливать не требуется. На macOS <code>make check</code> запускает эти проверки, проверку типов Swift и офлайн-тесты. Отдельная команда <code>make lint-windows</code> запускает рекомендуемые анализаторы .NET и требует SDK .NET 9.</p>
+<pre><code class="language-sh">make mutation-dry-run                               # Проверить изоляцию и исходные тесты
+make mutation                                       # Запустить мутационное тестирование JavaScript
+make mutation MUTATE=src/main/windows/privacy.cjs   # Проверить один файл из набора
+</code></pre>
+<p>Stryker использует выбранные офлайн-тесты <code>node:test</code> и меняет код диалогов, истории, базы знаний, управления окнами и обработки звука. Он работает во временной копии под <code>.build</code>. Каждый прогон мутаций обновляет HTML-отчёт <code>.build/mutation/index.html</code> и JSON-отчёт <code>.build/mutation/mutation.json</code>. Оценка носит информационный характер.</p>
+<p>Эти проверки запускаются отдельно. Запросы к сервисам расходуют лимит активного аккаунта. Для <code>tests/smoke/codex.cjs</code>, <code>tests/smoke/provider.cjs</code> и <code>tests/smoke/chat-flow.cjs</code> сохраните изображение с числом <strong>42</strong> в <code>.build/test-screen.png</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>node tests/smoke/codex.cjs</code></td>
+<td>Codex читает изображение, продолжает диалог и останавливает ответ.</td>
+</tr>
+<tr>
+<td><code>node tests/smoke/provider.cjs claude</code></td>
+<td>Проверить передачу истории, отправку изображения, продолжение чата и отмену ответа. Для проверки в обратную сторону замените <code>claude</code> на <code>codex</code>.</td>
+</tr>
+<tr>
+<td><code>node_modules/.bin/electron tests/smoke/gpt-live.cjs</code></td>
+<td>На macOS проверить переход от текста к голосу и обратно, выключение микрофона и сохранение реплик. Тест использует лимит аккаунта Codex и синтезированную речь.</td>
+</tr>
+<tr>
+<td><code>node_modules/.bin/electron tests/smoke/attachment-drop.cjs</code></td>
+<td>На macOS проверить без сети перетаскивание файлов, вставку изображений и удаление вложений. С флагом <code>--voice</code> тест также проверяет отправку файлов в GPT Live через ваш аккаунт Codex.</td>
+</tr>
+<tr>
+<td><code>node tests/smoke/chat-flow.cjs</code></td>
+<td>Отправить картинки по очереди, сменить режим и восстановить соединение с тем же чатом.</td>
+</tr>
+<tr>
+<td><code>node tests/smoke/screen-context.cjs /absolute/path/to/invert-binary-tree.png</code></td>
+<td>Укажите путь к снимку задачи Invert Binary Tree. Проверка покажет, влияет ли предыдущий устный вопрос на решение.</td>
+</tr>
+<tr>
+<td><code>node tests/smoke/live-capture.cjs 'expected speech' Computer</code></td>
+<td>Включите запись в установленном приложении и воспроизведите знакомый фрагмент. Вместо <code>expected speech</code> укажите ожидаемые слова в канале Computer.</td>
+</tr>
+<tr>
+<td><code>node tests/smoke/audio-idle.cjs /absolute/path/to/speech.wav</code></td>
+<td>Укажите известный монофайл WAV на 16 кГц. Локальная проверка выгрузки и повторного запуска Parakeet использует короткий таймер без обращений к Codex.</td>
+</tr>
+</tbody></table></div>
+</details><h3 id="repository-layout">Структура репозитория</h3>
+<ul>
+<li><code>src/main/</code> связывает Electron, IPC, окна, настройки и локальную историю. Приложение запускается через <code>index.cjs</code>, а <code>preload.cjs</code> предоставляет интерфейс для окон. Системные меню, автоматические действия чата, профили провайдеров, связанные чаты и выбор моделей вынесены в отдельные модули.</li>
+<li><code>src/renderer/</code> содержит плавающее окно и панель управления. Сообщения, быстрые настройки, проверка звука, навигация по ответам, управление блоками кода, история, материалы и редактор режимов управляют своим состоянием в отдельных модулях.</li>
+<li><code>src/conversation/</code> собирает запросы к моделям из инструкций, режимов и расшифровок. <code>src/knowledge/</code> отвечает за извлечение текста и поиск по локальным документам.</li>
+<li><code>src/providers/</code> содержит адаптеры Codex, Claude Code, Antigravity и прямых API. <code>chat-routing.cjs</code> подготавливает запросы и перенос истории между провайдерами независимо от соединений.</li>
+<li><code>src/speech/</code> делит звук на фрагменты, запускает распознавание, подавляет эхо и различает говорящих. В <code>native/macos/</code> микрофон и системный звук используют отдельные модули захвата и общую логику нарезки записей. Код захвата Windows находится в <code>native/windows/</code>, Linux — в <code>src/speech/workers/capture-linux.cjs</code>.</li>
+<li><code>src/shared/</code> содержит общие данные о приложении и локализацию.</li>
+<li>В <code>scripts/</code> лежат скрипты сборки, подписи и тестирования, а также отдельные утилиты. Результаты сборки и отчёты тестов сохраняются в <code>.build/</code>.</li>
+<li><code>tests/*.test.cjs</code> — офлайн-тесты JavaScript. В <code>tests/native/</code> лежат тесты Swift, в <code>tests/helpers/</code> — общие функции, в <code>tests/fixtures/</code> — заглушки. Проверки из <code>tests/smoke/</code> запускаются отдельно.</li>
+</ul>
+<h3 id="interface-translations">Перевод интерфейса</h3>
+<p>Языки и переводы зарегистрированы в <code>src/shared/locales.js</code>. Для нового языка укажите код BCP 47 (например, <code>zh-Hans</code>), самоназвание, название языка для ответов и направление письма. Добавьте строки перевода и формы счётчиков по правилам <code>Intl.PluralRules</code>. Оба окна, системные меню приложения и список языков используют этот реестр. Английские фразы служат ключами существующих сообщений. Сохраняйте в переводах те же <code>{параметры}</code>. Для ошибок передавайте ключ и значения отдельно, чтобы уведомления и ошибки в истории отображались на текущем языке.</p>
+<p>Встроенные промпты хранятся в <code>src/prompts</code>. Измените английский Markdown и проверьте переводы локально через <code>npm run prompts:check</code>. Команды <code>npm run prompts:sync</code> и <code>npm run prompts:watch</code> отправляют встроенные тексты с пропущенным или устаревшим переводом в настроенную модель Codex. Она может быть облачной. Для ручного импорта без модели выполните <code>npm run prompts:apply -- ru modes/coding ./coding.ru.md</code>. Перед выпуском проверьте русский перевод (<code>src/prompts/locales/ru.json</code>). <a href="#artёmio-prompts">Устройство каталога и перенос пользовательских настроек</a>.</p>
+<h2 id="licensing">Лицензирование</h2>
+<p><strong>Artem Vasilyev</strong> — автор и правообладатель оригинальных материалов Artёmio. Для <strong>Artёmio</strong> действует <a href="../../assets/notices/AGPL-3.0.txt">GNU AGPL версии 3</a> без перехода на последующие версии (<code>AGPL-3.0-only</code>). См. <a href="../../assets/notices/copyright.txt">границы лицензии</a>, <a href="../../assets/notices/third-party.txt">условия сторонних компонентов</a> и рекомендации по использованию названия (<code>TRADEMARK_POLICY.md</code>).</p>
+<p>AGPL разрешает создавать форки и использовать Artёmio в коммерческих целях без отдельной платы правообладателю. В ответах на вопросы (<code>LICENSE_FAQ.md</code>) разобрано, когда нужно предоставить исходники получателям копий и удалённым пользователям изменённой версии.</p>
+<p>Чтобы обсудить другие условия, например распространение закрытой модификации, напишите Артёму Васильеву на avslyv.io@gmail.com (<code>mailto:avslyv.io@gmail.com</code>).</p>
+<p>В окне <strong>О программе</strong> доступны текст AGPL, исходный код (<code>./</code>) установленной версии и <a href="../../assets/notices/third-party.txt">лицензии сторонних компонентов</a>. В готовых сборках архив с исходниками Artёmio доступен без интернета.</p>
+<p>Сообщения об ошибках и предложения можно оставлять в Issues. Внешние патчи пока не принимаются. См. порядок участия (<code>CONTRIBUTING.md</code>) и кодекс поведения (<code>CODE_OF_CONDUCT.md</code>).</p>
+<h2 id="acknowledgements-and-third-party-notices">Благодарности и сторонние компоненты</h2>
+<p>Благодарим команды <a href="https://www.electronjs.org/">Electron</a> и <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a> за инструменты для создания настольного приложения и локального запуска моделей. Спасибо разработчикам <a href="https://learn.chatgpt.com/docs/app-server">Codex App Server</a>, <a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> и <a href="https://antigravity.google/docs/cli/acp/">Antigravity CLI</a> за интерфейсы, которые использует Artёmio.</p>
+<p>Claude Agent SDK входит в состав Artёmio. Codex CLI, Claude Code и Antigravity CLI пользователь устанавливает отдельно. В описании интеграций (<code>licenses/common/NOTICE.md#ai-tools-and-services</code>) указано, какие инструменты и сервисы используются в каждом режиме. Artёmio — независимый проект. Упоминание других продуктов не означает партнёрства или одобрения со стороны их разработчиков.</p>
+<p>Лицензии зависимостей и сведения об отдельно загружаемых моделях приведены в уведомлениях о сторонних компонентах (<code>licenses/common/NOTICE.md</code>).</p>
+<p>REA послужил примером для сценариев взаимодействия. <a href="https://github.com/morluto/rea">Репозиторий REA</a></p>
+<p>Для распознавания речи через MLX используются <a href="https://github.com/senstella/parakeet-mlx">parakeet-mlx</a> и <a href="https://github.com/ml-explore/mlx-examples/tree/main/whisper">mlx-whisper</a>.</p>
+<p>Для разделения по говорящим Artёmio использует сегментацию pyannote и голосовые представления WeSpeaker через Sherpa-ONNX. <a href="https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/models.html">Модели Sherpa-ONNX</a></p>
+<p>В схемах используются значки Lucide и Feather. <a href="../../assets/notices/diagram-icons.txt">Лицензия значков</a></p>
+<h2 id="signed-builds-and-updates-for-artёmio">Подписанные сборки и обновления Artёmio</h2>
+<h3 id="how-updates-work">Как работает обновление</h3>
+<p>В сборке с каналом обновлений Artёmio проверяет версию при запуске после завершения мастера, затем каждые шесть часов. Автоматическую проверку можно отключить в основных настройках. Ручная проверка остаётся доступной. На macOS загруженная версия применяется при следующем запуске через <a href="https://www.electronjs.org/docs/latest/api/auto-updater">автообновление Electron</a>. В установленной версии Windows при включённых автообновлениях приложение запускает установку при обычном выходе, если на момент выхода сеанс уже завершён и история сохранена. Окно после этого автоматически не открывается. На обеих платформах можно также перезапустить приложение кнопкой в настройках.</p>
+<p>Перед перезапуском приложение проверяет, что запись и ответ завершены, и сохраняет историю.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Платформа</th>
+<th>Что подтверждает пользователь</th>
+<th>Манифест</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS ARM64</td>
+<td>Перезапуск и установка через штатный механизм Electron</td>
+<td><code>darwin-arm64-mac.json</code></td>
+</tr>
+<tr>
+<td>Windows x64, NSIS</td>
+<td>Перезапуск с установкой в текущий профиль</td>
+<td><code>win32-x64-setup.json</code></td>
+</tr>
+<tr>
+<td>Debian</td>
+<td>Открытие системного установщика для скачанного пакета</td>
+<td><code>linux-x64-deb.json</code> или <code>linux-arm64-deb.json</code></td>
+</tr>
+<tr>
+<td>Портативный ZIP или tar.gz</td>
+<td>Открытие папки с проверенным архивом для ручной замены</td>
+<td><code>win32-&lt;архитектура&gt;-zip.json</code> или <code>linux-&lt;архитектура&gt;-tar.json</code></td>
+</tr>
+</tbody></table></div>
+<p>При запуске из исходников, в тестовом режиме и в сборках без <code>updates.json</code> сетевых проверок нет. Для перехода на канал обновлений первый пакет с его настройками нужно установить вручную. История и настройки находятся вне приложения.</p>
+<h3 id="licensing-and-source-code">Права и исходный код</h3>
+<p>Для каждой платформы и канала сверяйте содержимое пакета и установленного приложения с <a href="../../assets/notices/third-party.txt">условиями сторонних компонентов</a>. Проверьте наличие <a href="../../assets/notices/AGPL-3.0.txt">LICENSE</a>, <a href="../../assets/notices/copyright.txt">COPYRIGHT.md</a>, THIRD_PARTY_NOTICES.md, каталога <code>licenses</code>, лицензии и уведомления расширения, уведомлений Electron и Chromium и лицензий зависимостей. Учитывайте отдельные условия распространения SDK, библиотек и моделей, которые входят в конкретную сборку.</p>
+<ul>
+<li>Для каждого целевого процессора проверьте версии и уведомления нативных библиотек ONNX Runtime и Sherpa-ONNX. На Windows отдельно проверьте DLL, содержимое установщика и зависимости внутри <code>ArtemioCapture.exe</code>.</li>
+<li>В пакете Debian проверьте поле <code>Maintainer</code> и обычный файл <code>/usr/share/doc/artemio/copyright</code>. На macOS проверьте лицензии Python и аудиобиблиотек. Подготовьте соответствующие исходники и материалы для повторной компоновки там, где их требуют лицензии зависимостей.</li>
+<li>Сверьте права на поставку версии <a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> с <a href="https://www.anthropic.com/legal/commercial-terms">условиями Anthropic</a>. Проверьте наличие <code>LICENSE.md</code> у SDK и отсутствие исполняемых файлов Claude в пакете. Учитывайте <a href="https://code.claude.com/docs/en/legal-and-compliance">правила авторизации</a> отдельно для запросов SDK и входа пользователя через установленный Claude Code.</li>
+</ul>
+<p>Внутри приложения находится <code>artemio-&lt;версия&gt;-source.zip</code> с исходниками Artёmio, сценариями сборки, манифестами и зафиксированными версиями зависимостей. Список входных файлов определён в package-source.cjs (<code>scripts/package-source.cjs</code>). При добавлении новых типов исходных файлов обновите этот список. Проверьте распаковку и сборку из архива, отсутствие ключей и пользовательских данных. Сторонние бинарные зависимости и веса моделей в архив не входят.</p>
+<p>При распространении Artёmio по разделу 6(d) <a href="../../assets/notices/AGPL-3.0.txt">AGPL</a> разместите рядом с каждым бинарным файлом и обновлением доступ без доплаты к полному соответствующему исходному коду той же версии. Зафиксируйте хеши, инструкции, исходники обязательных компонентов и сценарии сборки. Проверьте получение исходников из канала обновлений и требования к установке изменённых версий. Сценарий подписи не публикует исходники. Если пользователи взаимодействуют с изменённой версией по сети, учтите требования раздела 13. Подробнее о распространении и сетевом доступе см. в ответах на вопросы о лицензии (<code>LICENSE_FAQ.md</code>).</p>
+<h3 id="preparing-a-release">Подготовка выпуска</h3>
+<ol>
+<li>Установите зависимости командой <code>npm ci</code>. Задайте новую версию вида <code>X.Y.Z</code> в <code>package.json</code> и <code>package-lock.json</code>. Проверьте <code>npm test</code> и <code>npm run prompts:check</code>.</li>
+<li>В окружении сборки задайте <code>ARTEMIO_UPDATE_URL</code> с адресом каталога HTTPS без параметров запроса, логина и пароля. Манифесты и архивы должны быть доступны по прямым ссылкам. Сборка записывает этот адрес и канал в ресурсы приложения.</li>
+<li>Подготовьте ключи вне дерева проекта. Собирайте каждый формат отдельно. Скрипты создают артефакты на диске. Публикация на сервер выполняется отдельно.</li>
+</ol>
+<h4>macOS</h4>
+<p>Укажите в <code>ARTEMIO_MAC_IDENTITY</code> имя сертификата Developer ID Application из связки ключей и в <code>ARTEMIO_NOTARY_PROFILE</code> имя профиля <code>notarytool</code>. Команда <code>npm run build -- --package-only</code> компилирует модуль захвата, подписывает приложение с Hardened Runtime, отправляет его на нотариализацию Apple, прикрепляет подтверждение и проверяет подпись. Готовые ZIP и JSON находятся в <code>.build/package/Artёmio-darwin-arm64/</code>. Для следующих версий сохраняйте идентификатор приложения и преемственность подписи.</p>
+<p>Без этих переменных и URL используется личный сертификат из <code>node scripts/signing.cjs --setup</code>. Личная сборка подходит для локальной работы. Она не проходит нотариализацию.</p>
+<h4>Windows и Linux</h4>
+<p>Для подписи манифеста один раз создайте ключ Ed25519 в защищённом каталоге вне репозитория и укажите путь к PEM в <code>ARTEMIO_RELEASE_KEY</code>. Для следующих выпусков используйте тот же ключ. На машинах с OpenSSL 3 ключ можно подготовить так, выбрав свободное имя файла.</p>
+<pre><code class="language-sh">umask 077
+mkdir -p "$HOME/.artemio-release"
+export ARTEMIO_RELEASE_KEY="$HOME/.artemio-release/manifest.pem"
+test -e "$ARTEMIO_RELEASE_KEY" || openssl genpkey -algorithm Ed25519 -out "$ARTEMIO_RELEASE_KEY"
+</code></pre>
+<p>В приложение входит открытый ключ. Подпись манифеста защищает имя артефакта, канал, версию, размер и SHA-256. После загрузки клиент проверяет размер и хеш. Перед установкой он повторно проверяет хеш. Закрытый ключ, файлы сертификатов и пароли не публикуются.</p>
+<ul>
+<li>На Windows добавьте <code>signtool</code> в PATH, укажите в <code>ARTEMIO_WINDOWS_SHA1</code> отпечаток сертификата подписи кода из хранилища текущего пользователя. Сборка подписывает исполняемые файлы приложения и захвата, а также установщик с SHA-256 и меткой времени. Команды <code>npm run build:windows:installer</code> и <code>npm run build:windows -- x64</code> создают разные каналы в <code>.build/windows/</code>. Для ARM64 доступен ZIP.</li>
+<li>Для Linux выполните <code>npm run build:linux -- x64 --deb</code> или подставьте <code>arm64</code>. Для одного архива уберите <code>--deb</code>. Результаты находятся в <code>.build/linux/</code>. Подпись Ed25519 проверяется приложением при обновлении. Для установки через APT потребуется собственный подписанный репозиторий.</li>
+</ul>
+<h3 id="publishing-and-testing-a-release">Публикация и проверка</h3>
+<p>При настроенном канале обновлений рядом с каждым пакетом формируется копия архива исходников с суффиксом <code>.source.zip</code>. Манифест содержит адрес <code>source.url</code> и контрольную сумму <code>source.sha256</code>. Загрузите пакет и его архив исходников в один каталог, добавьте прямую ссылку на архив на страницу скачивания и проверьте доступность обоих файлов и их хеши. Затем замените соответствующий JSON в том же каталоге.</p>
+<p>Установите на тестовую машину предыдущую версию с тем же каналом и подписью. Проверьте загрузку, запрет установки во время сеанса, перезапуск и открытие сохранённой встречи. После обновления откройте «О программе» и проверьте текст AGPL, архив исходников и лицензии компонентов без подключения к сети. Для исправления неудачного выпуска опубликуйте новую версию с увеличенным номером.</p>
+<h2 id="artёmio-prompts">Промпты Artёmio</h2>
+<h3 id="editing-a-built-in-prompt">Как изменить встроенную инструкцию</h3>
+<p>Для режима Coding Interview откройте coding.md (<code>src/prompts/modes/coding.md</code>). Текст файла целиком входит в запрос модели. Пишите саму инструкцию без служебного заголовка. При чтении CRLF преобразуется в LF, снимается один завершающий перевод строки. Сохраните параметры вида <code>{{appName}}</code>.</p>
+<ol>
+<li>Измените английский текст. Выполните <code>npm run prompts:check</code>, чтобы увидеть устаревшие переводы.</li>
+<li>Для разового перевода запустите <code>npm run prompts:sync</code>. Для перевода при сохранении файлов запустите <code>npm run prompts:watch</code> в отдельном терминале. Остановить наблюдение можно сочетанием Ctrl+C.</li>
+<li>Проверьте изменённые строки в ru.json (<code>src/prompts/locales/ru.json</code>) и при необходимости отредактируйте поле <code>text</code>. Повторите <code>npm run prompts:check</code> и <code>node --test tests/prompt-catalog.test.cjs</code>. Перезапустите приложение, чтобы перечитать каталог.</li>
+</ol>
+<p>Для автоперевода нужен настроенный Codex CLI. Команды <code>sync</code> и <code>watch</code> отправляют в выбранную в Codex модель только ключи и английские тексты встроенных промптов с отсутствующим или устаревшим переводом. Модель может быть облачной. Для каждого языка создаётся отдельный временный сеанс. История Artёmio, пользовательские режимы и документы в запрос не попадают. Если все переводы актуальны, Codex не запускается.</p>
+<h4>Как добавить перевод без модели</h4>
+<p>Сохраните готовый перевод в отдельном файле Markdown в UTF-8. Например, для режима Coding Interview выполните</p>
+<pre><code class="language-sh">npm run prompts:apply -- ru modes/coding ./coding.ru.md
+npm run prompts:check
+</code></pre>
+<p>Команда <code>prompts:apply</code> проверяет параметры шаблона, вычисляет SHA-256 английского оригинала и обновляет только указанный ключ. Проверьте, что перевод соответствует текущему оригиналу. Если Codex недоступен или вернул некорректные данные, файл этого языка останется без изменений. После устранения ошибки повторите <code>npm run prompts:sync</code> или добавьте перевод вручную.</p>
+<p>Приложение использует готовые переводы. Проверка каталога, CI и сборка не запускают модель.</p>
+<h3 id="catalog-structure">Как устроен каталог</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Путь</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>catalog.json (<code>src/prompts/catalog.json</code>)</td>
+<td>Идентификаторы, порядок и названия режимов, действия, порядок быстрых ответов и список переводимых системных инструкций</td>
+</tr>
+<tr>
+<td>modes (<code>src/prompts/modes</code>)</td>
+<td>18 английских инструкций режимов. Девятнадцатый режим Plain работает отдельно, как прежде</td>
+</tr>
+<tr>
+<td>system (<code>src/prompts/system</code>)</td>
+<td>Общие инструкции, распознавание текста на экране, заметки, параметры ответа, математика, диаграммы и правила для провайдеров</td>
+</tr>
+<tr>
+<td>actions (<code>src/prompts/actions</code>)</td>
+<td>Готовые действия и быстрые ответы. Совпадающие подсказки используют один источник</td>
+</tr>
+<tr>
+<td>locales (<code>src/prompts/locales</code>)</td>
+<td>Для каждого переводимого ключа хранятся текст и SHA-256 исходного Markdown</td>
+</tr>
+<tr>
+<td>legacy-defaults.json (<code>src/prompts/legacy-defaults.json</code>)</td>
+<td>Отпечатки старых значений для загрузки истории без версии. Не перезаписывайте их при обычной правке промпта</td>
+</tr>
+</tbody></table></div>
+<p>Язык интерфейса выбирает стандартные тексты. Язык ответа настраивается отдельно. Для заметок учитывается выбранный язык ответа. Сохранена прежняя область перевода — 18 режимов, четыре общих текста и девять быстрых ответов. Служебные команды и правила форматирования, которые раньше отправлялись на английском, продолжают отправляться на английском. В одном запросе могут сочетаться оба языка.</p>
+<p>Каждая запись перевода зависит от SHA-256 исходного текста. Сам каталог имеет общую версию по содержимому. При отсутствии актуального перевода приложение берёт английскую версию. CI и команды сборки npm останавливаются при пропущенных, устаревших и лишних ключах. Синхронизация проверяет параметры шаблона и записывает файл языка целиком через временный файл. Смысл перевода проверяет разработчик.</p>
+<p>Для нового языка зарегистрируйте язык интерфейса в locales.js (<code>src/shared/locales.js</code>), затем выполните <code>npm run prompts:sync -- de</code>, подставив нужный код вместо <code>de</code>. Проверьте новый словарь. Для новой инструкции существующего режима сохраняйте его идентификатор. Порядок быстрых ответов связан с индексами сочетаний клавиш и вложений.</p>
+<h3 id="how-artёmio-saves-custom-prompts">Как сохраняются пользовательские тексты</h3>
+<p>При сохранении истории Artёmio записывает в <code>history.json</code> объект <code>promptProfile</code> с версией формата, версией каталога и изменёнными общими настройками. Для встроенного режима сохраняются его идентификатор и объект <code>overrides</code>. В нём могут независимо присутствовать <code>name</code>, <code>instructions</code> и <code>notesTemplate</code>. Отсутствие поля означает наследование текущего стандарта. Явно сохранённая пустая инструкция режима остаётся пустой. Очистка общей инструкции возвращает её к стандарту.</p>
+<p>Если изменить только текст Coding Interview, последующее обновление шаблона заметок будет применено автоматически. Инструкция пользователя останется на исходном языке. Сброс встроенного режима возвращает стандартные имя, инструкцию и шаблон заметок. Дубликат получает собственный идентификатор и сохраняет текст независимо от исходного режима. Собственные быстрые ответы по-прежнему хранятся в настройках по номеру сочетания клавиш.</p>
+<p>Старый профиль читается без записи. Переход на новый формат происходит при следующем обычном сохранении. Тексты, отличающиеся от известных стандартов, сохраняются. В старом формате невозможно достоверно отличить ручной ввод, дословно совпадающий с прежним стандартом. В новом формате явное переопределение продолжает действовать, даже если его текст совпал с новым стандартом.</p>
+<p>При планируемом откате на старую версию заранее сохраните копию исходного <code>history.json</code>. Прежняя версия приложения не читает новые переопределения. История неизвестной будущей версии защищена от перезаписи текущим приложением.</p></article>
+    </div>
+  </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="../"><img width="46" height="46" src="../../assets/artemio.png" alt="">Artёmio</a>
+      <div><a href="#licensing">Artёmio · AGPL-3.0-only</a>
+      <small>© 2026 Artem Vasilyev</small></div>
+      <a href="#top">Документация</a>
+      <a href="#data-and-account-usage">Данные и приватность</a>
+      <a href="#top" class="to-top" aria-label="Наверх"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

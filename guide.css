@@ -1,0 +1,88 @@
+.guide .header { border-bottom: 1px solid var(--line) }
+.guide-shell {
+  display: grid;
+  grid-template-columns: minmax(210px, 24%) minmax(0, 800px);
+  justify-content: space-between;
+  align-items: start;
+  gap: 6%;
+  padding: 52px 0 96px;
+}
+.guide-column h1 { font-size: clamp(32px, 4vw, 54px); font-weight: 640; letter-spacing: -.05em }
+aside { position: sticky; top: calc(var(--header) + 18px); max-height: calc(100dvh - var(--header) - 36px); overflow: auto; scrollbar-width: thin; scrollbar-color: #dedfed white; padding: 6px 12px 10px 4px }
+.home-link, .prose a { color: #5741ce; font-weight: 520 }
+.home-link { display: block; font-size: 15px; margin-bottom: 16px }
+.contents summary { font-size: 17px; padding: 11px 0 14px; font-weight: 630; justify-content: space-between }
+.contents summary::after { content: '+'; margin-right: 8px; font-size: 18px }
+.contents[open] summary::after { content: '−' }
+.contents a { display: block; padding: 7px 12px; font-size: 14px; font-weight: 470; line-height: 1.4; letter-spacing: -.014em; color: var(--body); border-left: 2px solid var(--line) }
+.contents a.level-3 { padding-left: 25px; font-size: 13px }
+.contents a[aria-current], .contents a:hover { color: #5542d7; background: #f4f3ff; border-color: var(--accent) }
+search { position: relative; margin: 24px 0 32px }
+search .icon { position: absolute; top: 16px; left: 18px; color: #73738f; pointer-events: none }
+search input { width: 100%; background: #f7f8fe; border: 1px solid #e0e1ec; border-radius: 14px; padding: 0 16px 0 50px; height: 52px }
+.results { z-index: 3; position: absolute; width: 100%; max-height: min(390px,56dvh); overflow: auto; top: calc(100% + 10px); background: white; padding: 12px; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 12px 32px #14162f22 }
+.results button { padding: 14px; border-radius: 9px; display: block; width: 100%; text-align: left; font-size: 14px; overflow-wrap: anywhere; color: var(--body); line-height: 1.55 }
+.results strong { display: block; color: var(--ink); margin-bottom: 4px }
+.results button:hover, .results button:focus-visible { background: #f3f3ff }
+.prose { font-size: 17px; line-height: 1.72; letter-spacing: -.013em; color: #414454; overflow-wrap: anywhere }
+.prose :is(h2,h3) { color: var(--ink); scroll-margin-top: 16px; font-weight: 640 }
+.prose h2 { font-size: 34px; padding-top: 38px; margin-block: 48px 22px; border-top: 1px solid var(--line); line-height: 1.19 }
+.prose h3 { font-size: 25px; margin-block: 32px 16px; letter-spacing: -.032em }
+.prose h4 { font-size: 1.12em; margin-block: 24px 12px; letter-spacing: -.02em; line-height: 1.35; color: var(--ink) }
+.prose strong { font-weight: 625; color: var(--ink) }
+.prose p, .prose ul, .prose ol, .prose pre, .table-scroll { margin-bottom: 20px }
+.prose a { text-decoration: underline; text-decoration-color: #c4bfff; text-underline-offset: .15em }
+.prose a:hover, .home-link:hover { color: #3019ae }
+.prose img { width: auto; height: auto; display: inline-block; vertical-align: middle; border-radius: 12px }
+.prose img[src*="/icons/"] { width: 1.15em; border-radius: 0 }
+.prose img[src*="/badges/"] { border-radius: 0; margin: 2px 0 }
+.guide-banner img { width: 100%; aspect-ratio: 1600 / 625; margin-bottom: 8px }
+.guide-badges { text-align: center; line-height: 1; font-size: 0 }
+.guide-badges a { display: inline-block; vertical-align: middle; max-width: calc(100% - 6px); margin: 3px }
+.prose .guide-badges img { display: block; border-radius: 0; margin: 0 }
+.prose .guide-badges a[data-badge]:not(:has(img)) { background: #41414d; color: white; font-size: 12px; line-height: 16px; padding: 2px 7px; border-radius: 3px; text-decoration: none }
+.guide-badges a:hover { opacity: .85 }
+.guide-intro { text-wrap: pretty }
+.guide-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-bottom: 20px; font-size: 15px }
+.guide-links a { font-weight: 610 }
+.guide-links a[aria-current] { color: var(--ink); text-decoration: none }
+.guide-demo { max-width: 580px; margin: 22px auto }
+.guide-demo video { width: 100%; aspect-ratio: 1200 / 1190; border-radius: 12px }
+.prose li { margin-block: 10px }
+.prose ol, .prose ul { padding-left: 1.4em }
+.prose li::marker { color: var(--accent); font-weight: 610 }
+.prose :not(pre) > code { color: #423b72; font-size: .86em; background: #f1f1f9; padding: .12em .26em; border-radius: 5px }
+.prose details { margin: 16px 0; border-radius: 14px; padding: 0 18px; border: 1px solid var(--line) }
+.prose summary { list-style: none; line-height: 1.5; padding: 16px 0; font-weight: 580; color: var(--ink) }
+.prose summary::before { content: '+'; margin-right: .55em; color: var(--accent) }
+.prose details[open] summary::before { content: '−' }
+.table-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 14px }
+.prose table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.6 }
+.prose th, .prose td { padding: 12px 14px; text-align: left; vertical-align: top; min-width: 110px }
+.prose th { background: #f4f5fb; color: var(--ink); font-weight: 610 }
+.prose td { border-top: 1px solid var(--line) }
+.prose table td > p { margin: 12px 0 0 }
+.prose .interview-table img { aspect-ratio: 632 / 376; width: 100% }
+/* Keep the Quick start anchor stable while the two demo screenshots load. */
+.prose table:has(img[src$="context.png"]) { table-layout: fixed }
+.prose table img[src$="notes.png"] { aspect-ratio: 1500 / 1488; width: 100% }
+.prose table img[src$="context.png"] { aspect-ratio: 2000 / 2100; width: 100% }
+.prose .interview-table td { min-width: 220px; width: 33.333%; border-top: 0 }
+@media (max-width: 819px) {
+  .guide-shell { display: block; padding: 22px 0 60px }
+  aside { position: static; max-height: none; margin-bottom: 24px; padding: 0; overflow: visible }
+  .home-link { display: none }
+  .contents { background: var(--paper); border-radius: 14px; padding: 2px 15px }
+  .contents nav { max-height: 48dvh; overflow-y: auto; margin-bottom: 16px }
+  .contents summary { font-size: 16px }
+  .prose { font-size: 16px }
+  .prose h2 { font-size: 28px }
+  .prose h3 { font-size: 23px }
+  .prose details { padding-inline: 12px }
+  .prose td, .prose th { padding: 10px }
+  .prose table { font-size: 14px }
+  .prose .interview-table td { display: block; width: 100%; padding: 18px }
+}
+@media (max-width: 620px) {
+  .guide-badges br { display: none }
+}

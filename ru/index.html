@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artёmio — ИИ-помощник для встреч, собеседований и работы</title>
+  <meta name="description" content="Бесплатный помощник для macOS, Windows и Linux. Расшифровывает встречи и ищет ответы в коде и документах с помощью Codex, Claude Code или локальных моделей.">
+  <meta name="theme-color" content="#fafaff">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://avslyv.github.io/getartemio/ru/">
+  <meta property="og:title" content="Artёmio — ИИ-помощник для встреч, собеседований и работы">
+  <meta property="og:description" content="Бесплатный помощник для macOS, Windows и Linux. Расшифровывает встречи и ищет ответы в коде и документах с помощью Codex, Claude Code или локальных моделей.">
+  <meta property="og:image" content="https://avslyv.github.io/getartemio/assets/media/banner-ru.png">
+  <link rel="canonical" href="https://avslyv.github.io/getartemio/ru/">
+  <link rel="alternate" hreflang="en" href="https://avslyv.github.io/getartemio/">
+  <link rel="alternate" hreflang="ru" href="https://avslyv.github.io/getartemio/ru/">
+  <link rel="icon" type="image/png" href="../assets/artemio.png">
+  <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=865d5bd97f17">
+
+  <script defer src="../site.js?v=1b16440f77ae"></script>
+</head>
+<body id="top" class="landing">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><img width="46" height="46" src="../assets/artemio.png" alt="">Artёmio</a>
+      <nav id="navigation" aria-label="Основное меню">
+        <a href="#features">Возможности</a>
+        <a href="#demos">Демо</a>
+        <a href="#models">Модели</a>
+        <a href="#start">Быстрый старт</a>
+        <a class="button small" href="./guide/"><svg class="icon icon-book" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg> Справка</a>
+      </nav>
+      <div class="tools">
+        <div class="locale" role="group" aria-label="Язык">
+          <a lang="en" hreflang="en" aria-label="English" href="../" data-switch>EN</a><a lang="ru" hreflang="ru" aria-label="Русский" aria-current="page" href="#top">RU</a>
+        </div>
+        <a class="button small" href="./guide/"><svg class="icon icon-book" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg> Справка</a>
+        <button type="button" class="menu" aria-label="Меню" aria-controls="navigation" aria-expanded="false"><svg class="icon icon-menu" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg class="icon icon-close" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <a class="badge" href="./guide/#licensing"><svg class="icon icon-open-source" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M7.5 20.5a9.6 9.6 0 1 1 9 0l-2.1-4a5.1 5.1 0 1 0-4.8 0Z"/></svg> Бесплатно · Открытый код</a>
+          <h1 id="headline">ИИ-помощник<br>для <span class="rotator" data-words="встреч.|интервью.|работы.">встреч.</span></h1>
+          <p>Artёmio расшифровывает разговор в реальном времени и находит ответы в коде, документах и на скриншотах.</p>
+          <div class="actions">
+            <a class="button primary" href="#start">Начать <svg class="icon icon-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="button github" href="https://github.com/avslyv/artemio" target="_blank" rel="noopener noreferrer" aria-label="GitHub — репозиторий Artёmio (откроется в новой вкладке)">
+              <img src="../assets/providers/github.svg" width="21" height="21" alt="">GitHub
+            </a>
+          </div>
+          <div class="platforms"><a href="#start" data-os="0"><img src="../assets/icons/macos.svg" alt="" width="20" height="20">macOS</a><a href="#start" data-os="1"><img src="../assets/icons/windows.svg" alt="" width="20" height="20">Windows</a><a href="#start" data-os="2"><img src="../assets/icons/linux.svg" alt="" width="20" height="20">Linux</a></div>
+        </div>
+        <div class="stage">
+          <video class="preview" poster="../assets/media/design.png" muted playsinline loop preload="none" width="1200" height="1190" src="../assets/media/system-design.mp4" aria-hidden="true"></video>
+        </div>
+      </div>
+    </section>
+    <div class="integrations">
+      <div class="wrap logo-row">
+        <span>Работает с</span>
+        <a href="#models" class="codex"><img width="30" height="30" src="../assets/providers/codex.svg" alt="">Codex</a>
+        <a href="#models" class="claude"><img width="30" height="30" src="../assets/providers/claude.svg" alt="">Claude Code</a>
+        <a href="#models" class="gemini"><img width="30" height="30" src="../assets/providers/gemini.svg" alt="">Gemini</a>
+        <a href="#models" class="ollama"><img width="30" height="30" src="../assets/providers/ollama.svg" alt="">Ollama</a>
+        <a href="#models" class="lmstudio"><img width="30" height="30" src="../assets/providers/lmstudio.svg" alt="">LM Studio</a>
+        <a href="#models" class="openrouter"><img width="30" height="30" src="../assets/providers/openrouter.svg" alt="">OpenRouter</a>
+      </div>
+    </div>
+
+    <section class="wrap block features" id="features">
+      <div class="feature-text">
+        <span class="eyebrow">Возможности</span>
+        <h2>Задавайте вопросы по ходу встречи</h2>
+        <p>Одно сочетание клавиш отправит снимок экрана и последние реплики. Ответ появится поверх редактора или окна встречи.</p>
+        <div class="feature-options">
+        <div class="feature-item">
+          <h3><button type="button" aria-expanded="true" aria-controls="description-notes" data-feature="notes">
+            <svg class="icon icon-audio" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg> Расшифровка и заметки <svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></h3>
+          <p id="description-notes">Распознавайте звук микрофона и компьютера прямо на устройстве. Включите метки говорящих и сохраните решения со ссылками на реплики.</p>
+        </div>
+<div class="feature-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="description-context" data-feature="context">
+            <svg class="icon icon-folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a1 1 0 0 1 1-1h6l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Zm0 3h20"/></svg> Ответы по вашему проекту <svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></h3>
+          <p id="description-context">Добавьте папку с кодом в Codex или соберите базу знаний из документов проекта. В ответе можно проверить, какие фрагменты попали в запрос.</p>
+        </div>
+<div class="feature-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="description-design" data-feature="design">
+            <svg class="icon icon-nodes" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="16" width="7" height="6" rx="1"/><rect x="15" y="16" width="7" height="6" rx="1"/><path d="M12 7v4m-7 5v-5h14v5"/></svg> Интерактивные схемы <svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></h3>
+          <p id="description-design">Попросите объяснить работу модуля. Переключайте сценарии на схеме и следите за тем, куда уходит запрос, если данных нет в кэше.</p>
+        </div>
+<div class="feature-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="description-code" data-feature="code">
+            <svg class="icon icon-infinity" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7C10.5 7 13.5 17 17.5 17a5 5 0 0 0 0-10C13.5 7 10.5 17 6.5 17a5 5 0 0 1 0-10Z"/></svg> Продолжите диалог <svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></h3>
+          <p id="description-code">Откройте диалог из Codex или Claude Code. Спросите мнение другой модели, переведите код на другой язык или обсудите решение голосом в GPT Live через Codex.</p>
+        </div>
+        </div>
+        <a class="text-link" href="./guide/#controls">Сочетания клавиш <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="feature-pictures">
+        <img class="picture" id="image-notes" loading="lazy" src="../assets/media/notes.png" alt="Расшифровка и заметки">
+        <img class="picture" id="image-context" loading="lazy" src="../assets/media/context.png" alt="Ответы по вашему проекту" hidden>
+        <img class="picture" id="image-design" loading="lazy" src="../assets/media/design.png" alt="Интерактивные схемы" hidden>
+        <img class="picture" id="image-code" loading="lazy" src="../assets/media/code.png" alt="Продолжите диалог" hidden>
+      </div>
+    </section>
+
+    <section class="demo-block" id="demos">
+      <div class="wrap block">
+        <span class="eyebrow">Демо</span>
+        <h2>Как работает Artёmio</h2>
+        <div class="demo-grid">
+          <article>
+            <img class="clip" data-gif="../assets/media/meeting.gif" src="../assets/media/notes.png" width="820" height="814" loading="lazy" alt="От разговора к плану">
+            <h3>От разговора к плану</h3>
+            <p>Приглашать ли все 500 команд в пятницу? Сверьтесь с планом запуска, договоритесь о пилоте на 50 команд и сохраните задачи с исполнителями и сроками.</p>
+          </article>
+<article>
+            <img class="clip" data-gif="../assets/media/system-design.gif" src="../assets/media/design.png" width="820" height="814" loading="lazy" alt="От схемы до запроса SQL">
+            <h3>От схемы до запроса SQL</h3>
+            <p>Два покупателя хотят купить последний товар. Проследите путь запроса на схеме Codex при промахе в кэше и в том же чате попросите Claude Code написать запрос для резерва.</p>
+          </article>
+        </div>
+        <p class="demo-note">Время ответа в демо условное. На практике оно зависит от внешнего сервиса (API) или вашей локальной модели.</p>
+      </div>
+    </section>
+
+    <section id="interviews" class="wrap block">
+      <span class="eyebrow">Технические собеседования</span>
+      <h2>Как Artёmio помогает на техническом собеседовании</h2>
+      <p>Интервьюер показывает код на экране, а условие задачи объясняет вслух. Во время сеанса <a href="./guide/#controls">одним сочетанием клавиш</a> можно отправить в чат и снимок экрана, и расшифровку вопроса.</p>
+      <div class="examples">
+        <article>
+            <img width="632" height="376" alt="Функция fib на Python хранит два соседних числа Фибоначчи" src="../assets/media/interview-coding.webp">
+            <h3>«Можно вычислить число Фибоначчи без рекурсии?»</h3><p>Artёmio предложит заменить рекурсию циклом и объяснит, почему достаточно хранить два соседних числа. Время работы — O(n).</p>
+          </article>
+<article>
+            <img width="632" height="376" alt="Резюме, описание сервиса заказов и результаты нагрузочных тестов" src="../assets/media/interview-materials.webp">
+            <h3>«Как вы ускорили оформление заказа?»</h3><p>По резюме Artёmio напомнит, за какую часть API вы отвечали. В базе знаний найдёт замеры времени ответа до и после оптимизации.</p>
+          </article>
+<article>
+            <img width="632" height="376" alt="Схема чата с выделенным путём от Chat API к Postgres, когда получатель не в сети" src="../assets/media/interview-architecture.webp">
+            <h3>«Как доставить сообщение, если адресат не в сети?»</h3><p>Artёmio построит схему чата с двумя сценариями. Выберите Offline, чтобы увидеть, где хранится сообщение до подключения адресата.</p>
+          </article>
+      </div>
+    </section>
+
+    <section class="models" id="models">
+      <div class="wrap block split">
+        <div>
+          <span class="eyebrow">10 подключений</span>
+          <h2>Работайте с привычными моделями</h2>
+          <p>Уже платите за Codex или Claude Code? Пользуйтесь своим аккаунтом без доплаты за Artёmio. Лимиты тарифа сохраняются.</p>
+          <a class="text-link" href="./guide/#connect-models">Подключить модель <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <div class="connections">
+          <article><svg class="icon icon-infinity" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7C10.5 7 13.5 17 17.5 17a5 5 0 0 0 0-10C13.5 7 10.5 17 6.5 17a5 5 0 0 1 0-10Z"/></svg><h3>Продолжите диалог</h3>
+            <p>Codex · Claude Code · Antigravity CLI</p></article>
+          <article><svg class="icon icon-laptop" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10M4 16h16l2 3a1 1 0 0 1-.85 1.5H2.85A1 1 0 0 1 2 19Z"/></svg><h3>Запустите модель локально</h3>
+            <p>Ollama · LM Studio</p></article>
+          <article><svg class="icon icon-api" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v1M4 19v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1M2 15.5l2.5-7h1l2.5 7M3 13h4m4 2.5v-7h2.5a2 2 0 0 1 0 4H11m7.5-4H22m-1.75 0v7m-1.75 0H22"/></svg><h3>Подключитесь по API</h3>
+            <p>OpenAI · Google Gemini · Anthropic · OpenRouter · Свой сервер, совместимый с OpenAI</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block wrap split start" id="start">
+      <div>
+        <span class="eyebrow">Быстрый старт</span>
+        <h2>Как начать</h2>
+        <p>При первом запуске выберите, разрешить ли доступ к микрофону и экрану. После настройки Artёmio по умолчанию скачает модель распознавания речи GigaAM v4 (около 242 МБ).</p>
+        <ol>
+          <li>Нажмите <strong>Далее</strong>, чтобы выбрать сервис, или <strong>Пропустить</strong>, чтобы сразу перейти на главную.</li>
+          <li>Подключите модель в разделе <strong>Настройки → Аккаунт</strong>.</li>
+          <li>В разделе <strong>Главная</strong> начните встречу или откройте чат и выберите материалы проекта.</li>
+          <li>Проверьте звук и получите согласие участников перед записью.</li>
+        </ol>
+        <div class="start-actions">
+          <a class="button primary" href="https://github.com/avslyv/artemio/releases" target="_blank" rel="noopener noreferrer" aria-label="Скачать Artёmio с GitHub (откроется в новой вкладке)">
+            <svg class="icon icon-download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Скачать
+          </a>
+          <a class="text-link" href="./guide/#quick-start">Пошаговая инструкция <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="os-picker">
+        <div class="os-options">
+          <button type="button" data-os="0" aria-pressed="true" aria-controls="setup-0"><img src="../assets/icons/macos.svg" alt="" width="20" height="20">macOS</button><button type="button" data-os="1" aria-pressed="false" aria-controls="setup-1"><img src="../assets/icons/windows.svg" alt="" width="20" height="20">Windows</button><button type="button" data-os="2" aria-pressed="false" aria-controls="setup-2"><img src="../assets/icons/linux.svg" alt="" width="20" height="20">Linux</button>
+        </div>
+        <article id="setup-0">
+          <h3>macOS 15+ · Apple silicon</h3>
+          <p>Для сборки нужны Node.js 22.12+, npm, отдельный Python 3.12 и Xcode Command Line Tools. Перед переустановкой закройте Artёmio.</p>
+          <h4>Из папки с исходниками</h4>
+          <pre><code>make setup
+make install
+make run</code></pre>
+          <a class="text-link" href="./guide/#macos-requirements">Подробная инструкция <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </article>
+<article id="setup-1">
+          <h3>Windows 10 / 11 · x64, ARM64</h3>
+          <p>Запустите установщик x64 или распакуйте ZIP и откройте artemio.exe. Для сборки архива нужны Node.js 22.12+, npm и .NET 9 SDK. На ARM замените x64 на arm64.</p>
+          <h4>Из папки с исходниками</h4>
+          <pre><code>npm ci
+npm run build:windows -- x64</code></pre>
+          <a class="text-link" href="./guide/#windows">Подробная инструкция <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </article>
+<article id="setup-2">
+          <h3>Linux · x64, ARM64</h3>
+          <p>Установите .deb в Debian, Ubuntu или Mint. На других системах с glibc распакуйте tar.gz и запустите ./artemio. Для сборки нужны Node.js 22.12+ и npm. На ARM замените x64 на arm64.</p>
+          <h4>Из папки с исходниками</h4>
+          <pre><code>npm ci
+npm run build:linux -- x64</code></pre>
+          <a class="text-link" href="./guide/#linux">Подробная инструкция <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap block split faq" id="faq">
+      <div>
+        <span class="eyebrow">Вопросы</span>
+        <h2>Перед первым звонком</h2>
+        <a class="text-link" href="./guide/">Открыть руководство <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div><details>
+        <summary>Сколько стоит Artёmio?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p>Artёmio можно использовать бесплатно. За подключение своих аккаунтов Codex и Claude Code доплачивать не нужно. Лимиты тарифов и стоимость запросов по API определяет провайдер.</p><a class="text-link" href="./guide/#how-it-compares">Сравнить с аналогами <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </details>
+<details>
+        <summary>Можно ли работать без сети?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p>Да. Заранее скачайте речевую модель и модель для чата. Используйте локальное распознавание вместе с Ollama или LM Studio на своём компьютере. Локальный CLI может обращаться к облаку.</p><a class="text-link" href="./guide/#data-and-account-usage">Данные и аккаунты <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </details>
+<details>
+        <summary>Какие языки распознаёт приложение?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p>По умолчанию GigaAM v4 распознаёт русский и английский. Whisper large-v3-turbo определяет 99 языков, а Parakeet TDT v3 поддерживает 25 европейских языков. Язык интерфейса и ответов выбирается отдельно.</p><a class="text-link" href="./guide/#speech-model-downloads">Размеры моделей <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </details>
+<details>
+        <summary>Как настроить помощника под себя?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p>Выберите один из 19 режимов для работы, собеседований или учёбы. Скопируйте режим, задайте роль, тон, инструкции и шаблон заметок. Термины проекта добавьте в словарь.</p><a class="text-link" href="./guide/#built-in-modes">Все режимы <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </details>
+<details>
+        <summary>Будет ли видно окно при демонстрации экрана?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p>В режиме конфиденциальности Artёmio просит macOS и Windows исключить окно из захвата. Некоторые программы всё равно могут его показать. В Linux такой защиты нет. Проверьте демонстрацию до встречи.</p><a class="text-link" href="./guide/#limits">Ограничения и форматы файлов <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </details></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top"><img width="46" height="46" src="../assets/artemio.png" alt="">Artёmio</a>
+      <div><a href="./guide/#licensing">Artёmio · AGPL-3.0-only</a>
+      <small>© 2026 Artem Vasilyev</small></div>
+      <a href="./guide/">Документация</a>
+      <a href="./guide/#data-and-account-usage">Данные и приватность</a>
+      <a href="#top" class="to-top" aria-label="Наверх"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
