@@ -225,8 +225,8 @@ main video, main img[src*="/media/"] { pointer-events: none }
 }
 .feature-item .icon:first-child { color: var(--accent) }
 .icon-plus { margin-left: auto; transition: transform .25s }
-.feature-item button[aria-expanded=true] .icon-plus, .faq details[open] .icon-plus { transform: rotate(45deg) }
-.feature-item button:hover, .faq summary:hover { color: var(--accent) }
+.feature-item button[aria-expanded=true] .icon-plus, .landing details[open] .icon-plus { transform: rotate(45deg) }
+.feature-item button:hover, .landing summary:hover { color: var(--accent) }
 .feature-item p { font-size: 16px; margin: -5px 16px 21px 36px }
 .feature-pictures {
   position: relative;
@@ -268,6 +268,9 @@ main video, main img[src*="/media/"] { pointer-events: none }
 .start-actions .text-link { margin-top: 0 }
 .os-picker { padding: 12px; border-radius: 26px; border: 1px solid var(--line); background: white; box-shadow: 0 14px 54px #3828850f }
 .os-picker article { padding: 28px 20px 20px }
+.os-picker details { margin: 14px 0; padding: 14px 16px; background: var(--paper); border-radius: 14px }
+.os-picker summary { display: flex; align-items: center; gap: 12px; font-weight: 570; list-style: none }
+.os-picker details .text-link { margin-top: 12px }
 .os-options { display: flex; border-radius: 16px; padding: 5px; background: #f0f1f8 }
 .os-options button { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 570; gap: 10px; padding: 13px 0; border-radius: 12px; font-size: 15px }
 .os-options button[aria-pressed=true] { background: white; box-shadow: 0 2px 6px #1315221a }

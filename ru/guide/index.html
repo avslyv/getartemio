@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="ru" href="https://avslyv.github.io/getartemio/ru/guide/">
   <link rel="icon" type="image/png" href="../../assets/artemio.png">
   <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=865d5bd97f17">
+  <link rel="stylesheet" href="../../styles.css?v=625a6a27546f">
   <link rel="stylesheet" href="../../guide.css?v=01d7d4d79e3b">
   <script defer src="../../site.js?v=1b16440f77ae"></script>
 </head>
@@ -60,6 +60,7 @@
 <a class="level-2" href="#windows">Windows</a>
 <a class="level-2" href="#linux">Linux</a>
 <a class="level-2" href="#macos-requirements">Требования для macOS</a>
+<a class="level-3" href="#first-launch-on-macos">Первый запуск на macOS</a>
 <a class="level-2" href="#build-and-run">Сборка и запуск на macOS</a>
 <a class="level-3" href="#permissions-and-signing">Разрешения и подпись</a>
 <a class="level-2" href="#connect-models">Подключение моделей</a>
@@ -161,7 +162,7 @@
 <p class="demo-note">Время ответа в демо условное. На практике оно зависит от внешнего сервиса (API) или вашей локальной модели.</p>
 <h2 id="quick-start">Быстрый старт</h2>
 <ol>
-<li>Установите или соберите приложение для <a href="#macos-requirements">macOS</a>, <a href="#windows">Windows</a> или <a href="#linux">Linux</a>. При первом запуске выберите, разрешить ли доступ к микрофону и экрану. Нажмите <strong>Далее</strong>, чтобы выбрать сервис, или <strong>Пропустить</strong>, чтобы сразу перейти на главную. После завершения настройки по умолчанию загружается <strong>GigaAM v4</strong> (около 242 МБ).</li>
+<li>Установите или соберите приложение для <a href="#macos-requirements">macOS</a>, <a href="#windows">Windows</a> или <a href="#linux">Linux</a>. Если Mac блокирует запуск, <a href="#first-launch-on-macos">проверьте настройки безопасности</a>. При первом запуске выберите, разрешить ли доступ к микрофону и экрану. Нажмите <strong>Далее</strong>, чтобы выбрать сервис, или <strong>Пропустить</strong>, чтобы сразу перейти на главную. После завершения настройки по умолчанию загружается <strong>GigaAM v4</strong> (около 242 МБ).</li>
 <li>В разделе <strong>Панель управления → Настройки → Аккаунт</strong> <a href="#connect-models">подключите модель</a>. Для локальных ответов запустите Ollama или LM Studio на этом компьютере и выберите скачанную модель. Для снимков экрана нужна поддержка изображений.</li>
 <li>В разделе <strong>Главная</strong> выберите <strong>Новая встреча</strong> или <strong>Продолжить чат проекта</strong>. Выберите режим под вашу задачу, например <strong>Рабочая встреча</strong> или <strong>Переговоры</strong>. В плавающем окне рядом с режимом можно выбрать профиль с вашими материалами.</li>
 <li>Выберите <strong>Быстрые настройки → Проверить звук</strong>. С согласия участников нажмите <strong>Начать сеанс</strong>. Спросите, например, «Как вежливо предложить другой срок?» и нажмите <strong>Отправить</strong>. Ассистент учтёт последние реплики. При желании сохраните договорённости в разделе <strong>Сеанс → Составить заметки</strong>.</li>
@@ -396,6 +397,16 @@
 </li>
 <li>Интернет для облачных сервисов и первой загрузки локальной модели распознавания речи.</li>
 </ul>
+<h3 id="first-launch-on-macos">Первый запуск на macOS</h3>
+<p>Скачайте ZIP для macOS со <a href="https://github.com/avslyv/artemio/releases">страницы релизов Artёmio на GitHub</a>, распакуйте его и перенесите Artёmio в папку «Программы». Откройте приложение двойным щелчком.</p>
+<p>Сборку для GitHub мы подписываем сами и не отправляем на проверку Apple. Поэтому при первом запуске macOS может сообщить, что не удаётся проверить приложение или разработчика. Разрешайте запуск, только если доверяете источнику и уверены, что файл не изменён.</p>
+<ol>
+<li>Закройте предупреждение и откройте <strong>Системные настройки → Конфиденциальность и безопасность</strong>.</li>
+<li>Прокрутите вниз до раздела <strong>Безопасность</strong>. Рядом с сообщением о блокировке Artёmio нажмите <strong>Всё равно открыть</strong>. Кнопка доступна около часа после попытки запуска.</li>
+<li>Подтвердите запуск. По запросу macOS введите пароль или используйте Touch ID.</li>
+</ol>
+<p><strong>Если на Mac разрешены только приложения из App Store</strong>, в том же разделе можно выбрать <strong>App Store и от подтверждённых разработчиков</strong>. Для этого может понадобиться пароль администратора. Настройка действует для всех приложений, но macOS всё равно может попросить отдельно подтвердить запуск Artёmio.</p>
+<p><strong>Если macOS сообщает, что приложение повреждено или навредит Mac, не открывайте его.</strong> <a href="https://support.apple.com/ru-ru/102445">Как различать предупреждения macOS</a></p>
 <h2 id="build-and-run">Сборка и запуск на macOS</h2>
 <p>Для обновления закройте Artёmio и выполните <code>make install</code>, затем <code>make run</code>. Установщик обновляет существующую копию в <code>/Applications</code> или <code>~/Applications</code> и сохраняет символическую ссылку между ними. При первой установке используется <code>~/Applications</code>. В приложение входят Python, библиотеки и скрипты. Для запуска папка с исходниками не нужна.</p>
 <p>Для первой сборки создайте окружение с автономным интерпретатором, например командой <code>uv venv --python 3.12 --managed-python --seed .venv</code>. Выполните <code>make</code>, чтобы увидеть список команд. <code>make setup</code> устанавливает зависимости из файлов блокировки и готовит локальную подпись. <code>make build</code> создаёт подписанный пакет в <code>.build/package</code> без установки. <code>make dev</code> запускает приложение из исходников с отдельными данными. <code>make dev-ui</code> открывает пример переписки. <code>make check</code> запускает линтеры и офлайн-тесты.</p>

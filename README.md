@@ -8,6 +8,8 @@
 
 This repository contains the static landing page and user guide for Artёmio. The English pages are at `/` and `/guide/`, and the Russian pages are at `/ru/` and `/ru/guide/`. The EN/RU switch preserves the section link in the URL. Both guides include a table of contents and local search.
 
+If macOS blocks Artёmio, see [First launch on macOS](https://avslyv.github.io/getartemio/guide/#first-launch-on-macos).
+
 ## Local preview
 
 Run the following command from the website repository root. You can preview the generated pages without Node.js.

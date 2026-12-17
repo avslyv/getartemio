@@ -35,11 +35,20 @@ export function landing(readme, ru) {
       t('Resume a Codex or Claude Code conversation. Switch providers for a second opinion, translate a code block or talk it through with GPT Live in Codex.',
         'Откройте диалог из Codex или Claude Code. Спросите мнение другой модели, переведите код на другой язык или обсудите решение голосом в GPT Live через Codex.')]
   ]
+  const macInstall = `
+          <p>${t('Unzip the macOS download, move Artёmio to Applications and open it.',
+            'Распакуйте ZIP для macOS, перенесите Artёmio в папку «Программы» и откройте приложение.')}</p>
+          <details>
+            <summary>${t('Mac blocked the app?', 'Mac блокирует запуск?')}${icon('plus',18)}</summary>
+            <p>${t('If macOS can’t verify Artёmio, continue only if you trust the source. Go to <strong>System Settings → Privacy &amp; Security</strong>. Click <strong>Open Anyway</strong> next to Artёmio and confirm with your password or Touch ID if prompted.',
+              'Если macOS не может проверить Artёmio, сначала убедитесь, что доверяете источнику. Откройте <strong>Системные настройки → Конфиденциальность и безопасность</strong>. Рядом с Artёmio нажмите <strong>Всё равно открыть</strong>. По запросу подтвердите запуск паролем или через Touch ID.')}</p>
+            ${link('first-launch-on-macos', t('First launch on macOS', 'Первый запуск на Mac'))}
+          </details>`
   const steps = [
     ['macos-requirements', 'macOS 15+ · Apple silicon',
       t('For a source build, install Node.js 22.12+, npm, standalone Python 3.12 and Xcode Command Line Tools. Quit Artёmio before reinstalling.',
         'Для сборки нужны Node.js 22.12+, npm, отдельный Python 3.12 и Xcode Command Line Tools. Перед переустановкой закройте Artёmio.'),
-      'make setup\nmake install\nmake run'],
+      'make setup\nmake install\nmake run', macInstall],
     ['windows', 'Windows 10 / 11 · x64, ARM64',
       t('Use the x64 installer or extract the portable ZIP and open artemio.exe. To build the ZIP, install Node.js 22.12+, npm and .NET 9 SDK. For ARM, replace x64 with arm64.',
         'Запустите установщик x64 или распакуйте ZIP и откройте artemio.exe. Для сборки архива нужны Node.js 22.12+, npm и .NET 9 SDK. На ARM замените x64 на arm64.'),
@@ -204,8 +213,8 @@ export function landing(readme, ru) {
         <div class="os-options">
           ${platforms.map((name,i) => `<button type="button" data-os="${i}" aria-pressed="${i===0}" aria-controls="setup-${i}">${os(name)}</button>`).join('')}
         </div>
-        ${steps.map(([id,name,desc,code],i) => `<article id="setup-${i}">
-          <h3>${name}</h3>
+        ${steps.map(([id,name,desc,code,install = ''],i) => `<article id="setup-${i}">
+          <h3>${name}</h3>${install}
           <p>${desc}</p>
           <h4>${t('From the project directory', 'Из папки с исходниками')}</h4>
           <pre><code>${code}</code></pre>

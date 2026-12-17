@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="ru" href="https://avslyv.github.io/getartemio/ru/">
   <link rel="icon" type="image/png" href="../assets/artemio.png">
   <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=865d5bd97f17">
+  <link rel="stylesheet" href="../styles.css?v=625a6a27546f">
 
   <script defer src="../site.js?v=1b16440f77ae"></script>
 </head>
@@ -194,6 +194,12 @@
         </div>
         <article id="setup-0">
           <h3>macOS 15+ · Apple silicon</h3>
+          <p>Распакуйте ZIP для macOS, перенесите Artёmio в папку «Программы» и откройте приложение.</p>
+          <details>
+            <summary>Mac блокирует запуск?<svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+            <p>Если macOS не может проверить Artёmio, сначала убедитесь, что доверяете источнику. Откройте <strong>Системные настройки → Конфиденциальность и безопасность</strong>. Рядом с Artёmio нажмите <strong>Всё равно открыть</strong>. По запросу подтвердите запуск паролем или через Touch ID.</p>
+            <a class="text-link" href="./guide/#first-launch-on-macos">Первый запуск на Mac <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </details>
           <p>Для сборки нужны Node.js 22.12+, npm, отдельный Python 3.12 и Xcode Command Line Tools. Перед переустановкой закройте Artёmio.</p>
           <h4>Из папки с исходниками</h4>
           <pre><code>make setup
