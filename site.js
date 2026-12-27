@@ -216,8 +216,8 @@ function setupHero(video) {
 }
 if ($('.preview')) setupHero($('.preview'))
 
-// Keep demonstrations inline and stop them off screen or when motion is reduced.
-for (const media of $$('video, img[data-gif]')) {
+// Only the short, looping demos play automatically.
+for (const media of $$('video[loop], img[data-gif]')) {
   const poster = media.getAttribute('src')
   let visible = false
   function update() {
@@ -237,6 +237,43 @@ for (const media of $$('video, img[data-gif]')) {
   reduced.addEventListener('change', update)
   document.addEventListener('visibilitychange', update)
 }
+
+function setupInterview(player) {
+  function start() {
+    player.play().catch(() => { /* Keep native controls available if playback is blocked. */ })
+    const bounds = player.getBoundingClientRect()
+    if (bounds.top < header.offsetHeight || bounds.bottom > innerHeight) {
+      player.scrollIntoView({block: 'center', behavior: reduced.matches ? 'instant' : 'smooth'})
+    }
+  }
+
+  const play = $('.interview-play')
+  play.hidden = false
+  play.addEventListener('click', start)
+  player.addEventListener('playing', () => {
+    if (document.activeElement === play) player.focus({preventScroll: true})
+    play.hidden = true
+  }, {once: true})
+
+  const chapters = $$('[data-chapter]')
+  if (!chapters.length) return
+  $('.chapters').hidden = false
+  for (const button of chapters) {
+    button.addEventListener('click', () => {
+      player.currentTime = Number(button.dataset.chapter)
+      start()
+    })
+  }
+  player.addEventListener('timeupdate', () => {
+    const active = chapters.findLast(button => Number(button.dataset.chapter) <= player.currentTime)
+    for (const button of chapters) {
+      if (button === active && !player.ended) button.setAttribute('aria-current', 'true')
+      else button.removeAttribute('aria-current')
+    }
+  })
+}
+
+if ($('#interview-video')) setupInterview($('#interview-video'))
 
 const featureButtons = $$('[data-feature]')
 function selectFeature(selected) {

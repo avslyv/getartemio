@@ -29,10 +29,20 @@ const paths = {
   api: '<path d="M4 5V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v1M4 19v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1M2 15.5l2.5-7h1l2.5 7M3 13h4m4 2.5v-7h2.5a2 2 0 0 1 0 4H11m7.5-4H22m-1.75 0v7m-1.75 0H22"/>',
   search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
   plus: '<path d="M4 12h16M12 4v16"/>',
+  play: '<path d="M7 4v16l13-8Z" fill="currentColor"/>',
 }
 
 export function icon(name, size = 20) {
   return `<svg class="icon icon-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`
+}
+
+export function interviewVideo(media, ru) {
+  const file = media + (ru ? 'interview' : 'interview-en')
+  const label = ru ? 'Собеседование с Artёmio. Python и проектирование Uber' : 'Interview with Artёmio. Python and Uber system design'
+  return `<div class="interview-player">
+          <video id="interview-video" controls muted playsinline preload="none" width="1200" height="1500" aria-label="${label}" poster="${file}.webp" src="${file}.mp4">${label}</video>
+          <button type="button" class="interview-play" hidden aria-controls="interview-video" aria-label="${ru ? 'Смотреть собеседование' : 'Play interview'}">${icon('play', 28)}</button>
+        </div>`
 }
 
 export function layout({ ru, guide, canonical, content, description: summary }) {
@@ -51,6 +61,7 @@ export function layout({ ru, guide, canonical, content, description: summary }) 
   const brand = `<a class="brand" href="${home || '#top'}"><img width="46" height="46" src="${root}assets/artemio.png" alt="">Artёmio</a>`
   const nav = [
     ['features', t('Features', 'Возможности')], ['demos', t('Demos', 'Демо')],
+    ['interviews', t('Interview', 'Интервью')],
     ['models', t('Models', 'Модели')], ['start', t('Quick start', 'Быстрый старт')]
   ].map(([id, name]) => `<a href="${home}#${id}">${name}</a>`).join('\n        ')
   const docLink = guide ? `<a class="button small" href="${home}">${t('Home', 'Главная')} ${icon('external',16)}</a>`

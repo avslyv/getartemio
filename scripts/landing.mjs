@@ -1,4 +1,4 @@
-import { icon } from './shared.mjs'
+import { icon, interviewVideo } from './shared.mjs'
 
 export const platforms = ['macOS', 'Windows', 'Linux']
 const providers = [
@@ -81,10 +81,14 @@ export function landing(readme, ru) {
       'limits', t('Limits and supported files', 'Ограничения и форматы файлов')]
   ]
   const interview = readme.querySelector('.interview-table')
-  const intro = interview.closest('.table-scroll').previousElementSibling
-  const interviewTitle = intro.previousElementSibling.textContent
-  const interviewIntro = intro.cloneNode(true)
+  const interviewHeading = readme.querySelector('#how-artёmio-helps-during-a-technical-interview')
+  const interviewIntro = interviewHeading.nextElementSibling.cloneNode(true)
   interviewIntro.querySelector('a[href="#controls"]').setAttribute('href', './guide/#controls')
+  const chapters = [
+    [0, t('Retrying a ride request after a timeout', 'Повторный заказ после таймаута')],
+    [8.25, t('Finding the fastest route in Python', 'Поиск быстрого маршрута на Python')],
+    [27.25, t('System design for Uber', 'Проектирование Uber')]
+  ]
   const examples = interview.querySelectorAll('td')
   const demoNote = readme.querySelector('.demo-note').textContent
   const words = t(['meetings.', 'interviews.', 'daily work.'], ['встреч.', 'интервью.', 'работы.'])
@@ -153,9 +157,19 @@ export function landing(readme, ru) {
     </section>
 
     <section id="interviews" class="wrap block">
-      <span class="eyebrow">${t('Technical interviews', 'Технические собеседования')}</span>
-      <h2>${interviewTitle}</h2>
-      ${interviewIntro.outerHTML}
+      <div class="interview-feature">
+        <div class="interview-copy">
+          <span class="eyebrow">${t('Interview demo', 'Видео собеседования')} · 1:25</span>
+          <h2>${interviewHeading.textContent}</h2>
+          ${interviewIntro.outerHTML}
+        </div>
+        ${interviewVideo(media, ru)}
+        <div class="chapters" role="group" aria-label="${t('Video chapters', 'Главы видео')}" hidden>
+          ${chapters.map(([start, title]) => `<button type="button" aria-controls="interview-video" data-chapter="${start}">
+            ${icon('play', 15)} ${title}<span>0:${String(Math.floor(start)).padStart(2, '0')}</span>
+          </button>`).join('\n          ')}
+        </div>
+      </div>
       <div class="examples">
         ${Array.from(examples, td => {
           const img = td.querySelector('img')

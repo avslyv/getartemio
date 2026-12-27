@@ -16,9 +16,9 @@
   <link rel="alternate" hreflang="ru" href="https://avslyv.github.io/getartemio/ru/">
   <link rel="icon" type="image/png" href="../assets/artemio.png">
   <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=625a6a27546f">
+  <link rel="stylesheet" href="../styles.css?v=c250936a541b">
 
-  <script defer src="../site.js?v=1b16440f77ae"></script>
+  <script defer src="../site.js?v=5751682e8195"></script>
 </head>
 <body id="top" class="landing">
   <a class="skip" href="#main">К содержанию</a>
@@ -28,6 +28,7 @@
       <nav id="navigation" aria-label="Основное меню">
         <a href="#features">Возможности</a>
         <a href="#demos">Демо</a>
+        <a href="#interviews">Интервью</a>
         <a href="#models">Модели</a>
         <a href="#start">Быстрый старт</a>
         <a class="button small" href="./guide/"><svg class="icon icon-book" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg> Справка</a>
@@ -132,9 +133,28 @@
     </section>
 
     <section id="interviews" class="wrap block">
-      <span class="eyebrow">Технические собеседования</span>
-      <h2>Как Artёmio помогает на техническом собеседовании</h2>
-      <p>Интервьюер показывает код на экране, а условие задачи объясняет вслух. Во время сеанса <a href="./guide/#controls">одним сочетанием клавиш</a> можно отправить в чат и снимок экрана, и расшифровку вопроса.</p>
+      <div class="interview-feature">
+        <div class="interview-copy">
+          <span class="eyebrow">Видео собеседования · 1:25</span>
+          <h2>Как Artёmio помогает на техническом собеседовании</h2>
+          <p>Интервьюер показывает код на экране, а условие задачи объясняет вслух. Во время сеанса <a href="./guide/#controls">одним сочетанием клавиш</a> можно отправить в чат и снимок экрана, и расшифровку вопроса.</p>
+        </div>
+        <div class="interview-player">
+          <video id="interview-video" controls muted playsinline preload="none" width="1200" height="1500" aria-label="Собеседование с Artёmio. Python и проектирование Uber" poster="../assets/media/interview.webp" src="../assets/media/interview.mp4">Собеседование с Artёmio. Python и проектирование Uber</video>
+          <button type="button" class="interview-play" hidden aria-controls="interview-video" aria-label="Смотреть собеседование"><svg class="icon icon-play" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></button>
+        </div>
+        <div class="chapters" role="group" aria-label="Главы видео" hidden>
+          <button type="button" aria-controls="interview-video" data-chapter="0">
+            <svg class="icon icon-play" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg> Повторный заказ после таймаута<span>0:00</span>
+          </button>
+          <button type="button" aria-controls="interview-video" data-chapter="8.25">
+            <svg class="icon icon-play" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg> Поиск быстрого маршрута на Python<span>0:08</span>
+          </button>
+          <button type="button" aria-controls="interview-video" data-chapter="27.25">
+            <svg class="icon icon-play" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg> Проектирование Uber<span>0:27</span>
+          </button>
+        </div>
+      </div>
       <div class="examples">
         <article>
             <img width="632" height="376" alt="Функция fib на Python хранит два соседних числа Фибоначчи" src="../assets/media/interview-coding.webp">

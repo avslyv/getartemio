@@ -16,9 +16,9 @@
   <link rel="alternate" hreflang="ru" href="https://avslyv.github.io/getartemio/ru/">
   <link rel="icon" type="image/png" href="./assets/artemio.png">
   <link rel="preload" href="./assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=625a6a27546f">
+  <link rel="stylesheet" href="./styles.css?v=c250936a541b">
 
-  <script defer src="./site.js?v=1b16440f77ae"></script>
+  <script defer src="./site.js?v=5751682e8195"></script>
 </head>
 <body id="top" class="landing">
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +28,7 @@
       <nav id="navigation" aria-label="Main">
         <a href="#features">Features</a>
         <a href="#demos">Demos</a>
+        <a href="#interviews">Interview</a>
         <a href="#models">Models</a>
         <a href="#start">Quick start</a>
         <a class="button small" href="./guide/"><svg class="icon icon-book" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg> Docs</a>
@@ -132,9 +133,28 @@
     </section>
 
     <section id="interviews" class="wrap block">
-      <span class="eyebrow">Technical interviews</span>
-      <h2>How Artёmio helps during a technical interview</h2>
-      <p>The interviewer shares code on screen and explains the problem out loud. During a session, <a href="./guide/#controls">one keyboard shortcut</a> sends both the screenshot and a transcript of the question to the chat.</p>
+      <div class="interview-feature">
+        <div class="interview-copy">
+          <span class="eyebrow">Interview demo · 1:25</span>
+          <h2>How Artёmio helps during a technical interview</h2>
+          <p>The interviewer shares code on screen and explains the problem out loud. During a session, <a href="./guide/#controls">one keyboard shortcut</a> sends both the screenshot and a transcript of the question to the chat.</p>
+        </div>
+        <div class="interview-player">
+          <video id="interview-video" controls muted playsinline preload="none" width="1200" height="1500" aria-label="Interview with Artёmio. Python and Uber system design" poster="./assets/media/interview-en.webp" src="./assets/media/interview-en.mp4">Interview with Artёmio. Python and Uber system design</video>
+          <button type="button" class="interview-play" hidden aria-controls="interview-video" aria-label="Play interview"><svg class="icon icon-play" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></button>
+        </div>
+        <div class="chapters" role="group" aria-label="Video chapters" hidden>
+          <button type="button" aria-controls="interview-video" data-chapter="0">
+            <svg class="icon icon-play" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg> Retrying a ride request after a timeout<span>0:00</span>
+          </button>
+          <button type="button" aria-controls="interview-video" data-chapter="8.25">
+            <svg class="icon icon-play" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg> Finding the fastest route in Python<span>0:08</span>
+          </button>
+          <button type="button" aria-controls="interview-video" data-chapter="27.25">
+            <svg class="icon icon-play" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg> System design for Uber<span>0:27</span>
+          </button>
+        </div>
+      </div>
       <div class="examples">
         <article>
             <img width="632" height="376" alt="A Python loop that keeps track of two consecutive Fibonacci numbers" src="./assets/media/interview-coding.webp">

@@ -48,6 +48,7 @@ search input { width: 100%; background: #f7f8fe; border: 1px solid #e0e1ec; bord
 .guide-links a[aria-current] { color: var(--ink); text-decoration: none }
 .guide-demo { max-width: 580px; margin: 22px auto }
 .guide-demo video { width: 100%; aspect-ratio: 1200 / 1190; border-radius: 12px }
+.prose .interview-player { margin: 24px auto 36px }
 .prose li { margin-block: 10px }
 .prose ol, .prose ul { padding-left: 1.4em }
 .prose li::marker { color: var(--accent); font-weight: 610 }

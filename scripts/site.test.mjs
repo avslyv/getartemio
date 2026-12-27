@@ -64,7 +64,7 @@ for (const [url, document] of pages) {
 
     test(`${path} keeps the localized README intro and badges without a second contents menu`, () => {
       const intro = document.querySelector('.prose .guide-intro')
-      const headline = lang === 'ru' ? 'ИИ-помощник с открытым исходным кодом' : 'An open-source AI assistant'
+      const headline = lang === 'ru' ? 'ИИ-ассистент с открытым кодом' : 'Open-source AI assistant'
       assert.ok(intro?.textContent.trim().startsWith(headline))
       for (const meta of ['meta[name="description"]', 'meta[property="og:description"]']) {
         assert.ok(document.querySelector(meta).getAttribute('content').startsWith(headline))
@@ -116,6 +116,21 @@ for (const [url, document] of pages) {
     }
   })
 
+  test(`${path} offers the localized interview on demand`, () => {
+    const file = lang === 'ru' ? 'interview' : 'interview-en'
+    assert.equal(all('video[controls]').length, 1)
+    const video = document.querySelector('#interview-video[controls][muted][playsinline][aria-label][preload="none"]')
+    assert.ok(video.getAttribute('src').endsWith(`/media/${file}.mp4`))
+    assert.ok(video.getAttribute('poster').endsWith(`/media/${file}.webp`))
+    assert.ok(!video.hasAttribute('autoplay') && !video.hasAttribute('loop'))
+    assert.ok(document.querySelector('.interview-play[aria-controls="interview-video"][aria-label]'))
+    assert.ok(document.querySelector('#navigation a[href$="#interviews"]'))
+    if (!path.includes('guide/')) {
+      const chapters = all('#interviews [data-chapter][aria-controls="interview-video"]')
+      assert.deepEqual(chapters.map(button => Number(button.dataset.chapter)), [0, 8.25, 27.25])
+    }
+  })
+
   test(`${path} includes the README demonstrations and current setup`, () => {
     for (const demo of ['meeting', 'system-design']) {
       const media = path.includes('guide/')
@@ -123,7 +138,7 @@ for (const [url, document] of pages) {
         : `img[data-gif$="/${demo}.gif"]`
       assert.ok(document.querySelector(media), media)
     }
-    assert.equal(all('dialog, [data-view], .gif-toggle, .icon-expand, video[controls], a[href*="/media/"]').length, 0)
+    assert.equal(all('dialog, [data-view], .gif-toggle, .icon-expand, a[href*="/media/"]').length, 0)
     assert.equal(all('img[src*="/interview-"]').length, 3)
     assert.ok(document.body.textContent.includes('GigaAM v4'))
     const setup = path.includes('guide/') ? '#quick-start + ol' : '#start ol'
@@ -145,7 +160,7 @@ for (const [url, document] of pages) {
       const download = document.querySelector('#start a.button[href="https://github.com/avslyv/artemio/releases"]')
       assert.equal(download?.textContent.trim(), lang === 'ru' ? 'Скачать' : 'Download')
       assert.equal(all('.stage a, .stage button, .demo-grid button, .demo-grid a, .feature-pictures a').length, 0)
-      assert.ok(document.querySelector('#interviews > p a[href="./guide/#controls"]'))
+      assert.ok(document.querySelector('#interviews p a[href="./guide/#controls"]'))
       assert.equal(all('button[data-os]').length, 3)
       assert.equal(all('.feature-pictures img').length, 4)
       assert.equal(all('video[muted][playsinline][loop]').length, 1)

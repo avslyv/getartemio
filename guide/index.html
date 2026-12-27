@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Artёmio guide</title>
-  <meta name="description" content="An open-source AI assistant for your screen, conversations, and documents. Get real-time transcription and answers based on your screenshots, code, and project files. Works with Codex, Claude Code, and local models.">
+  <meta name="description" content="Open-source AI assistant for meetings and interviews. Get real-time answers based on live transcripts, screenshots, and project files. Works with Codex, Claude Code, and local models.">
   <meta name="theme-color" content="#fafaff">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://avslyv.github.io/getartemio/guide/">
   <meta property="og:title" content="Artёmio guide">
-  <meta property="og:description" content="An open-source AI assistant for your screen, conversations, and documents. Get real-time transcription and answers based on your screenshots, code, and project files. Works with Codex, Claude Code, and local models.">
+  <meta property="og:description" content="Open-source AI assistant for meetings and interviews. Get real-time answers based on live transcripts, screenshots, and project files. Works with Codex, Claude Code, and local models.">
   <meta property="og:image" content="https://avslyv.github.io/getartemio/assets/media/banner-en.png">
   <link rel="canonical" href="https://avslyv.github.io/getartemio/guide/">
   <link rel="alternate" hreflang="en" href="https://avslyv.github.io/getartemio/guide/">
   <link rel="alternate" hreflang="ru" href="https://avslyv.github.io/getartemio/ru/guide/">
   <link rel="icon" type="image/png" href="../assets/artemio.png">
   <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=625a6a27546f">
-  <link rel="stylesheet" href="../guide.css?v=01d7d4d79e3b">
-  <script defer src="../site.js?v=1b16440f77ae"></script>
+  <link rel="stylesheet" href="../styles.css?v=c250936a541b">
+  <link rel="stylesheet" href="../guide.css?v=c2f38812fca6">
+  <script defer src="../site.js?v=5751682e8195"></script>
 </head>
 <body id="top" class="guide">
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +28,7 @@
       <nav id="navigation" aria-label="Main">
         <a href="../#features">Features</a>
         <a href="../#demos">Demos</a>
+        <a href="../#interviews">Interview</a>
         <a href="../#models">Models</a>
         <a href="../#start">Quick start</a>
         <a class="button small" href="../">Home <svg class="icon icon-external" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
@@ -75,6 +76,7 @@
 <a class="level-2" href="#licensing">Licensing</a>
 <a class="level-2" href="#acknowledgements-and-third-party-notices">Acknowledgements and third-party notices</a>
 <a class="level-2" href="#signed-builds-and-updates-for-artёmio">Signed builds and updates for Artёmio</a>
+<a class="level-3" href="#draft-releases-with-github-actions">Draft releases with GitHub Actions</a>
 <a class="level-3" href="#how-updates-work">How updates work</a>
 <a class="level-3" href="#licensing-and-source-code">Licensing and source code</a>
 <a class="level-3" href="#preparing-a-release">Preparing a release</a>
@@ -99,8 +101,8 @@
 
 <p class="guide-badges"><a data-badge="https://flat.badgen.net/github/release/avslyv/artemio/latest?color=3781f7" href="https://github.com/avslyv/artemio/releases/latest">Latest release</a><a data-badge="https://flat.badgen.net/github/assets-dl/avslyv/artemio/total?label=downloads&color=ec7030" href="https://github.com/avslyv/artemio/releases">Release asset downloads</a><a data-badge="https://flat.badgen.net/badge/CI/tests/2da44e?icon=github" href="https://github.com/avslyv/artemio/actions?query=workflow%3ATests+branch%3Amain">CI tests on main</a><a href="#licensing"><img loading="lazy" src="../assets/badges/agpl.svg" alt="Artёmio · AGPL-3.0-only"></a><a href="#quick-start"><img loading="lazy" src="../assets/badges/platforms.svg" alt="Supported platforms · macOS, Windows, Linux"></a><a href="https://www.electronjs.org/"><img loading="lazy" src="../assets/badges/built-with-electron.svg" alt="Built with Electron 45"></a><br><a data-badge="https://flat.badgen.net/github/stars/avslyv/artemio?icon=github&color=d8b800" href="https://github.com/avslyv/artemio">GitHub stars</a><a data-badge="https://flat.badgen.net/badge/discussions/ask%20or%20share/8957e5?icon=github" href="https://github.com/avslyv/artemio/issues">Ask a question or share an idea in GitHub Issues</a></p>
 <p class="guide-intro">
-  <strong>An open-source AI assistant for your screen, conversations, and documents.</strong><br>
-  Get real-time transcription and answers based on your screenshots, code, and project files.<br>
+  <strong>Open-source AI assistant for meetings and interviews.</strong><br>
+  Get real-time answers based on live transcripts, screenshots, and project files.<br>
   Works with Codex, Claude&#160;Code, and local&#160;models.
 </p>
 <nav aria-label="Project links" class="guide-links"><a href="../">Website</a><a href="https://github.com/avslyv/artemio/releases/latest">Download</a><a aria-current="page" href="#top">Docs</a><a href="../#start">Guides</a><a href="https://github.com/avslyv/artemio/releases">Changelog</a><a href="https://github.com/avslyv/artemio/issues/new">Report a bug</a></nav><p><strong>“How does that work in our project?”</strong> Ask out loud or type your question. Artёmio draws on the conversation, your project materials, and any screenshot you share. The answer appears right over your editor or meeting window.</p>
@@ -116,7 +118,12 @@
 </ul>
 <h2 id="how-artёmio-helps-during-a-technical-interview">How Artёmio helps during a technical interview</h2>
 <p>The interviewer shares code on screen and explains the problem out loud. During a session, <a href="#controls">one keyboard shortcut</a> sends both the screenshot and a transcript of the question to the chat.</p>
-<div class="table-scroll"><table class="interview-table">
+
+<p>Find the fastest route in Python, then design a ride-hailing backend for up to a million trips a day. What if two drivers accept the same ride?</p>
+<div class="interview-player">
+          <video id="interview-video" controls muted playsinline preload="none" width="1200" height="1500" aria-label="Interview with Artёmio. Python and Uber system design" poster="../assets/media/interview-en.webp" src="../assets/media/interview-en.mp4">Interview with Artёmio. Python and Uber system design</video>
+          <button type="button" class="interview-play" hidden aria-controls="interview-video" aria-label="Play interview"><svg class="icon icon-play" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor" /></svg></button>
+        </div><div class="table-scroll"><table class="interview-table">
 
 <tbody><tr>
     <td>
@@ -881,6 +888,46 @@ make mutation MUTATE=src/main/windows/privacy.cjs   # Run one file from that sui
 <p>Artёmio uses <a href="https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/models.html">Sherpa-ONNX speaker diarization</a>, with pyannote segmentation and WeSpeaker voice embeddings.</p>
 <p>The diagrams use Lucide and Feather icons. <a href="../assets/notices/diagram-icons.txt">Icon license</a></p>
 <h2 id="signed-builds-and-updates-for-artёmio">Signed builds and updates for Artёmio</h2>
+<h3 id="draft-releases-with-github-actions">Draft releases with GitHub Actions</h3>
+<p>The button appears once the release workflow (<code>.github/workflows/release.yml</code>) is on the default branch on GitHub.</p>
+<ol>
+<li>Open <strong>Actions → Create release → Run workflow</strong>.</li>
+<li>Select the branch to build, usually <code>main</code>.</li>
+<li>Enter <code>0.1.0</code> or <code>v0.1.0</code>. The version must match both <code>package.json</code> and <code>package-lock.json</code> in the selected commit.</li>
+<li>Leave all platforms checked for a full build. To retry a Windows packaging fix, for example, keep only <strong>Build Windows</strong> checked. Select at least one platform and click <strong>Run workflow</strong>.</li>
+</ol>
+<p>For each unchecked platform, the workflow looks for the newest complete set of packages from a previous manual run on the same branch. A failed run can still supply packages for platforms that succeeded. Each platform's architectures must come from one run. Artifacts expire after three days. Check the run summary for the original runs and commits.</p>
+<p>Reuse requires the same version and an ancestor commit with compatible build inputs. Changes to shared code, dependencies or version manifests require a full rebuild. If no compatible packages are available, the workflow stops before building and lists the platforms to check on the next run.</p>
+<p>After the tests and file checks pass, GitHub tags the selected commit as <code>v0.1.0</code> and prepares a draft. The tag is visible immediately. A retry can reuse a tag only if it points to the same commit.</p>
+<p>You can also trigger a build by pushing a new tag from your terminal. Use either method once per version.</p>
+<pre><code class="language-sh">git tag v0.1.0
+git push origin v0.1.0
+</code></pre>
+<p>A tag push always builds every platform. Both methods run the JavaScript and Swift tests. The draft includes eight packages, a source ZIP from the selected commit and a fresh <code>SHA256SUMS</code> for all nine files. Each reused package retains its original embedded source ZIP.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Assets</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td>ZIP for Apple Silicon</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>x64 installer and portable ZIPs for x64 and ARM64</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>DEB and tar.gz for x64 and ARM64</td>
+</tr>
+</tbody></table></div>
+<p>Both triggers fill in the release notes template (<code>release-notes.md</code>). The workflow replaces <code>{{version}}</code> with the version number without the leading <code>v</code>, <code>{{repository}}</code> with the repository URL and <code>{{download}}</code> with the download URL prefix for that version. GitHub appends the generated changelog. You can edit the draft before publishing. The download links become public when you publish the release.</p>
+<p>Review the ten attachments and the release notes in <strong>Releases</strong>. Click <strong>Publish release</strong> when ready. If an upload fails partway through, review and discard only the incomplete draft before rerunning the workflow. The workflow leaves existing releases untouched.</p>
+<p>Each macOS build uses a fresh self-signed certificate without notarization. macOS may ask for permissions again after you replace the app. Windows builds are unsigned. The in-app update feed is disabled by default.</p>
+<p>If the GitHub runner has no Metal device, the smoke test checks the MLX, Parakeet and Whisper files and logs a warning. Test speech recognition on an Apple Silicon Mac before publishing.</p>
 <h3 id="how-updates-work">How updates work</h3>
 <p>Once you complete the setup wizard, builds with an update feed check for updates at startup and every six hours after that. You can turn off automatic checks in <strong>General settings</strong> and still check manually. On macOS, <a href="https://www.electronjs.org/docs/latest/api/auto-updater">Electron’s auto-updater</a> applies the downloaded update the next time you launch Artёmio. On Windows, installed builds with automatic updates enabled start the installer when you quit normally. This requires the session to have ended and your history to have been saved before you quit. The app window stays closed after installation. On both platforms, you can also restart the app using the button in settings.</p>
 <p>Before restarting, the app checks that recording and reply generation have finished and saves your history.</p>

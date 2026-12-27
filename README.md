@@ -35,7 +35,7 @@ If the app is elsewhere, run `npm run build -- /path/to/artemio`. The build read
 - `scripts/landing.mjs` contains the landing page copy in both languages, platform instructions, and demo markup. When app features change, update the copy alongside the app READMEs.
 - `scripts/shared.mjs` defines the shared page layout, links, and metadata.
 - `scripts/build.mjs` builds the guide from the app’s `README.md` and `README.ru.md`. It adds the chapters from `docs/releases.md` and `docs/prompts.md` in English and their `-ru.md` counterparts in Russian. It matches headings by order and level. Links to unpublished app files appear as paths in the source tree.
-- `site.js` handles animations, navigation, search, and platform selection. Videos and GIFs play inline when visible and motion is enabled. Styles live in `styles.css` and `guide.css`.
+- `site.js` handles animations, navigation, search, and platform selection. Short demos loop when visible and motion is enabled. The interview plays on request. Its chapter times live in `scripts/landing.mjs`. When replacing the videos, update the matching `interview.webp` and `interview-en.webp` posters in `assets/media/`. Styles live in `styles.css` and `guide.css`.
 - `npm test` checks local links, anchors, language switching, demos, page metadata, and the sitemap.
 
 For GitHub Pages, publish from the root of `main` and commit the generated pages, `sitemap.xml`, assets, and `.nojekyll`. The build uses `siteUrl` in `scripts/shared.mjs` for the canonical URLs, language alternates, Open Graph metadata, and sitemap. Navigation and asset paths stay relative for local previews.

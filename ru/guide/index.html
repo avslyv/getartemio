@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Руководство Artёmio</title>
-  <meta name="description" content="ИИ-помощник с открытым исходным кодом для работы с экраном, речью и документами. Artёmio расшифровывает разговоры в реальном времени и отвечает на вопросы по скриншотам, коду и файлам проекта. Работает с Codex, Claude Code и локальными моделями.">
+  <meta name="description" content="ИИ-ассистент с открытым кодом для встреч и собеседований. В реальном времени отвечает на вопросы по расшифровке разговора, скриншотам и файлам проекта. Работает с Codex, Claude Code и локальными моделями.">
   <meta name="theme-color" content="#fafaff">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://avslyv.github.io/getartemio/ru/guide/">
   <meta property="og:title" content="Руководство Artёmio">
-  <meta property="og:description" content="ИИ-помощник с открытым исходным кодом для работы с экраном, речью и документами. Artёmio расшифровывает разговоры в реальном времени и отвечает на вопросы по скриншотам, коду и файлам проекта. Работает с Codex, Claude Code и локальными моделями.">
+  <meta property="og:description" content="ИИ-ассистент с открытым кодом для встреч и собеседований. В реальном времени отвечает на вопросы по расшифровке разговора, скриншотам и файлам проекта. Работает с Codex, Claude Code и локальными моделями.">
   <meta property="og:image" content="https://avslyv.github.io/getartemio/assets/media/banner-ru.png">
   <link rel="canonical" href="https://avslyv.github.io/getartemio/ru/guide/">
   <link rel="alternate" hreflang="en" href="https://avslyv.github.io/getartemio/guide/">
   <link rel="alternate" hreflang="ru" href="https://avslyv.github.io/getartemio/ru/guide/">
   <link rel="icon" type="image/png" href="../../assets/artemio.png">
   <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=625a6a27546f">
-  <link rel="stylesheet" href="../../guide.css?v=01d7d4d79e3b">
-  <script defer src="../../site.js?v=1b16440f77ae"></script>
+  <link rel="stylesheet" href="../../styles.css?v=c250936a541b">
+  <link rel="stylesheet" href="../../guide.css?v=c2f38812fca6">
+  <script defer src="../../site.js?v=5751682e8195"></script>
 </head>
 <body id="top" class="guide">
   <a class="skip" href="#main">К содержанию</a>
@@ -28,6 +28,7 @@
       <nav id="navigation" aria-label="Основное меню">
         <a href="../#features">Возможности</a>
         <a href="../#demos">Демо</a>
+        <a href="../#interviews">Интервью</a>
         <a href="../#models">Модели</a>
         <a href="../#start">Быстрый старт</a>
         <a class="button small" href="../">Главная <svg class="icon icon-external" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
@@ -75,6 +76,7 @@
 <a class="level-2" href="#licensing">Лицензирование</a>
 <a class="level-2" href="#acknowledgements-and-third-party-notices">Благодарности и сторонние компоненты</a>
 <a class="level-2" href="#signed-builds-and-updates-for-artёmio">Подписанные сборки и обновления Artёmio</a>
+<a class="level-3" href="#draft-releases-with-github-actions">Черновик релиза в GitHub Actions</a>
 <a class="level-3" href="#how-updates-work">Как работает обновление</a>
 <a class="level-3" href="#licensing-and-source-code">Права и исходный код</a>
 <a class="level-3" href="#preparing-a-release">Подготовка выпуска</a>
@@ -99,8 +101,8 @@
 
 <p class="guide-badges"><a data-badge="https://flat.badgen.net/github/release/avslyv/artemio/latest?color=3781f7" href="https://github.com/avslyv/artemio/releases/latest">Последний релиз</a><a data-badge="https://flat.badgen.net/github/assets-dl/avslyv/artemio/total?label=downloads&color=ec7030" href="https://github.com/avslyv/artemio/releases">Загрузки файлов релизов</a><a data-badge="https://flat.badgen.net/badge/CI/tests/2da44e?icon=github" href="https://github.com/avslyv/artemio/actions?query=workflow%3ATests+branch%3Amain">Запуски тестов CI в ветке main</a><a href="#licensing"><img loading="lazy" src="../../assets/badges/agpl.svg" alt="Artёmio · AGPL-3.0-only"></a><a href="#quick-start"><img loading="lazy" src="../../assets/badges/platforms.svg" alt="Поддерживаемые платформы · macOS, Windows, Linux"></a><a href="https://www.electronjs.org/"><img loading="lazy" src="../../assets/badges/built-with-electron.svg" alt="Создано на Electron 45"></a><br><a data-badge="https://flat.badgen.net/github/stars/avslyv/artemio?icon=github&color=d8b800" href="https://github.com/avslyv/artemio">Звёзды на GitHub</a><a data-badge="https://flat.badgen.net/badge/discussions/ask%20or%20share/8957e5?icon=github" href="https://github.com/avslyv/artemio/issues">Задать вопрос или поделиться идеей в GitHub Issues</a></p>
 <p class="guide-intro">
-  <strong>ИИ-помощник с открытым исходным кодом для работы с экраном, речью и документами.</strong><br>
-  Artёmio расшифровывает разговоры в реальном времени и отвечает на вопросы по скриншотам, коду и файлам проекта.<br>
+  <strong>ИИ-ассистент с открытым кодом для встреч и собеседований.</strong><br>
+  В реальном времени отвечает на вопросы по расшифровке разговора, скриншотам и файлам проекта.<br>
   Работает с Codex, Claude&#160;Code и локальными&#160;моделями.
 </p>
 <nav aria-label="Ссылки проекта" class="guide-links"><a href="../">Сайт</a><a href="https://github.com/avslyv/artemio/releases/latest">Скачать</a><a aria-current="page" href="#top">Документация</a><a href="../#start">Инструкции</a><a href="https://github.com/avslyv/artemio/releases">История версий</a><a href="https://github.com/avslyv/artemio/issues/new">Сообщить об ошибке</a></nav><p><strong>«А как это работает у нас в проекте?»</strong> Задайте вопрос голосом или текстом. Artёmio учтёт последние реплики на созвоне, материалы проекта и приложенный скриншот. Подсказка появится прямо поверх редактора кода или окна встречи.</p>
@@ -116,7 +118,12 @@
 </ul>
 <h2 id="how-artёmio-helps-during-a-technical-interview">Как Artёmio помогает на техническом собеседовании</h2>
 <p>Интервьюер показывает код на экране, а условие задачи объясняет вслух. Во время сеанса <a href="#controls">одним сочетанием клавиш</a> можно отправить в чат и снимок экрана, и расшифровку вопроса.</p>
-<div class="table-scroll"><table class="interview-table">
+
+<p>Сначала кандидат ищет самый быстрый маршрут на Python, затем проектирует бэкенд такси на миллион поездок в день. Что произойдёт, если два водителя одновременно примут один заказ?</p>
+<div class="interview-player">
+          <video id="interview-video" controls muted playsinline preload="none" width="1200" height="1500" aria-label="Собеседование с Artёmio. Python и проектирование Uber" poster="../../assets/media/interview.webp" src="../../assets/media/interview.mp4">Собеседование с Artёmio. Python и проектирование Uber</video>
+          <button type="button" class="interview-play" hidden aria-controls="interview-video" aria-label="Смотреть собеседование"><svg class="icon icon-play" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor" /></svg></button>
+        </div><div class="table-scroll"><table class="interview-table">
 
 <tbody><tr>
     <td>
@@ -880,6 +887,46 @@ make mutation MUTATE=src/main/windows/privacy.cjs   # Проверить оди�
 <p>Для разделения по говорящим Artёmio использует сегментацию pyannote и голосовые представления WeSpeaker через Sherpa-ONNX. <a href="https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/models.html">Модели Sherpa-ONNX</a></p>
 <p>В схемах используются значки Lucide и Feather. <a href="../../assets/notices/diagram-icons.txt">Лицензия значков</a></p>
 <h2 id="signed-builds-and-updates-for-artёmio">Подписанные сборки и обновления Artёmio</h2>
+<h3 id="draft-releases-with-github-actions">Черновик релиза в GitHub Actions</h3>
+<p>Кнопка появится, когда настройки сборки (<code>.github/workflows/release.yml</code>) попадут в основную ветку на GitHub.</p>
+<ol>
+<li>Откройте <strong>Actions → Create release → Run workflow</strong>.</li>
+<li>Выберите ветку с нужной версией, обычно <code>main</code>.</li>
+<li>Введите <code>0.1.0</code> или <code>v0.1.0</code>. Номер должен совпадать с версией в <code>package.json</code> и <code>package-lock.json</code> выбранного коммита.</li>
+<li>Для полной сборки оставьте все галочки. Если исправили только упаковку Windows, оставьте галочку <strong>Build Windows</strong> и снимите остальные. Выберите хотя бы одну систему и нажмите <strong>Run workflow</strong>.</li>
+</ol>
+<p>Для каждой системы без галочки GitHub Actions ищет последний полный набор пакетов в предыдущих ручных запусках на той же ветке. Подойдут и запуски, в которых сборка другой системы упала. Все архитектуры одной системы берутся из одного запуска. Файлы хранятся три дня. В сводке запуска можно посмотреть, откуда взяты пакеты и на каких коммитах они собраны.</p>
+<p>Подходят пакеты той же версии из истории выбранного коммита. Если менялся общий код приложения, зависимости или файлы с номером версии, пересоберите все системы. Если подходящих пакетов нет, процесс остановится до сборки и укажет, какие галочки нужно поставить при следующем запуске.</p>
+<p>После успешных тестов и проверки файлов GitHub создаст тег <code>v0.1.0</code> на выбранном коммите и подготовит черновик. Тег будет виден сразу. Повторный запуск может использовать существующий тег только на том же коммите.</p>
+<p>Можно также запустить сборку, отправив новый тег из терминала. Для одной версии достаточно одного способа.</p>
+<pre><code class="language-sh">git tag v0.1.0
+git push origin v0.1.0
+</code></pre>
+<p>При отправке тега собираются все системы. В обоих случаях запускаются тесты JavaScript и Swift. В черновик входят восемь пакетов, ZIP с исходниками из выбранного коммита и новый файл <code>SHA256SUMS</code> для этих девяти файлов. Внутри пакетов из предыдущих запусков остаются исходники, с которыми их собрали.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Система</th>
+<th>Вложения</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td>ZIP для Apple Silicon</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>Установщик x64 и портативные ZIP для x64 и ARM64</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>DEB и tar.gz для x64 и ARM64</td>
+</tr>
+</tbody></table></div>
+<p>Оба способа запуска заполняют описание из шаблона релиза (<code>release-notes.md</code>). При сборке <code>{{version}}</code> заменяется номером без <code>v</code>, <code>{{repository}}</code> — адресом репозитория, а <code>{{download}}</code> — адресом для скачивания файлов этой версии. GitHub добавляет список изменений ниже. Текст можно отредактировать в черновике. Прямые ссылки на файлы станут доступны после публикации.</p>
+<p>В разделе <strong>Releases</strong> проверьте десять вложений и описание. Для публикации нажмите <strong>Publish release</strong>. Если загрузка прервалась и остался неполный черновик, проверьте его и удалите только этот черновик перед повторным запуском. Существующие релизы процесс не перезаписывает.</p>
+<p>Каждая сборка macOS получает новый самоподписанный сертификат без нотариального заверения. При замене приложения macOS может заново запросить разрешения. У сборок Windows нет подписи издателя. Канал обновлений приложения по умолчанию отключён.</p>
+<p>Если на машине GitHub нет устройства Metal, тест проверит наличие файлов MLX, Parakeet и Whisper и выведет предупреждение. Перед публикацией проверьте распознавание речи на Mac с чипом Apple.</p>
 <h3 id="how-updates-work">Как работает обновление</h3>
 <p>В сборке с каналом обновлений Artёmio проверяет версию при запуске после завершения мастера, затем каждые шесть часов. Автоматическую проверку можно отключить в основных настройках. Ручная проверка остаётся доступной. На macOS загруженная версия применяется при следующем запуске через <a href="https://www.electronjs.org/docs/latest/api/auto-updater">автообновление Electron</a>. В установленной версии Windows при включённых автообновлениях приложение запускает установку при обычном выходе, если на момент выхода сеанс уже завершён и история сохранена. Окно после этого автоматически не открывается. На обеих платформах можно также перезапустить приложение кнопкой в настройках.</p>
 <p>Перед перезапуском приложение проверяет, что запись и ответ завершены, и сохраняет историю.</p>

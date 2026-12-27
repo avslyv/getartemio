@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { marked } from 'marked'
 import { parseHTML } from 'linkedom'
-import { icon, layout, pagePath, siteUrl } from './shared.mjs'
+import { icon, interviewVideo, layout, pagePath, siteUrl } from './shared.mjs'
 import { landing, platforms } from './landing.mjs'
 
 const site = fileURLToPath(new URL('../', import.meta.url))
@@ -167,6 +167,7 @@ function readme(source, ru) {
   }
   const interview = body.querySelector('img[src*="interview-coding"]').closest('table')
   interview.className = 'interview-table'
+  interview.closest('.table-scroll').insertAdjacentHTML('beforebegin', interviewVideo(base + 'assets/media/', ru))
   if (!interview.querySelector('tbody')) {
     const group = document.createElement('tbody')
     group.append(interview.querySelector('tr'))

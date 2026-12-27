@@ -178,7 +178,7 @@ h1, h2, h3, h4 { line-height: 1.08; letter-spacing: -.045em; text-wrap: balance 
   border-radius: 4.1% / 4.14%;
   box-shadow: 0 42px 62px -27px #22234870, 0 12px 25px -10px #3b3b6338, 0 0 0 7px #ffffff5e, 0 0 0 8px #ffffffc4;
 }
-main video, main img[src*="/media/"] { pointer-events: none }
+main video:not([controls]), main img[src*="/media/"] { pointer-events: none }
 .preview { position: absolute; width: 108.7%; max-width: none; top: -4.36%; left: -4.35%; height: 108.72% }
 .to-top, .copy {
   display: grid;
@@ -248,10 +248,62 @@ main video, main img[src*="/media/"] { pointer-events: none }
 .demo-grid p, .examples p, .connections p, .os-picker p, .faq p { font-size: 16px; margin-top: 12px }
 .demo-grid p { color: #c9cce0; max-width: 57ch }
 .demo-block .demo-note { font-size: 14px; color: #a4a8c4; margin: 52px auto 0; text-wrap: balance }
-#interviews h2 { max-width: 29ch }
-#interviews > p { max-width: 76ch }
-#interviews > p a { white-space: nowrap; color: var(--accent); font-weight: 530; text-decoration: underline; text-underline-offset: .16em }
-#interviews > p a:hover { color: #3821bb }
+.interview-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-areas: "copy video" "chapters video";
+  gap: 30px 6%;
+}
+.interview-copy { grid-area: copy; align-self: end }
+.interview-copy a { color: var(--accent); font-weight: 530; text-decoration: underline; text-underline-offset: .16em }
+.interview-copy a:hover { color: #3821bb }
+.interview-player {
+  grid-area: video;
+  place-self: center;
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 4 / 5;
+  box-sizing: content-box;
+  padding-bottom: 56px;
+  border-radius: 20px;
+  background: #101323;
+  box-shadow: 0 24px 48px -20px #20255266;
+}
+/* Keep native controls below the dialogue printed at the foot of the video. */
+.interview-player video:not(:fullscreen) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  border-radius: inherit;
+}
+.interview-play { position: absolute; inset: 0 0 64px; display: grid; place-items: center; border-radius: 20px }
+.interview-play .icon {
+  box-sizing: content-box;
+  padding: 18px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: white;
+  box-shadow: 0 6px 24px #11142e55;
+  transition: transform .18s;
+}
+.interview-play:hover .icon { transform: scale(1.07) }
+.chapters { grid-area: chapters; align-self: start; border-bottom: 1px solid var(--line) }
+.chapters button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-weight: 550;
+  letter-spacing: -.015em;
+}
+.chapters .icon, .chapters button:hover, .chapters button[aria-current] { color: var(--accent) }
+.chapters span { margin-left: auto; font-size: 14px; font-variant-numeric: tabular-nums }
 .examples { grid-template-columns: repeat(3, 1fr); gap: 32px }
 .examples img { width: 100%; border-radius: 17px }
 .examples h3 { margin-top: 25px; text-wrap: pretty }
@@ -375,6 +427,7 @@ footer { background: #f6f7fc; border-top: 1px solid var(--line) }
   .features, .split { display: flex; flex-direction: column; align-items: stretch; gap: 36px }
   .wrap.block { max-width: 620px }
   .feature-pictures { width: 100%; max-width: 500px; align-self: center }
+  .interview-feature { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "video" "chapters"; max-width: 520px; margin: auto }
   .demo-grid, .examples { margin: 36px auto 0; grid-template-columns: 1fr; max-width: 520px; gap: 40px }
   .examples h3, .demo-grid h3 { margin-top: 20px; font-size: 23px }
   .demo-block .demo-note { margin-top: 36px; font-size: 13px }
