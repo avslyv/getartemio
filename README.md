@@ -23,6 +23,7 @@ The guide covers Artёmio 0.2.0. The badge shows the highest version in [GitHub 
 | Connect project tools | [Obsidian](https://avslyv.github.io/getartemio/guide/#obsidian) · [Screen capture](https://avslyv.github.io/getartemio/guide/#recording-screenshots-and-chat) · [Background tasks and MCP](https://avslyv.github.io/getartemio/guide/#background-tasks-and-mcp) · [20 n8n workflows](https://avslyv.github.io/getartemio/guide/#20-workflows) |
 | Continue on another computer | [Encrypted history sync](https://avslyv.github.io/getartemio/guide/#encrypted-history-sync) · [Connect devices](https://avslyv.github.io/getartemio/guide/#connect-your-devices) · [Sync images and document text](https://avslyv.github.io/getartemio/guide/#optional-data) |
 | Check for updates | [How updates work](https://avslyv.github.io/getartemio/guide/#how-updates-work) · [How the badge picks a version](https://avslyv.github.io/getartemio/guide/#version-in-the-readme) |
+| Explore the app source | [Tech stack](https://avslyv.github.io/getartemio/guide/#tech-stack) · [Repository layout](https://avslyv.github.io/getartemio/guide/#repository-layout) · [Development and tests](https://avslyv.github.io/getartemio/guide/#development-and-tests) |
 
 ## Local preview
 

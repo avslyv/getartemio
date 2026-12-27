@@ -1001,12 +1001,24 @@ artemio-cli export &gt; meeting.txt
   <img loading="lazy" alt="JavaScript" src="../../assets/badges/javascript.svg">
   <img loading="lazy" alt="Node.js" src="../../assets/badges/nodejs.svg">
   <img loading="lazy" alt="SQLite" src="../../assets/badges/sqlite.svg">
-  <img loading="lazy" alt="Swift" src="../../assets/badges/swift.svg">
-  <img loading="lazy" alt="Python" src="../../assets/badges/python.svg">
-  <img loading="lazy" alt=".NET" src="../../assets/badges/dotnet.svg">
-  <img loading="lazy" alt="C#" src="../../assets/badges/csharp.svg">
   <img loading="lazy" alt="HTML5" src="../../assets/badges/html5.svg">
   <img loading="lazy" alt="CSS" src="../../assets/badges/css.svg">
+  <img loading="lazy" alt="Quill" src="../../assets/badges/quill.svg">
+  <img loading="lazy" alt="WebRTC" src="../../assets/badges/webrtc.svg">
+  <img loading="lazy" alt="MCP" src="../../assets/badges/mcp.svg">
+  <img loading="lazy" alt="n8n" src="../../assets/badges/n8n.svg">
+</p>
+<p>
+  <img loading="lazy" alt="Swift" src="../../assets/badges/swift.svg">
+  <img loading="lazy" alt="Objective-C" src="../../assets/badges/objective-c.svg">
+  <img loading="lazy" alt="C" src="../../assets/badges/c.svg">
+  <img loading="lazy" alt="C++" src="../../assets/badges/cpp.svg">
+  <img loading="lazy" alt="Python" src="../../assets/badges/python.svg">
+  <img loading="lazy" alt="NumPy" src="../../assets/badges/numpy.svg">
+  <img loading="lazy" alt=".NET" src="../../assets/badges/dotnet.svg">
+  <img loading="lazy" alt="C#" src="../../assets/badges/csharp.svg">
+  <img loading="lazy" alt="WebAssembly" src="../../assets/badges/webassembly.svg">
+  <img loading="lazy" alt="Docker" src="../../assets/badges/docker.svg">
 </p>
 <p>
   <img loading="lazy" alt="GigaAM v4" src="../../assets/badges/gigaam.svg">
@@ -1024,39 +1036,83 @@ artemio-cli export &gt; meeting.txt
 </thead>
 <tbody><tr>
 <td>Настольное приложение</td>
-<td>Electron, Chromium, Node.js, JavaScript, HTML, CSS, Geist, Electron IPC и <code>safeStorage</code></td>
+<td>Electron, Chromium, Node.js, JavaScript, HTML, CSS, Geist, Electron IPC, <code>worker_threads</code>, <code>safeStorage</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>Swift, Objective-C (Node-API), C++, AppKit, App Intents, ScreenCaptureKit, Accessibility API, Core Audio, AVFoundation</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>C#, .NET 9, NAudio, WASAPI, UI Automation</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>PulseAudio или PipeWire через <code>pipewire-pulse</code>, Wayland, X11 с AT-SPI, PyGObject, Libadwaita, KWin, KRunner через D-Bus</td>
 </tr>
 <tr>
 <td>Локальное хранение</td>
 <td>SQLite через <code>node:sqlite</code> для истории чатов и базы знаний, FTS5 для полнотекстового поиска, <code>sqlite-vec</code> для векторного поиска</td>
 </tr>
 <tr>
-<td>Запись звука</td>
-<td>Swift, Core Audio и AVFoundation в macOS · C# / .NET 9, NAudio и WASAPI в Windows · PulseAudio или PipeWire через <code>pipewire-pulse</code> в Linux</td>
+<td>Синхронизация (опционально)</td>
+<td>Шифрование на устройстве с помощью AES-256-GCM (<code>node:crypto</code>), собственный сервер на Node.js (<code>scripts/sync-server.cjs</code>)</td>
 </tr>
 <tr>
 <td>Распознавание речи</td>
-<td>GigaAM v4, OpenAI Whisper large-v3-turbo, NVIDIA Parakeet TDT 0.6B v3, sherpa-onnx, Python 3.12 с MLX (<code>mlx-whisper</code>, <code>parakeet-mlx</code>), pyannote и WeSpeaker</td>
+<td>GigaAM v4, OpenAI Whisper large-v3-turbo, NVIDIA Parakeet TDT 0.6B v3, sherpa-onnx. На Mac с чипом Apple для Whisper и Parakeet также доступны Python 3.12, NumPy и MLX (<code>mlx-whisper</code>, <code>parakeet-mlx</code>).</td>
 </tr>
 <tr>
-<td>Голос и браузер</td>
-<td>GPT Live через WebRTC, синтез речи macOS, Chromium Manifest V3, AudioWorklet и Native Messaging</td>
+<td>Разделение по говорящим</td>
+<td>Pyannote Community-1 через <code>diarization-js</code>, sherpa-onnx с моделями pyannote и WeSpeaker, FluidAudio с Core ML на Mac с чипом Apple</td>
 </tr>
 <tr>
-<td>Модели</td>
-<td>Codex App Server, Claude Code CLI и Claude Agent SDK, Antigravity CLI по протоколу ACP, совместимый с OpenAI API Chat Completions, Anthropic Messages, <code>gpt-tokenizer</code></td>
+<td>Голос и подавление эха</td>
+<td>GPT Live через WebRTC, онлайн-диктовка Codex, синтез речи в macOS, код на C с компиляцией в WebAssembly SIMD (<code>native/echo-search.c</code>) для обнаружения эха</td>
 </tr>
 <tr>
-<td>Поиск и документы</td>
-<td>BM25, multilingual E5-small, mMARCO MiniLM, Hugging Face Tokenizers, ONNX Runtime, объединение рангов (RRF), PDFKit, Vision, pypdf, Tesseract, Poppler</td>
+<td>Расширение браузера</td>
+<td>Chromium Manifest V3, Web Audio API, AudioWorklet, Native Messaging</td>
 </tr>
 <tr>
-<td>Отображение ответов</td>
-<td>Marked, DOMPurify, KaTeX, Prism Code Editor, highlight.js, Dagre, SVG, Material Icon Theme</td>
+<td>CLI и агенты</td>
+<td><code>artemio-cli</code> (Unix-сокеты или именованные каналы Windows), Codex App Server, Claude Code CLI и Claude Agent SDK, Antigravity CLI по протоколу ACP</td>
 </tr>
 <tr>
-<td>Сборка и проверки</td>
-<td>npm, Make, Electron Packager, NSIS, dpkg-deb, тесты Node.js и Swift, Oxlint, Stylelint, HTML Validate, Ruff, Stryker, GitHub Actions</td>
+<td>API моделей</td>
+<td>API с поддержкой OpenAI Chat Completions (OpenAI, Gemini, OpenRouter, Ollama, LM Studio), Anthropic Messages, Server-Sent Events, <code>gpt-tokenizer</code></td>
+</tr>
+<tr>
+<td>Интеграции</td>
+<td>Model Context Protocol (MCP) через <code>@modelcontextprotocol/sdk</code> (stdio и Streamable HTTP), <a href="#artёmio-and-n8n">вебхуки n8n</a>, хранилища Obsidian</td>
+</tr>
+<tr>
+<td>Поиск</td>
+<td>BM25, multilingual E5-small, объединение рангов (RRF), mMARCO mMiniLMv2, Hugging Face Tokenizers, ONNX Runtime</td>
+</tr>
+<tr>
+<td>Документы и OCR</td>
+<td>PDFKit и Vision в macOS, pypdf и Tesseract в Windows и Linux, Poppler для отображения PDF, LibreOffice для конвертации файлов Office</td>
+</tr>
+<tr>
+<td>Заметки и схемы</td>
+<td>Quill, Canvas 2D, OffscreenCanvas, Dagre, SVG, Lucide, Feather</td>
+</tr>
+<tr>
+<td>Ответы и код</td>
+<td>Marked, DOMPurify, KaTeX, Prism Code Editor, highlight.js, Material Icon Theme. Для запуска кода из ответов (<code>src/main/code-runner.cjs</code>) нужны Docker и локальные образы.</td>
+</tr>
+<tr>
+<td>Сборка и упаковка</td>
+<td>npm, Make, Electron Packager, Swift Package Manager, Clang, <code>pkgbuild</code>, <code>hdiutil</code>, <code>adm-zip</code>, NSIS, <code>dpkg-deb</code></td>
+</tr>
+<tr>
+<td>Релизы и обновления</td>
+<td>GitHub Releases, <code>@electron/osx-sign</code>, <code>@electron/notarize</code>, Electron <code>autoUpdater</code> в macOS</td>
+</tr>
+<tr>
+<td>Тесты и проверки</td>
+<td>Тесты Node.js и Swift, LinkeDOM, Stryker (TAP), Oxlint, Stylelint, HTML Validate, Ruff, анализаторы .NET, GitHub Actions</td>
 </tr>
 </tbody></table></div>
 <p>Зависимости JavaScript (<code>package.json</code>) · Версии пакетов npm (<code>package-lock.json</code>) · Окружение Python (<code>requirements.lock</code>) · Захват звука в Windows (<code>native/windows/Capture.csproj</code>)</p>

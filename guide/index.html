@@ -1005,12 +1005,24 @@ artemio-cli export &gt; meeting.txt
   <img loading="lazy" alt="JavaScript" src="../assets/badges/javascript.svg">
   <img loading="lazy" alt="Node.js" src="../assets/badges/nodejs.svg">
   <img loading="lazy" alt="SQLite" src="../assets/badges/sqlite.svg">
-  <img loading="lazy" alt="Swift" src="../assets/badges/swift.svg">
-  <img loading="lazy" alt="Python" src="../assets/badges/python.svg">
-  <img loading="lazy" alt=".NET" src="../assets/badges/dotnet.svg">
-  <img loading="lazy" alt="C#" src="../assets/badges/csharp.svg">
   <img loading="lazy" alt="HTML5" src="../assets/badges/html5.svg">
   <img loading="lazy" alt="CSS" src="../assets/badges/css.svg">
+  <img loading="lazy" alt="Quill" src="../assets/badges/quill.svg">
+  <img loading="lazy" alt="WebRTC" src="../assets/badges/webrtc.svg">
+  <img loading="lazy" alt="MCP" src="../assets/badges/mcp.svg">
+  <img loading="lazy" alt="n8n" src="../assets/badges/n8n.svg">
+</p>
+<p>
+  <img loading="lazy" alt="Swift" src="../assets/badges/swift.svg">
+  <img loading="lazy" alt="Objective-C" src="../assets/badges/objective-c.svg">
+  <img loading="lazy" alt="C" src="../assets/badges/c.svg">
+  <img loading="lazy" alt="C++" src="../assets/badges/cpp.svg">
+  <img loading="lazy" alt="Python" src="../assets/badges/python.svg">
+  <img loading="lazy" alt="NumPy" src="../assets/badges/numpy.svg">
+  <img loading="lazy" alt=".NET" src="../assets/badges/dotnet.svg">
+  <img loading="lazy" alt="C#" src="../assets/badges/csharp.svg">
+  <img loading="lazy" alt="WebAssembly" src="../assets/badges/webassembly.svg">
+  <img loading="lazy" alt="Docker" src="../assets/badges/docker.svg">
 </p>
 <p>
   <img loading="lazy" alt="GigaAM v4" src="../assets/badges/gigaam.svg">
@@ -1028,39 +1040,83 @@ artemio-cli export &gt; meeting.txt
 </thead>
 <tbody><tr>
 <td>Desktop</td>
-<td>Electron, Chromium, Node.js, JavaScript, HTML, CSS, Geist, Electron IPC and <code>safeStorage</code></td>
+<td>Electron, Chromium, Node.js, JavaScript, HTML, CSS, Geist, Electron IPC, <code>worker_threads</code>, <code>safeStorage</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>Swift, Objective-C (Node-API), C++, AppKit, App Intents, ScreenCaptureKit, Accessibility API, Core Audio, AVFoundation</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>C#, .NET 9, NAudio, WASAPI, UI Automation</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>PulseAudio or PipeWire via <code>pipewire-pulse</code>, Wayland, X11 with AT-SPI, PyGObject, Libadwaita, KWin, KRunner over D-Bus</td>
 </tr>
 <tr>
 <td>Local storage</td>
 <td>SQLite via <code>node:sqlite</code> for chat history and the knowledge base, FTS5 for full-text search, <code>sqlite-vec</code> for vector search</td>
 </tr>
 <tr>
-<td>Audio</td>
-<td>Swift, Core Audio and AVFoundation on macOS · C# / .NET 9, NAudio and WASAPI on Windows · PulseAudio or PipeWire through <code>pipewire-pulse</code> on Linux</td>
+<td>Optional sync</td>
+<td>Client-side AES-256-GCM via <code>node:crypto</code>, self-hosted Node.js server (<code>scripts/sync-server.cjs</code>)</td>
 </tr>
 <tr>
-<td>Speech</td>
-<td>GigaAM v4, OpenAI Whisper large-v3-turbo, NVIDIA Parakeet TDT 0.6B v3, sherpa-onnx, Python 3.12 with MLX (<code>mlx-whisper</code>, <code>parakeet-mlx</code>), pyannote and WeSpeaker</td>
+<td>Speech recognition</td>
+<td>GigaAM v4, OpenAI Whisper large-v3-turbo, NVIDIA Parakeet TDT 0.6B v3, sherpa-onnx. On Apple silicon, Whisper and Parakeet also run with Python 3.12, NumPy and MLX (<code>mlx-whisper</code>, <code>parakeet-mlx</code>).</td>
 </tr>
 <tr>
-<td>Voice and browser</td>
-<td>GPT Live over WebRTC, macOS speech synthesis, Chromium Manifest V3, AudioWorklet and Native Messaging</td>
+<td>Speaker diarization</td>
+<td>Pyannote Community-1 via <code>diarization-js</code>, sherpa-onnx with pyannote segmentation and WeSpeaker, FluidAudio with Core ML on Apple silicon</td>
 </tr>
 <tr>
-<td>Models</td>
-<td>Codex App Server, Claude Code CLI and Claude Agent SDK, Antigravity CLI over ACP, OpenAI-compatible Chat Completions, Anthropic Messages, <code>gpt-tokenizer</code></td>
+<td>Voice and echo control</td>
+<td>GPT Live over WebRTC, online Codex dictation, macOS speech synthesis, C compiled to WebAssembly SIMD (<code>native/echo-search.c</code>) for echo detection</td>
 </tr>
 <tr>
-<td>Search and documents</td>
-<td>BM25, multilingual E5-small, mMARCO MiniLM, Hugging Face Tokenizers, ONNX Runtime, reciprocal rank fusion, PDFKit, Vision, pypdf, Tesseract, Poppler</td>
+<td>Browser extension</td>
+<td>Chromium Manifest V3, Web Audio API, AudioWorklet, Native Messaging</td>
 </tr>
 <tr>
-<td>Answers</td>
-<td>Marked, DOMPurify, KaTeX, Prism Code Editor, highlight.js, Dagre, SVG, Material Icon Theme</td>
+<td>CLI and agents</td>
+<td><code>artemio-cli</code> (Unix domain sockets or Windows named pipes), Codex App Server, Claude Code CLI and Claude Agent SDK, Antigravity CLI over ACP</td>
 </tr>
 <tr>
-<td>Build and quality</td>
-<td>npm, Make, Electron Packager, NSIS, dpkg-deb, Node test runner, Swift tests, Oxlint, Stylelint, HTML Validate, Ruff, Stryker, GitHub Actions</td>
+<td>Model APIs</td>
+<td>OpenAI-compatible Chat Completions (OpenAI, Gemini, OpenRouter, Ollama, LM Studio), Anthropic Messages, Server-Sent Events, <code>gpt-tokenizer</code></td>
+</tr>
+<tr>
+<td>Integrations</td>
+<td>Model Context Protocol (MCP) via <code>@modelcontextprotocol/sdk</code> (stdio and Streamable HTTP), <a href="#artёmio-and-n8n">n8n webhooks</a>, Obsidian vaults</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>BM25, multilingual E5-small, reciprocal rank fusion (RRF), mMARCO mMiniLMv2, Hugging Face Tokenizers, ONNX Runtime</td>
+</tr>
+<tr>
+<td>Documents and OCR</td>
+<td>PDFKit and Vision on macOS, pypdf and Tesseract on Windows and Linux, Poppler for PDF rendering, LibreOffice for Office conversion</td>
+</tr>
+<tr>
+<td>Notes and diagrams</td>
+<td>Quill, Canvas 2D, OffscreenCanvas, Dagre, SVG, Lucide, Feather</td>
+</tr>
+<tr>
+<td>Answers and code</td>
+<td>Marked, DOMPurify, KaTeX, Prism Code Editor, highlight.js, Material Icon Theme. Running code blocks (<code>src/main/code-runner.cjs</code>) requires Docker and local images.</td>
+</tr>
+<tr>
+<td>Build and packaging</td>
+<td>npm, Make, Electron Packager, Swift Package Manager, Clang, <code>pkgbuild</code>, <code>hdiutil</code>, <code>adm-zip</code>, NSIS, <code>dpkg-deb</code></td>
+</tr>
+<tr>
+<td>Releases and updates</td>
+<td>GitHub Releases, <code>@electron/osx-sign</code>, <code>@electron/notarize</code>, Electron <code>autoUpdater</code> on macOS</td>
+</tr>
+<tr>
+<td>Tests and checks</td>
+<td>Node.js test runner, LinkeDOM, Swift tests, Stryker (TAP), Oxlint, Stylelint, HTML Validate, Ruff, .NET analyzers, GitHub Actions</td>
 </tr>
 </tbody></table></div>
 <p>JavaScript dependencies (<code>package.json</code>) · Locked npm versions (<code>package-lock.json</code>) · Python environment (<code>requirements.lock</code>) · Windows capture (<code>native/windows/Capture.csproj</code>)</p>

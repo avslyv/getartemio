@@ -23,6 +23,7 @@
 | Подключить инструменты проекта | [Obsidian](https://avslyv.github.io/getartemio/ru/guide/#obsidian) · [Захват экрана](https://avslyv.github.io/getartemio/ru/guide/#recording-screenshots-and-chat) · [Фоновые задачи и MCP](https://avslyv.github.io/getartemio/ru/guide/#background-tasks-and-mcp) · [20 сценариев n8n](https://avslyv.github.io/getartemio/ru/guide/#20-workflows) |
 | Продолжить работу на другом компьютере | [Зашифрованная синхронизация](https://avslyv.github.io/getartemio/ru/guide/#encrypted-history-sync) · [Подключение устройств](https://avslyv.github.io/getartemio/ru/guide/#connect-your-devices) · [Синхронизация изображений и текста документов](https://avslyv.github.io/getartemio/ru/guide/#optional-data) |
 | Проверить обновления | [Как работают обновления](https://avslyv.github.io/getartemio/ru/guide/#how-updates-work) · [Откуда берётся версия в README](https://avslyv.github.io/getartemio/ru/guide/#version-in-the-readme) |
+| Разобраться в исходном коде приложения | [Технологии](https://avslyv.github.io/getartemio/ru/guide/#tech-stack) · [Структура репозитория](https://avslyv.github.io/getartemio/ru/guide/#repository-layout) · [Разработка и тесты](https://avslyv.github.io/getartemio/ru/guide/#development-and-tests) |
 
 ## Просмотр
 
