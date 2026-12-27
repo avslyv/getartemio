@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { DOMParser, parseHTML } from 'linkedom'
 
 const root = new URL('../', import.meta.url)
@@ -42,6 +42,49 @@ for (const [url, document] of pages) {
   })
 
   if (path.includes('guide/')) {
+    test(`${path} matches the shortcuts in the website README`, () => {
+      const readme = readFileSync(new URL(lang === 'ru' ? 'README.ru.md' : 'README.md', root), 'utf8')
+      const links = Array.from(readme.matchAll(/\]\((https:\/\/[^)]+#[^)]+)\)/g), match => new URL(match[1]))
+        .filter(link => link.href.startsWith(publicRoot))
+      const home = publicRoot + (lang === 'ru' ? 'ru/' : '')
+      assert.deepEqual(new Set(links.map(link => link.href.split('#')[0])), new Set([home, home + 'guide/']))
+      for (const link of links) {
+        const page = link.href.split('#')[0].slice(publicRoot.length)
+        const target = pages.get(new URL(page + 'index.html', root).href)
+        assert.ok(target.getElementById(decodeURIComponent(link.hash.slice(1))), link.href)
+      }
+      for (const [, file] of readme.matchAll(/<img src="(assets\/[^"]+)"/g)) {
+        assert.ok(existsSync(new URL(file, root)), file)
+      }
+    })
+
+    test(`${path} links to the version even before GitHub publishes its SVG`, () => {
+      const tags = document.querySelector('.guide-platforms a[href="https://github.com/avslyv/artemio/tags"]')
+      assert.equal(tags?.dataset.badge, `https://raw.githubusercontent.com/avslyv/artemio/readme-splash/${lang}.svg`)
+      assert.match(tags.textContent, lang === 'ru' ? /версия Artёmio/ : /Artёmio version/)
+    })
+
+    test(`${path} uses the same sync option in the canvas and device instructions`, () => {
+      const option = lang === 'ru' ? 'Отправленные изображения, текст документов и изображения на холсте'
+        : 'Sent images, document text and canvas images'
+      const canvas = all('#personal-notes-and-canvases ~ p strong')
+      assert.ok(canvas.some(label => label.textContent === option))
+      assert.equal(document.querySelector('#optional-data + p + ul li strong')?.textContent, option + '.')
+    })
+
+    test(`${path} offers all 20 inactive n8n templates for download`, () => {
+      const files = readdirSync(new URL('assets/workflows/', root)).filter(name => name.endsWith('.json')).sort()
+      assert.equal(files.length, 20)
+      const links = all('.prose a[download]').map(a => new URL(a.getAttribute('href'), url))
+      assert.deepEqual(links.map(link => link.href).sort(), files.map(name => new URL('assets/workflows/' + name, root).href))
+      for (const link of links) {
+        const workflow = JSON.parse(readFileSync(link, 'utf8'))
+        assert.equal(workflow.active, false)
+        assert.ok(workflow.nodes.length > 0)
+        assert.ok(workflow.nodes.every(node => !node.credentials))
+      }
+    })
+
     test(`${path} keeps the README project links and localized documentation`, () => {
       const repo = 'https://github.com/avslyv/artemio'
       assert.ok(document.querySelector(`.guide-banner a[href="../"] img[src$="/banner-${lang}.png"]`))
@@ -52,6 +95,9 @@ for (const [url, document] of pages) {
       assert.equal(links[2].getAttribute('aria-current'), 'page')
       assert.equal(links[5].textContent, lang === 'ru' ? 'Сообщить об ошибке' : 'Report a bug')
       const chapters = [
+        ['meeting-tools', lang === 'ru' ? 'Инструменты для встреч' : 'Meeting tools'],
+        ['artёmio-and-n8n', lang === 'ru' ? 'Artёmio и n8n' : 'Artёmio and n8n'],
+        ['encrypted-history-sync', lang === 'ru' ? 'Зашифрованная синхронизация истории' : 'Encrypted history sync'],
         ['signed-builds-and-updates-for-artёmio', lang === 'ru' ? 'Подписанные сборки и обновления Artёmio' : 'Signed builds and updates for Artёmio'],
         ['artёmio-prompts', lang === 'ru' ? 'Промпты Artёmio' : 'Artёmio prompts']
       ]
@@ -60,6 +106,9 @@ for (const [url, document] of pages) {
         assert.ok(document.querySelector(`.prose a[href="#${id}"]`))
         assert.ok(document.querySelector(`.contents a[href="#${id}"]`))
       }
+      const agenda = document.querySelector('#track-a-meeting + p + pre code')
+      assert.match(agenda.textContent, lang === 'ru' ? /^# Выпуск\n/ : /^# Release\n/)
+      assert.ok(document.getElementById('preparing-a-release'))
     })
 
     test(`${path} keeps the localized README intro and badges without a second contents menu`, () => {
@@ -141,6 +190,9 @@ for (const [url, document] of pages) {
     assert.equal(all('dialog, [data-view], .gif-toggle, .icon-expand, a[href*="/media/"]').length, 0)
     assert.equal(all('img[src*="/interview-"]').length, 3)
     assert.ok(document.body.textContent.includes('GigaAM v4'))
+    for (const term of ['22.16', 'Artёmio.pkg', 'artemio-cli', 'artemio-wayland', 'Obsidian', 'MCP', 'n8n']) {
+      assert.ok(document.body.textContent.includes(term), term)
+    }
     const setup = path.includes('guide/') ? '#quick-start + ol' : '#start ol'
     const labels = all(setup + ' strong').map(node => node.textContent)
     const actions = lang === 'ru' ? ['Далее', 'Пропустить', 'Главная'] : ['Next', 'Skip', 'Home']
