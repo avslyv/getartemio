@@ -255,7 +255,7 @@ main video:not([controls]), main img[src*="/media/"] { pointer-events: none }
   gap: 30px 6%;
 }
 .interview-copy { grid-area: copy; align-self: end }
-.interview-copy a { color: var(--accent); font-weight: 530; text-decoration: underline; text-underline-offset: .16em }
+.interview-copy a, .faq p a { color: var(--accent); font-weight: 530; text-decoration: underline; text-underline-offset: .16em }
 .interview-copy a:hover { color: #3821bb }
 .interview-player {
   grid-area: video;

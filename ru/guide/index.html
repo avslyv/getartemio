@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="ru" href="https://avslyv.github.io/getartemio/ru/guide/">
   <link rel="icon" type="image/png" href="../../assets/artemio.png">
   <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=c250936a541b">
+  <link rel="stylesheet" href="../../styles.css?v=a68398447b84">
   <link rel="stylesheet" href="../../guide.css?v=4895518c038c">
   <script defer src="../../site.js?v=36f153e13148"></script>
 </head>
@@ -1055,12 +1055,12 @@ artemio-cli export &gt; meeting.txt
 <td>SQLite через <code>node:sqlite</code> для истории чатов и базы знаний, FTS5 для полнотекстового поиска, <code>sqlite-vec</code> для векторного поиска</td>
 </tr>
 <tr>
-<td>Синхронизация (опционально)</td>
-<td>Шифрование на устройстве с помощью AES-256-GCM (<code>node:crypto</code>), собственный сервер на Node.js (<code>scripts/sync-server.cjs</code>)</td>
+<td>Синхронизация</td>
+<td>Шифрование на устройстве по алгоритму AES-256-GCM (<code>node:crypto</code>), свой сервер на Node.js (<code>scripts/sync-server.cjs</code>). По умолчанию синхронизация выключена.</td>
 </tr>
 <tr>
 <td>Распознавание речи</td>
-<td>GigaAM v4, OpenAI Whisper large-v3-turbo, NVIDIA Parakeet TDT 0.6B v3, sherpa-onnx. На Mac с чипом Apple для Whisper и Parakeet также доступны Python 3.12, NumPy и MLX (<code>mlx-whisper</code>, <code>parakeet-mlx</code>).</td>
+<td>GigaAM v4, OpenAI Whisper large-v3-turbo, NVIDIA Parakeet TDT 0.6B v3 через sherpa-onnx · Python 3.12, NumPy и MLX (<code>mlx-whisper</code>, <code>parakeet-mlx</code>) на Mac с чипом Apple</td>
 </tr>
 <tr>
 <td>Разделение по говорящим</td>
@@ -1068,7 +1068,7 @@ artemio-cli export &gt; meeting.txt
 </tr>
 <tr>
 <td>Голос и подавление эха</td>
-<td>GPT Live через WebRTC, онлайн-диктовка Codex, синтез речи в macOS, код на C с компиляцией в WebAssembly SIMD (<code>native/echo-search.c</code>) для обнаружения эха</td>
+<td>GPT Live через WebRTC, онлайн-диктовка Codex, синтез речи в macOS, обнаружение эха (<code>native/echo-search.c</code>) на C (WebAssembly с поддержкой SIMD)</td>
 </tr>
 <tr>
 <td>Расширение браузера</td>
@@ -1088,11 +1088,15 @@ artemio-cli export &gt; meeting.txt
 </tr>
 <tr>
 <td>Поиск</td>
-<td>BM25, multilingual E5-small, объединение рангов (RRF), mMARCO mMiniLMv2, Hugging Face Tokenizers, ONNX Runtime</td>
+<td>BM25, multilingual E5-small, объединение рангов (RRF), mMARCO mMiniLMv2, Hugging Face Tokenizers</td>
+</tr>
+<tr>
+<td>Локальный запуск моделей</td>
+<td>ONNX Runtime на процессоре или с аппаратным ускорением (<code>src/shared/onnx-device.cjs</code>) через Core ML, DirectML, CUDA или WebGPU, если их поддерживают сборка и устройство</td>
 </tr>
 <tr>
 <td>Документы и OCR</td>
-<td>PDFKit и Vision в macOS, pypdf и Tesseract в Windows и Linux, Poppler для отображения PDF, LibreOffice для конвертации файлов Office</td>
+<td>PDFKit и Vision в macOS, pypdf и Tesseract в Windows и Linux, Poppler для отображения PDF. Для преобразования файлов Office в PDF можно установить LibreOffice.</td>
 </tr>
 <tr>
 <td>Заметки и схемы</td>
@@ -1115,7 +1119,7 @@ artemio-cli export &gt; meeting.txt
 <td>Тесты Node.js и Swift, LinkeDOM, Stryker (TAP), Oxlint, Stylelint, HTML Validate, Ruff, анализаторы .NET, GitHub Actions</td>
 </tr>
 </tbody></table></div>
-<p>Зависимости JavaScript (<code>package.json</code>) · Версии пакетов npm (<code>package-lock.json</code>) · Окружение Python (<code>requirements.lock</code>) · Захват звука в Windows (<code>native/windows/Capture.csproj</code>)</p>
+<p>Зависимости JavaScript (<code>package.json</code>) · Версии пакетов npm (<code>package-lock.json</code>) · Окружение Python (<code>requirements.lock</code>) · Разделение по говорящим в macOS (<code>native/diarize/Package.swift</code>) · Захват звука в Windows (<code>native/windows/Capture.csproj</code>)</p>
 <h2 id="development-and-tests">Разработка и тесты</h2>
 <div class="table-scroll"><table>
 <thead>

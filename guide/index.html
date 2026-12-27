@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="ru" href="https://avslyv.github.io/getartemio/ru/guide/">
   <link rel="icon" type="image/png" href="../assets/artemio.png">
   <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=c250936a541b">
+  <link rel="stylesheet" href="../styles.css?v=a68398447b84">
   <link rel="stylesheet" href="../guide.css?v=4895518c038c">
   <script defer src="../site.js?v=36f153e13148"></script>
 </head>
@@ -94,10 +94,10 @@
 <a class="level-3" href="#call-an-n8n-tool-through-mcp">Call an n8n tool through MCP</a>
 <a class="level-3" href="#data-and-limits">Data and limits</a>
 <a class="level-2" href="#encrypted-history-sync">Encrypted history sync</a>
-<a class="level-3" href="#run-your-own-sync-server">Run your own sync server</a>
+<a class="level-3" href="#run-your-own-sync-server">Run your own server</a>
 <a class="level-3" href="#connect-your-devices">Connect your devices</a>
 <a class="level-3" href="#optional-data">Optional data</a>
-<a class="level-3" href="#how-sync-handles-your-data">How sync handles your data</a>
+<a class="level-3" href="#how-sync-handles-your-data">What happens to your data</a>
 <a class="level-2" href="#signed-builds-and-updates-for-artёmio">Signed builds and updates for Artёmio</a>
 <a class="level-3" href="#draft-releases-with-github-actions">Draft releases with GitHub Actions</a>
 <a class="level-3" href="#version-in-the-readme">Version in the README</a>
@@ -942,11 +942,11 @@ artemio-cli export &gt; meeting.txt
 <p><strong>Screen sharing.</strong> Privacy mode asks macOS and Windows to exclude the overlay from capture. Some capture tools, including apps using ScreenCaptureKit on macOS, can still show it. Linux has no capture exclusion here. The process remains visible in system tools. Test with your sharing app before a call. <a href="https://www.electronjs.org/docs/latest/api/browser-window#winsetcontentprotectionenable-macos-windows">Electron’s capture limitations</a></p>
 <p><strong>Process name and window title.</strong> In <strong>Settings → General settings → Privacy</strong>, select <strong>Default</strong> for the standard names, <strong>Custom</strong> for your own window title, or <strong>Random</strong> for a new main process name and matching window title on each launch, such as <code>c5e790a6b432</code>. Quit Artёmio completely and reopen it to apply changes. Opening another chat or window keeps the current name.</p>
 <p>On macOS, check the process title with <code>ps -p PID -o args=</code>. On Linux, check the command name with <code>ps -p PID -o comm=</code>. The executable path and helper names can still identify the app. In packaged Windows builds, Artёmio starts through a hard link to <code>artemio.exe</code> in the same folder. Task Manager shows the same name on both tabs, for example <code>c5e790a6b432</code> under <strong>Processes</strong> and <code>c5e790a6b432.exe</code> under <strong>Details</strong>. Artёmio checks for old links on the next launch. If the folder is read-only or hard links are unavailable, only the window title changes and Privacy shows a warning.</p>
-<p><strong>Storage and updates.</strong> Artёmio keeps its own history locally. Optional encrypted history sync is off by default. When connecting a device you can include sent images and document text, canvas images, appearance and language settings, materials and saved workspaces. Confirm incoming materials before applying them. Calendar integration is unavailable. Standard builds check GitHub Releases on startup and every five minutes. Open <strong>Settings → General settings</strong> to disable automatic checks, review version history or accept an update. Mac and installed Windows builds can restart to update. DEB packages open in the system installer. Portable builds reveal the archive. See <a href="#signed-builds-and-updates-for-artёmio">release configuration</a> for details. See <a href="#permissions-and-signing">macOS signing</a> and <a href="#windows">Windows packages</a>.</p>
+<p><strong>Storage and updates.</strong> Artёmio keeps its own history locally. <a href="#encrypted-history-sync">Encrypted history sync</a> is off by default. When connecting a device you can include sent images and document text, canvas images, appearance and language settings, materials and saved workspaces. Confirm incoming materials before applying them. Calendar integration is unavailable. Standard builds check GitHub Releases on startup and every five minutes. Open <strong>Settings → General settings</strong> to disable automatic checks, review version history or accept an update. Mac and installed Windows builds can restart to update. DEB packages open in the system installer. Portable builds reveal the archive. See <a href="#signed-builds-and-updates-for-artёmio">release configuration</a> for details. See <a href="#permissions-and-signing">macOS signing</a> and <a href="#windows">Windows packages</a>.</p>
 <h2 id="data-and-account-usage">Data and account usage</h2>
 <p><strong><a href="#encrypted-history-sync">Encrypted sync</a>.</strong> Run the single-user server (<code>scripts/sync-server.cjs</code>) with <code>npm run sync:server</code>. Set <code>ARTEMIO_SYNC_TOKEN</code> to a separate random secret of at least 24 characters. The server stores one encrypted snapshot in <code>~/.artemio-sync/history.enc</code> or <code>ARTEMIO_SYNC_FILE</code>. For remote devices put an HTTPS reverse proxy in front of <code>http://127.0.0.1:8790/sync</code> and preserve Authorization, ETag and conditional request headers. Allow PUT requests up to 64 MiB.</p>
 <p>Open <strong>Settings → General settings → Encrypted sync</strong>. Enter the endpoint and token, generate a key on the first device, copy it to a password manager and confirm. Use the same endpoint, token and key on every device. The server cannot recover the key. Credentials use OS secure storage when available and otherwise last until you quit.</p>
-<p>Chat text, transcripts, notes and deletions sync when idle, approximately every minute or on demand. Conflicting edits keep both versions. Switch away from the open chat to apply incoming changes. Incognito chats, drafts and project permissions stay local. Choose <a href="#optional-data">optional data</a> on each device to sync images, document text or selected settings. Keep separate backups. Disabling sync leaves existing data on the server and other devices.</p>
+<p>Chat text, transcripts, notes and deletions sync when idle, approximately every minute or on demand. Conflicting edits keep both versions. Switch away from the open chat to apply incoming changes. Incognito chats, unsent files, drafts, project permissions and credentials stay local. Keep separate backups. Disabling sync leaves existing data on the server and other devices.</p>
 <ul>
 <li><strong>Speech.</strong> GigaAM, Whisper and Parakeet process audio on the device. Codex dictation uploads microphone and computer audio segments to OpenAI. GPT Live sends microphone audio over WebRTC. The microphone can pick up anyone in the room.</li>
 <li><strong>Requests.</strong> The selected provider can receive your message, transcript, images, extracted text, instructions, enabled user context and matching excerpts. Switching providers can send previous messages and supported images on the next turn. Automatic answers and notes can send requests without a separate click.</li>
@@ -1064,7 +1064,7 @@ artemio-cli export &gt; meeting.txt
 </tr>
 <tr>
 <td>Speech recognition</td>
-<td>GigaAM v4, OpenAI Whisper large-v3-turbo, NVIDIA Parakeet TDT 0.6B v3, sherpa-onnx. On Apple silicon, Whisper and Parakeet also run with Python 3.12, NumPy and MLX (<code>mlx-whisper</code>, <code>parakeet-mlx</code>).</td>
+<td>GigaAM v4, OpenAI Whisper large-v3-turbo, NVIDIA Parakeet TDT 0.6B v3 via sherpa-onnx · Python 3.12, NumPy and MLX (<code>mlx-whisper</code>, <code>parakeet-mlx</code>) on Apple silicon</td>
 </tr>
 <tr>
 <td>Speaker diarization</td>
@@ -1072,7 +1072,7 @@ artemio-cli export &gt; meeting.txt
 </tr>
 <tr>
 <td>Voice and echo control</td>
-<td>GPT Live over WebRTC, online Codex dictation, macOS speech synthesis, C compiled to WebAssembly SIMD (<code>native/echo-search.c</code>) for echo detection</td>
+<td>GPT Live over WebRTC, online Codex dictation, macOS speech synthesis, echo detection (<code>native/echo-search.c</code>) in C compiled to WebAssembly with SIMD</td>
 </tr>
 <tr>
 <td>Browser extension</td>
@@ -1092,11 +1092,15 @@ artemio-cli export &gt; meeting.txt
 </tr>
 <tr>
 <td>Search</td>
-<td>BM25, multilingual E5-small, reciprocal rank fusion (RRF), mMARCO mMiniLMv2, Hugging Face Tokenizers, ONNX Runtime</td>
+<td>BM25, multilingual E5-small, reciprocal rank fusion (RRF), mMARCO mMiniLMv2, Hugging Face Tokenizers</td>
+</tr>
+<tr>
+<td>Local inference</td>
+<td>ONNX Runtime on CPU or with hardware acceleration (<code>src/shared/onnx-device.cjs</code>) via Core ML, DirectML, CUDA or WebGPU when supported by the build and device</td>
 </tr>
 <tr>
 <td>Documents and OCR</td>
-<td>PDFKit and Vision on macOS, pypdf and Tesseract on Windows and Linux, Poppler for PDF rendering, LibreOffice for Office conversion</td>
+<td>PDFKit and Vision on macOS, pypdf and Tesseract on Windows and Linux, Poppler for PDF rendering, optional LibreOffice for converting Office files to PDF</td>
 </tr>
 <tr>
 <td>Notes and diagrams</td>
@@ -1119,7 +1123,7 @@ artemio-cli export &gt; meeting.txt
 <td>Node.js test runner, LinkeDOM, Swift tests, Stryker (TAP), Oxlint, Stylelint, HTML Validate, Ruff, .NET analyzers, GitHub Actions</td>
 </tr>
 </tbody></table></div>
-<p>JavaScript dependencies (<code>package.json</code>) · Locked npm versions (<code>package-lock.json</code>) · Python environment (<code>requirements.lock</code>) · Windows capture (<code>native/windows/Capture.csproj</code>)</p>
+<p>JavaScript dependencies (<code>package.json</code>) · Locked npm versions (<code>package-lock.json</code>) · Python environment (<code>requirements.lock</code>) · macOS diarization (<code>native/diarize/Package.swift</code>) · Windows capture (<code>native/windows/Capture.csproj</code>)</p>
 <h2 id="development-and-tests">Development and tests</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -1496,55 +1500,57 @@ Assign an owner
 <p>Use HTTPS without a query string or fragment. HTTP is allowed on the same computer via <code>localhost</code>, <code>127.0.0.1</code> or <code>[::1]</code>. URLs are stored in plain text in local <code>webhooks.json</code> and <code>mcp.json</code> files outside profile exports. Artёmio uses OS encryption for tokens when available and otherwise holds them in memory until you quit. Re-enter the token when changing the URL. The templates disable execution data saving. Review retention and permissions in your own n8n instance and destination services.</p>
 <p>Tested with n8n 2.50.20 and simulated third-party APIs. The templates use <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/">Webhook</a> v2.3 and <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger/">MCP Server Trigger</a> v2.</p>
 <h2 id="encrypted-history-sync">Encrypted history sync</h2>
-<p>Sync is off by default. Each server (<code>scripts/sync-server.cjs</code>) holds one person’s history. Anyone with the endpoint, token and key can read the entire snapshot. <a href="#data-and-account-usage">Back up each profile</a> before connecting devices.</p>
-<h3 id="run-your-own-sync-server">Run your own sync server</h3>
-<p>The server runs on Node.js and needs no additional packages.</p>
+<p>Sync is off by default. Each server (<code>scripts/sync-server.cjs</code>) instance stores one person’s history. Any device with the server address, access token and sync key can access the entire history. Before connecting your first device, <a href="#data-and-account-usage">back up</a> each profile.</p>
+<h3 id="run-your-own-sync-server">Run your own server</h3>
+<p>You’ll need Node.js and the <code>scripts/sync-server.cjs</code> file. There are no dependencies to install.</p>
 <ol>
-<li><p>Generate a random access token in a private terminal and save it in a password manager.</p>
+<li><p>Generate a random access token and save it in a password manager. The following command prints the token to the terminal. Use a private terminal session that doesn’t log output.</p>
 <pre><code class="language-sh">node -p "require('node:crypto').randomBytes(32).toString('base64url')"
 </code></pre>
 </li>
-<li><p>From the app repository in Bash or Zsh, run the first command below, paste the token and press Enter. Input stays hidden. Then run the next two commands.</p>
+<li><p>Pass the token to the server process through the <code>ARTEMIO_SYNC_TOKEN</code> environment variable. To test the server, run the following commands from the repository root in Bash or Zsh. After the first command, paste the token and press Enter. The terminal won’t display the token as you enter it.</p>
 <pre><code class="language-sh">read -rs ARTEMIO_SYNC_TOKEN
 export ARTEMIO_SYNC_TOKEN
 npm run sync:server
 </code></pre>
-<p>If you copied just the script, use <code>node sync-server.cjs</code>. For a persistent service, set the token in the service environment. The defaults are <code>127.0.0.1:8790</code> and <code>~/.artemio-sync/history.enc</code>. Override them with <code>ARTEMIO_SYNC_HOST</code>, <code>PORT</code> and <code>ARTEMIO_SYNC_FILE</code>. Run one process per file.</p>
+<p>If you downloaded just the script, run <code>node sync-server.cjs</code> instead. To run the server as a service, set the environment variable in the service configuration. By default, the server listens on <code>127.0.0.1:8790</code> and writes to <code>~/.artemio-sync/history.enc</code>. To change the host, port or file path, set <code>ARTEMIO_SYNC_HOST</code>, <code>PORT</code> or <code>ARTEMIO_SYNC_FILE</code>, respectively. Run only one server process per file.</p>
 </li>
-<li><p>Test locally at <code>http://127.0.0.1:8790/sync</code>. For other devices, put an HTTPS reverse proxy with a valid certificate in front of the local server. A Caddy configuration for your own domain looks like this.</p>
+<li><p>To test on the same computer, use <code>http://127.0.0.1:8790/sync</code>. For other devices, set up HTTPS with a valid certificate. Keep the server listening on the loopback address and forward requests through a reverse proxy. Replace the domain in this Caddy example with your own.</p>
 <pre><code class="language-caddyfile">sync.example.org {
     reverse_proxy /sync 127.0.0.1:8790
 }
 </code></pre>
-<p>Use the final URL without redirects, query parameters or fragments. Allow GET and PUT requests up to 64 MiB. Forward <code>Authorization</code>, <code>ETag</code>, <code>If-Match</code> and <code>If-None-Match</code> so clients can detect concurrent updates. Disable caching and keep tokens out of logs.</p>
+<p>Use the final URL without redirects, query parameters or fragments. The proxy must allow GET and PUT requests, support transfers up to 64 MiB and forward the <code>Authorization</code>, <code>ETag</code>, <code>If-Match</code> and <code>If-None-Match</code> headers. Disable caching and keep tokens out of logs. <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-if-match">Conditional HTTP requests</a> help prevent one device from overwriting changes made on another.</p>
 </li>
 </ol>
 <h3 id="connect-your-devices">Connect your devices</h3>
 <ol>
-<li>On the first computer, open <strong>Settings → General settings → Encrypted sync → Set up sync</strong>. Enter the endpoint and access token.</li>
-<li>Click <strong>Generate key</strong>, then <strong>Copy key</strong>. Store the key separately from the token. Generate it only once. The server never needs the key and cannot recover it.</li>
-<li>Choose any optional groups under <strong>Also sync</strong>. Confirm that you saved the key, click <strong>Enable sync</strong> and review the endpoint. Wait for the first successful sync.</li>
-<li>On each additional computer, enter the same URL, token and 43-character key. An incorrect key stops the exchange before it writes any data.</li>
+<li>On the first computer, open <strong>Settings → General settings → Encrypted sync → Set up sync</strong>. Enter the server address, such as <code>https://sync.example.org/sync</code>, and the access token.</li>
+<li>Click <strong>Generate key</strong>, then <strong>Copy key</strong>. Save the key in your password manager separately from the token. <strong>Generate the key only once for the entire history.</strong> The server never receives the key. Leave it out of the server’s environment variables.</li>
+<li>Under <strong>Also sync</strong>, choose any additional data to sync on this device. Confirm that you’ve saved the key and click <strong>Enable sync</strong>. Check the server address in the confirmation window. After you confirm, wait for the <strong>Last sync</strong> time to appear.</li>
+<li>On each additional computer, enter the same address, token and saved 43-character key. Don’t generate a new key. If the key is incorrect, Artёmio stops syncing before writing any data.</li>
 </ol>
-<p>Add a note and click <strong>Sync now</strong> on the first device, then on the second. If the receiving device already has that chat open, switch to another chat and sync again.</p>
+<p>To test sync, add a note on one device. Click <strong>Sync now</strong> on that device, then on the other one. If the chat is open on the receiving device, switch to another chat and sync again.</p>
 <h3 id="optional-data">Optional data</h3>
-<p>All four options start off. Select groups separately on each device. To change the selection, disconnect and reconnect with the same key. Update all clients before enabling optional groups.</p>
+<p>All four options are off by default. Select the groups you want on each device. To change your selection later, turn off sync and reconnect with the same key. Update Artёmio on all devices before syncing optional data. Older versions can only read the previous snapshot format.</p>
 <ul>
-<li><strong>Sent images, document text and canvas images.</strong> Enable this option on both devices to sync images from messages and canvases, including images you saved earlier. Without it, only the annotations on a canvas sync. The other device can display the text of documents you send after enabling the option. Original document files and paths stay local.</li>
-<li><strong>Appearance and language</strong> includes themes, opacity, text size, languages and question filters. Provider accounts, permissions and shortcuts stay local.</li>
-<li><strong>Materials</strong> includes profiles, dictionaries, context and stored knowledge base text. Linked folders, Obsidian vaults, automatic memory and indexes stay local. Review incoming materials before applying them because they can enter model requests.</li>
-<li><strong>Workspaces</strong> includes named layouts. Choose <strong>Apply</strong> to restore a layout.</li>
+<li><strong>Sent images, document text and canvas images.</strong> Sync includes images from messages and canvases, even those saved before you turned on sync. Document text syncs only for documents you send after enabling this option. On the receiving device, you can expand the document in the chat to read it. The original document files and their paths stay on the device where you sent them.</li>
+<li><strong>Appearance and language.</strong> Sync includes themes, color, opacity, text size, interface and response languages, and settings for displaying and filtering questions. Permissions, provider connections and keyboard shortcuts stay local.</li>
+<li><strong>Materials.</strong> Sync includes profiles, dictionaries, context text and the text of saved knowledge base documents. Linked folders, Obsidian vaults, automatic memory and the search index stay local. Artёmio asks for confirmation before applying incoming materials because it may include them in requests to the model.</li>
+<li><strong>Workspaces.</strong> Sync includes named layouts. To use one, click <strong>Apply</strong> in the workspace list.</li>
 </ul>
-<p>If both devices change the same group, choose the local or server version. The choice replaces the entire group. Group selections control what each client sends and applies. They do not restrict access to the encrypted snapshot.</p>
-<h3 id="how-sync-handles-your-data">How sync handles your data</h3>
+<p>If the local and server versions of a group differ when you connect, or if you edit the group on both devices, Settings lets you choose <strong>Keep local version</strong> or <strong>Use synced version</strong>. Your choice replaces the entire group. The groups you select determine what Artёmio imports into the profile and uploads to the server. Any device with the key, token and server address can decrypt the entire snapshot.</p>
+<h3 id="how-sync-handles-your-data">What happens to your data</h3>
 <ul>
-<li>Chats, answer versions, transcripts, replies to transcript entries, agendas and notes sync when idle, roughly once a minute or on request. Recording, an active answer or an incognito session pauses sync. The full snapshot must fit within 64 MiB.</li>
-<li>Incognito chats, drafts, unsent files, audio recordings, teleprompter scripts, project permissions, credentials, MCP servers and background tasks stay local.</li>
-<li>Concurrent chat edits keep both versions. An edit takes precedence over a simultaneous deletion. Other deletions reach all connected devices. A copy marked <strong>Only on this device</strong> preserves local changes that would otherwise be lost.</li>
-<li>Disconnecting keeps local chats and the server snapshot. If you lose a device, change the server token and reconnect the others. This leaves the encryption key and downloaded copies unchanged.</li>
+<li>Artёmio syncs chat titles and messages, versions of replies, transcripts, answers to questions about transcript lines, agendas and text notes. Any text already in a message or note is part of the history.</li>
+<li>Incognito chats, drafts, unsent files, audio recordings, teleprompter scripts, project permissions, credentials, MCP servers and background tasks stay on the device. Incoming chats open in the <strong>Global</strong> materials profile without a link to a remote provider session.</li>
+<li>Artёmio pauses sync while recording, while the model is responding or while you’re using incognito mode. Otherwise, it checks the server about once a minute. When something changes, Artёmio transfers the entire encrypted snapshot. The size limit is 64 MiB.</li>
+<li>If you edit a chat on two devices at the same time, Artёmio keeps both versions. If you delete a chat on one device while editing it on another, Artёmio keeps the edit. Otherwise, deleting a chat removes it from the other devices too. The snapshot retains only the ID of each deleted entry.</li>
+<li>If replacing a chat would discard a local draft, attachment or project link, Artёmio saves a local copy labeled <strong>Only on this device</strong>. Further edits to that copy stay local. Artёmio also saves a local copy if you edit a chat after turning off sync and another device deletes it while sync is off.</li>
+<li><strong>Turn off sync</strong> removes the connection settings from this device. Your local chats and the snapshot on the server remain intact. To revoke a lost device’s access to the server, change the token and reconnect your other devices. Changing the token leaves the encryption key and any previously downloaded copies intact.</li>
 </ul>
-<p>The client (<code>src/main/sync/vault.cjs</code>) encrypts the snapshot on the device. The server sees the access token, encrypted content, request sizes and timing. The local SQLite database remains unencrypted. Artёmio uses OS secure storage for connection credentials when available and otherwise keeps them in memory until you quit.</p>
-<p>Keep separate backups. The server stores only the latest snapshot. If you lose the key but still have local history, connect that history to an empty store with a new key.</p>
+<p>The client (<code>src/main/sync/vault.cjs</code>) encrypts the snapshot on the device using AES-256-GCM with a fresh random initialization vector for each write. The server receives the access token and ciphertext and can see the size and timing of requests. The local SQLite database remains unencrypted. Artёmio protects connection settings using the operating system’s secure storage. If secure storage is unavailable, the settings last only until you quit the app. See the <a href="https://nodejs.org/api/crypto.html">Node.js crypto documentation</a> and <a href="https://www.electronjs.org/docs/latest/api/safe-storage">Electron safeStorage documentation</a>.</p>
+<p>Keep separate backups. The server stores only the latest snapshot. If you lose the key, you can’t recover data from that snapshot. If you still have your local history, set up sync again with a new key and a new, empty storage location on the server.</p>
 <h2 id="signed-builds-and-updates-for-artёmio">Signed builds and updates for Artёmio</h2>
 <h3 id="draft-releases-with-github-actions">Draft releases with GitHub Actions</h3>
 <p>The button appears once the release workflow (<code>.github/workflows/release.yml</code>) is on the default branch on GitHub.</p>

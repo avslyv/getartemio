@@ -64,9 +64,21 @@ for (const [url, document] of pages) {
       assert.match(tags.textContent, lang === 'ru' ? /версия Artёmio/ : /Artёmio version/)
     })
 
-    test(`${path} uses the same sync option in the canvas and device instructions`, () => {
+    test(`${path} links the README to the local sync chapter and back to backup instructions`, () => {
+      const storage = document.getElementById('data-and-account-usage').previousElementSibling
+      assert.ok(storage.querySelector('a[href="#encrypted-history-sync"]'))
+      assert.ok(document.querySelector('#encrypted-history-sync + p a[href="#data-and-account-usage"]'))
+      assert.doesNotMatch(document.querySelector('.prose').textContent, /docs\/sync(?:\.ru)?\.md/)
+      for (const id of ['run-your-own-sync-server', 'connect-your-devices', 'optional-data', 'how-sync-handles-your-data']) {
+        assert.ok(document.querySelector(`#encrypted-history-sync ~ h3#${id}`), id)
+      }
+    })
+
+    test(`${path} uses the same sync option in the FAQ, canvas and device instructions`, () => {
       const option = lang === 'ru' ? 'Отправленные изображения, текст документов и изображения на холсте'
         : 'Sent images, document text and canvas images'
+      const home = pages.get(new URL('../index.html', url).href)
+      assert.ok(home.querySelector('#faq a[href="./guide/#optional-data"]')?.textContent.includes(option))
       const canvas = all('#personal-notes-and-canvases ~ p strong')
       assert.ok(canvas.some(label => label.textContent === option))
       assert.equal(document.querySelector('#optional-data + p + ul li strong')?.textContent, option + '.')

@@ -25,8 +25,13 @@ const slug = text => text.trim().toLowerCase().replace(/[^\p{L}\d -]/gu, '').rep
 
 const content = file => readFileSync(resolve(site, 'content', file), 'utf8')
 
-// Keep one set of section links for both languages. The app ships the meeting
-// tools chapter in English and the detailed sync instructions in Russian.
+// Keep published links working when the English chapter titles change.
+const publishedIds = new Map([
+  ['preparing-a-release-for-a-separate-feed', 'preparing-a-release'],
+  ['run-your-own-server', 'run-your-own-sync-server'],
+  ['what-happens-to-your-data', 'how-sync-handles-your-data']
+])
+
 function guideSource(ru) {
   let source = read(ru ? 'README.ru.md' : 'README.md')
   const buildHeading = ru ? '## Сборка и запуск на macOS' : '## Build and run'
@@ -49,15 +54,11 @@ function guideSource(ru) {
   for (const [start, title] of sections) {
     source = source.replace('\n' + start, '\n### ' + title + '\n\n' + start)
   }
-  if (!ru) {
-    source = source.replace('**Encrypted sync.**', '**[Encrypted sync](#encrypted-history-sync).**')
-      .replace('Incognito chats, file attachments, drafts, project access and settings stay local.',
-        'Incognito chats, drafts and project permissions stay local. Choose [optional data](#optional-data) on each device to sync images, document text or selected settings.')
-  }
+  if (!ru) source = source.replace('**Encrypted sync.**', '**[Encrypted sync](docs/sync.md).**')
   const chapters = [
     ['docs/meeting-tools.md', ru ? content('meeting-tools.ru.md') : read('docs/meeting-tools.md')],
     [ru ? 'docs/n8n.ru.md' : 'docs/n8n.md'],
-    ['docs/sync.ru.md', ru ? read('docs/sync.ru.md') : content('sync.md')],
+    [ru ? 'docs/sync.ru.md' : 'docs/sync.md'],
     [ru ? 'docs/releases-ru.md' : 'docs/releases.md'],
     [ru ? 'docs/prompts-ru.md' : 'docs/prompts.md']
   ]
@@ -134,7 +135,7 @@ function readme(document, ru) {
   const titles = headings[Number(ru)]
   const ids = new Map(titles.map(({id}, i) => {
     const anchor = headings[0][i].id
-    return [id, anchor === 'preparing-a-release-for-a-separate-feed' ? 'preparing-a-release' : anchor]
+    return [id, publishedIds.get(anchor) ?? anchor]
   }))
   for (const h of body.querySelectorAll('h2,h3')) h.id = ids.get(slug(h.textContent))
   for (const el of body.querySelectorAll('[align],[valign],[width]')) {
