@@ -18,7 +18,7 @@
   <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css?v=c250936a541b">
 
-  <script defer src="../site.js?v=5751682e8195"></script>
+  <script defer src="../site.js?v=36f153e13148"></script>
 </head>
 <body id="top" class="landing">
   <a class="skip" href="#main">К содержанию</a>
@@ -84,12 +84,12 @@
         <div class="feature-item">
           <h3><button type="button" aria-expanded="true" aria-controls="description-notes" data-feature="notes">
             <svg class="icon icon-audio" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg> Расшифровка и заметки <svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></h3>
-          <p id="description-notes">Распознавайте звук микрофона и компьютера прямо на устройстве. Включите метки говорящих и сохраните решения со ссылками на реплики.</p>
+          <p id="description-notes">Расшифруйте разговор на устройстве. Отмечайте пункты плана, привязывайте решения к репликам и сохраняйте конспект и задачи в Obsidian.</p>
         </div>
 <div class="feature-item">
           <h3><button type="button" aria-expanded="false" aria-controls="description-context" data-feature="context">
             <svg class="icon icon-folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a1 1 0 0 1 1-1h6l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Zm0 3h20"/></svg> Ответы по вашему проекту <svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></h3>
-          <p id="description-context">Добавьте папку с кодом в Codex или соберите базу знаний из документов проекта. В ответе можно проверить, какие фрагменты попали в запрос.</p>
+          <p id="description-context">Подключите папку с кодом к Codex, найдите документ проекта или укажите [[заметку]] из Obsidian. В ответе можно проверить, какие фрагменты получила модель.</p>
         </div>
 <div class="feature-item">
           <h3><button type="button" aria-expanded="false" aria-controls="description-design" data-feature="design">
@@ -99,7 +99,7 @@
 <div class="feature-item">
           <h3><button type="button" aria-expanded="false" aria-controls="description-code" data-feature="code">
             <svg class="icon icon-infinity" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7C10.5 7 13.5 17 17.5 17a5 5 0 0 0 0-10C13.5 7 10.5 17 6.5 17a5 5 0 0 1 0-10Z"/></svg> Продолжите диалог <svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></h3>
-          <p id="description-code">Откройте диалог из Codex или Claude Code. Спросите мнение другой модели, переведите код на другой язык или обсудите решение голосом в GPT Live через Codex.</p>
+          <p id="description-code">Найдите обсуждение по смыслу, даже если забыли точную фразу. Продолжите чат или создайте ветку от нужного ответа, чтобы проверить другой подход.</p>
         </div>
         </div>
         <a class="text-link" href="./guide/#controls">Сочетания клавиш <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
@@ -214,13 +214,13 @@
         </div>
         <article id="setup-0">
           <h3>macOS 15+ · Apple silicon</h3>
-          <p>Распакуйте ZIP для macOS, перенесите Artёmio в папку «Программы» и откройте приложение.</p>
+          <p>Откройте DMG и запустите Artёmio.pkg, чтобы установить приложение и команду <code>artemio-cli</code>. Можно также распаковать ZIP и перенести Artёmio в папку «Программы».</p>
           <details>
             <summary>Mac блокирует запуск?<svg class="icon icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
             <p>Если macOS не может проверить Artёmio, сначала убедитесь, что доверяете источнику. Откройте <strong>Системные настройки → Конфиденциальность и безопасность</strong>. Рядом с Artёmio нажмите <strong>Всё равно открыть</strong>. По запросу подтвердите запуск паролем или через Touch ID.</p>
             <a class="text-link" href="./guide/#first-launch-on-macos">Первый запуск на Mac <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </details>
-          <p>Для сборки нужны Node.js 22.12+, npm, отдельный Python 3.12 и Xcode Command Line Tools. Перед переустановкой закройте Artёmio.</p>
+          <p>Для сборки нужны Node.js 22.16+, npm, отдельный Python 3.12 и Xcode Command Line Tools. Для действий в «Командах» и Spotlight выберите полную версию Xcode.</p>
           <h4>Из папки с исходниками</h4>
           <pre><code>make setup
 make install
@@ -229,7 +229,7 @@ make run</code></pre>
         </article>
 <article id="setup-1">
           <h3>Windows 10 / 11 · x64, ARM64</h3>
-          <p>Запустите установщик x64 или распакуйте ZIP и откройте artemio.exe. Для сборки архива нужны Node.js 22.12+, npm и .NET 9 SDK. На ARM замените x64 на arm64.</p>
+          <p>Запустите установщик x64 или распакуйте ZIP и откройте artemio.exe. Для сборки архива нужны Node.js 22.16+, npm и .NET 9 SDK. На ARM замените x64 на arm64.</p>
           <h4>Из папки с исходниками</h4>
           <pre><code>npm ci
 npm run build:windows -- x64</code></pre>
@@ -237,7 +237,7 @@ npm run build:windows -- x64</code></pre>
         </article>
 <article id="setup-2">
           <h3>Linux · x64, ARM64</h3>
-          <p>Установите .deb в Debian, Ubuntu или Mint. На других системах с glibc распакуйте tar.gz и запустите ./artemio. Для сборки нужны Node.js 22.12+ и npm. На ARM замените x64 на arm64.</p>
+          <p>Установите .deb в Debian, Ubuntu или Mint. На других системах с glibc распакуйте tar.gz и запустите <code>./artemio</code> или <code>./artemio-wayland</code> для работы напрямую с Wayland. Для сборки нужны Node.js 22.16+ и npm. На ARM замените x64 на arm64.</p>
           <h4>Из папки с исходниками</h4>
           <pre><code>npm ci
 npm run build:linux -- x64</code></pre>
@@ -262,11 +262,35 @@ npm run build:linux -- x64</code></pre>
       </details>
 <details>
         <summary>Какие языки распознаёт приложение?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
-        <p>По умолчанию GigaAM v4 распознаёт русский и английский. Whisper large-v3-turbo определяет 99 языков, а Parakeet TDT v3 поддерживает 25 европейских языков. Язык интерфейса и ответов выбирается отдельно.</p><a class="text-link" href="./guide/#speech-model-downloads">Размеры моделей <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <p>По умолчанию GigaAM v4 распознаёт русский и английский. Whisper large-v3-turbo определяет 99 языков, а Parakeet TDT v3 поддерживает 25 европейских языков. Для интерфейса доступны семь языков. Язык ответов можно выбрать отдельно.</p><a class="text-link" href="./guide/#speech-model-downloads">Размеры моделей <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </details>
 <details>
         <summary>Как настроить помощника под себя?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
         <p>Выберите один из 19 режимов для работы, собеседований или учёбы. Скопируйте режим, задайте роль, тон, инструкции и шаблон заметок. Термины проекта добавьте в словарь.</p><a class="text-link" href="./guide/#built-in-modes">Все режимы <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </details>
+<details>
+        <summary>Как подготовить выступление по слайдам?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p>Откройте суфлёр и нажмите <strong>Создать с ИИ</strong>. Добавьте презентацию и заметки, выберите, передавать ли модели изображения слайдов, и отредактируйте черновик перед заменой текста.</p><a class="text-link" href="./guide/#teleprompter-scripts">Подготовить текст <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </details>
+<details>
+        <summary>Где можно писать и рисовать во время звонка?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p>Откройте заметки в отдельном окне. Пишите во вкладке с текстом или вставьте скриншот на холст и сделайте пометки. Сохраните расположение окон в рабочем пространстве для следующего звонка.</p><a class="text-link" href="./guide/#personal-notes-and-canvases">Заметки и холсты <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </details>
+<details>
+        <summary>Как поручить задачу помощнику, не прерывая чат?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p>Выберите «Фоновые задачи» в палитре команд и приложите нужные файлы. Если вы включили MCP, выберите доступные операции для задачи и проверьте каждый вызов перед подтверждением.</p><a class="text-link" href="./guide/#background-tasks-and-mcp">Настроить задачи и MCP <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </details>
+<details>
+        <summary>Как передать задачи команде?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p>Выберите один из 20 сценариев n8n. Например, отправьте задачи в Jira, сохраните конспект в Notion или создайте черновик письма в Gmail. Перед отправкой проверьте адрес и данные.</p><a class="text-link" href="./guide/#20-workflows">Выбрать сценарий n8n <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </details>
+<details>
+        <summary>Как продолжить работу на другом компьютере?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p>По умолчанию история хранится на устройстве. Для обмена чатами, расшифровками и заметками подключите оба компьютера к своему серверу с одним токеном и ключом шифрования. Чтобы перенести и сохранённые изображения из чатов и с холстов, включите синхронизацию изображений на обоих устройствах.</p><a class="text-link" href="./guide/#encrypted-history-sync">Настроить зашифрованную синхронизацию <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </details>
+<details>
+        <summary>Почему в руководстве указана более новая версия, чем предлагает приложение?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p>Значок показывает самый большой номер версии среди тегов на GitHub. Тег может появиться, пока выпуск ещё в черновиках. Обычные сборки предлагают обновление после публикации стабильного выпуска. Посмотрите, что изменилось, в разделе <strong>Настройки → Основные → История изменений</strong>.</p><a class="text-link" href="./guide/#how-updates-work">Как работают обновления <svg class="icon icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </details>
 <details>
         <summary>Будет ли видно окно при демонстрации экрана?<svg class="icon icon-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>

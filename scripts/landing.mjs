@@ -23,21 +23,21 @@ export function landing(readme, ru) {
   const continueChat = t('Continue a chat', 'Продолжите диалог')
   const features = [
     ['notes', 'audio', t('Live transcripts and notes', 'Расшифровка и заметки'),
-      t('Capture both sides of a call with local speech recognition. Label speakers, then turn decisions into notes that link back to the transcript.',
-        'Распознавайте звук микрофона и компьютера прямо на устройстве. Включите метки говорящих и сохраните решения со ссылками на реплики.')],
+      t('Transcribe both sides of a call locally. Track agenda items, link decisions to the transcript and save notes and tasks to Obsidian.',
+        'Расшифруйте разговор на устройстве. Отмечайте пункты плана, привязывайте решения к репликам и сохраняйте конспект и задачи в Obsidian.')],
     ['context', 'folder', t('Answers from your project', 'Ответы по вашему проекту'),
-      t('Add a folder of code to Codex or build a searchable library of project files. Check which passages Artёmio sent with your question.',
-        'Добавьте папку с кодом в Codex или соберите базу знаний из документов проекта. В ответе можно проверить, какие фрагменты попали в запрос.')],
+      t('Connect a code folder to Codex, search project documents or name an Obsidian note with [[double brackets]]. Check which passages went to the model.',
+        'Подключите папку с кодом к Codex, найдите документ проекта или укажите [[заметку]] из Obsidian. В ответе можно проверить, какие фрагменты получила модель.')],
     ['design', 'nodes', t('Interactive diagrams', 'Интерактивные схемы'),
       t('Ask how a module works. Select a path to see where a request goes when the data is in the cache and what happens when it isn’t.',
         'Попросите объяснить работу модуля. Переключайте сценарии на схеме и следите за тем, куда уходит запрос, если данных нет в кэше.')],
     ['code', 'infinity', continueChat,
-      t('Resume a Codex or Claude Code conversation. Switch providers for a second opinion, translate a code block or talk it through with GPT Live in Codex.',
-        'Откройте диалог из Codex или Claude Code. Спросите мнение другой модели, переведите код на другой язык или обсудите решение голосом в GPT Live через Codex.')]
+      t('Find a past discussion by meaning, even if you forget the exact words. Resume the chat or branch from a reply to try another approach.',
+        'Найдите обсуждение по смыслу, даже если забыли точную фразу. Продолжите чат или создайте ветку от нужного ответа, чтобы проверить другой подход.')]
   ]
   const macInstall = `
-          <p>${t('Unzip the macOS download, move Artёmio to Applications and open it.',
-            'Распакуйте ZIP для macOS, перенесите Artёmio в папку «Программы» и откройте приложение.')}</p>
+          <p>${t('Open the DMG and run Artёmio.pkg to install the app and add <code>artemio-cli</code> to your path. Alternatively, extract the ZIP and move Artёmio to Applications.',
+            'Откройте DMG и запустите Artёmio.pkg, чтобы установить приложение и команду <code>artemio-cli</code>. Можно также распаковать ZIP и перенести Artёmio в папку «Программы».')}</p>
           <details>
             <summary>${t('Mac blocked the app?', 'Mac блокирует запуск?')}${icon('plus',18)}</summary>
             <p>${t('If macOS can’t verify Artёmio, continue only if you trust the source. Go to <strong>System Settings → Privacy &amp; Security</strong>. Click <strong>Open Anyway</strong> next to Artёmio and confirm with your password or Touch ID if prompted.',
@@ -46,16 +46,16 @@ export function landing(readme, ru) {
           </details>`
   const steps = [
     ['macos-requirements', 'macOS 15+ · Apple silicon',
-      t('For a source build, install Node.js 22.12+, npm, standalone Python 3.12 and Xcode Command Line Tools. Quit Artёmio before reinstalling.',
-        'Для сборки нужны Node.js 22.12+, npm, отдельный Python 3.12 и Xcode Command Line Tools. Перед переустановкой закройте Artёmio.'),
+      t('To build from source, install Node.js 22.16+, npm, standalone Python 3.12 and Xcode Command Line Tools. Use full Xcode for Shortcuts and Spotlight actions.',
+        'Для сборки нужны Node.js 22.16+, npm, отдельный Python 3.12 и Xcode Command Line Tools. Для действий в «Командах» и Spotlight выберите полную версию Xcode.'),
       'make setup\nmake install\nmake run', macInstall],
     ['windows', 'Windows 10 / 11 · x64, ARM64',
-      t('Use the x64 installer or extract the portable ZIP and open artemio.exe. To build the ZIP, install Node.js 22.12+, npm and .NET 9 SDK. For ARM, replace x64 with arm64.',
-        'Запустите установщик x64 или распакуйте ZIP и откройте artemio.exe. Для сборки архива нужны Node.js 22.12+, npm и .NET 9 SDK. На ARM замените x64 на arm64.'),
+      t('Use the x64 installer or extract the portable ZIP and open artemio.exe. To build the ZIP, install Node.js 22.16+, npm and .NET 9 SDK. For ARM, replace x64 with arm64.',
+        'Запустите установщик x64 или распакуйте ZIP и откройте artemio.exe. Для сборки архива нужны Node.js 22.16+, npm и .NET 9 SDK. На ARM замените x64 на arm64.'),
       'npm ci\nnpm run build:windows -- x64'],
     ['linux', 'Linux · x64, ARM64',
-      t('Install the .deb on Debian, Ubuntu or Mint. On other glibc systems, unpack the tar.gz and run ./artemio. For a portable build, use Node.js 22.12+ and npm. For ARM, replace x64 with arm64.',
-        'Установите .deb в Debian, Ubuntu или Mint. На других системах с glibc распакуйте tar.gz и запустите ./artemio. Для сборки нужны Node.js 22.12+ и npm. На ARM замените x64 на arm64.'),
+      t('Install the .deb on Debian, Ubuntu or Mint. On other glibc systems, unpack the tar.gz and run <code>./artemio</code> or <code>./artemio-wayland</code> for native Wayland. To build, use Node.js 22.16+ and npm. On ARM, replace x64 with arm64.',
+        'Установите .deb в Debian, Ubuntu или Mint. На других системах с glibc распакуйте tar.gz и запустите <code>./artemio</code> или <code>./artemio-wayland</code> для работы напрямую с Wayland. Для сборки нужны Node.js 22.16+ и npm. На ARM замените x64 на arm64.'),
       'npm ci\nnpm run build:linux -- x64']
   ]
   const questions = [
@@ -68,13 +68,37 @@ export function landing(readme, ru) {
         'Да. Заранее скачайте речевую модель и модель для чата. Используйте локальное распознавание вместе с Ollama или LM Studio на своём компьютере. Локальный CLI может обращаться к облаку.'),
       'data-and-account-usage', t('Data and account usage', 'Данные и аккаунты')],
     [t('Which languages can it transcribe?', 'Какие языки распознаёт приложение?'),
-      t('GigaAM v4 recognizes English and Russian by default. Whisper large-v3-turbo detects 99 languages and Parakeet TDT v3 supports 25 European languages. Set the interface and reply languages separately.',
-        'По умолчанию GigaAM v4 распознаёт русский и английский. Whisper large-v3-turbo определяет 99 языков, а Parakeet TDT v3 поддерживает 25 европейских языков. Язык интерфейса и ответов выбирается отдельно.'),
+      t('GigaAM v4 recognizes English and Russian by default. Whisper large-v3-turbo detects 99 languages and Parakeet TDT v3 supports 25 European languages. Choose from seven interface languages and set the reply language separately.',
+        'По умолчанию GigaAM v4 распознаёт русский и английский. Whisper large-v3-turbo определяет 99 языков, а Parakeet TDT v3 поддерживает 25 европейских языков. Для интерфейса доступны семь языков. Язык ответов можно выбрать отдельно.'),
       'speech-model-downloads', t('Compare downloads', 'Размеры моделей')],
     [t('Can I customize the assistant?', 'Как настроить помощника под себя?'),
       t('Choose from 19 modes for meetings, interviews, study and more. Duplicate a mode to change your role, tone, instructions and notes template. Add project terms to the dictionary.',
         'Выберите один из 19 режимов для работы, собеседований или учёбы. Скопируйте режим, задайте роль, тон, инструкции и шаблон заметок. Термины проекта добавьте в словарь.'),
       'built-in-modes', t('Explore modes', 'Все режимы')],
+    [t('Can I prepare a talk from slides?', 'Как подготовить выступление по слайдам?'),
+      t('Open the teleprompter and choose <strong>Write with AI</strong>. Add a presentation and notes, choose whether to include visuals, then edit the draft before replacing your script.',
+        'Откройте суфлёр и нажмите <strong>Создать с ИИ</strong>. Добавьте презентацию и заметки, выберите, передавать ли модели изображения слайдов, и отредактируйте черновик перед заменой текста.'),
+      'teleprompter-scripts', t('Prepare a script', 'Подготовить текст')],
+    [t('Where can I write or draw during a call?', 'Где можно писать и рисовать во время звонка?'),
+      t('Open Notes in a separate window. Type in a text tab or paste a screenshot onto a canvas and mark it up. Save a workspace to reuse the layout on your next call.',
+        'Откройте заметки в отдельном окне. Пишите во вкладке с текстом или вставьте скриншот на холст и сделайте пометки. Сохраните расположение окон в рабочем пространстве для следующего звонка.'),
+      'personal-notes-and-canvases', t('Use notes and canvases', 'Заметки и холсты')],
+    [t('Can I use tools while the chat stays open?', 'Как поручить задачу помощнику, не прерывая чат?'),
+      t('Choose Background tasks in the command palette. Attach the files you want to share. If you enable MCP, select the operations for this task and review each proposed call.',
+        'Выберите «Фоновые задачи» в палитре команд и приложите нужные файлы. Если вы включили MCP, выберите доступные операции для задачи и проверьте каждый вызов перед подтверждением.'),
+      'background-tasks-and-mcp', t('Set up tasks and MCP', 'Настроить задачи и MCP')],
+    [t('Can I send action items to my team?', 'Как передать задачи команде?'),
+      t('Choose one of 20 n8n workflows. For example, send tasks to Jira, save meeting notes in Notion or draft an email in Gmail. Review the destination and data before sending.',
+        'Выберите один из 20 сценариев n8n. Например, отправьте задачи в Jira, сохраните конспект в Notion или создайте черновик письма в Gmail. Перед отправкой проверьте адрес и данные.'),
+      '20-workflows', t('Browse n8n templates', 'Выбрать сценарий n8n')],
+    [t('Can I continue on another computer?', 'Как продолжить работу на другом компьютере?'),
+      t('History stays on your device by default. To sync chats, transcripts and notes, connect both computers to your own server with the same token and encryption key. To include images already saved in chats and on canvases, enable image sync on both devices.',
+        'По умолчанию история хранится на устройстве. Для обмена чатами, расшифровками и заметками подключите оба компьютера к своему серверу с одним токеном и ключом шифрования. Чтобы перенести и сохранённые изображения из чатов и с холстов, включите синхронизацию изображений на обоих устройствах.'),
+      'encrypted-history-sync', t('Set up encrypted sync', 'Настроить зашифрованную синхронизацию')],
+    [t('Why does the guide show a newer version than the app offers?', 'Почему в руководстве указана более новая версия, чем предлагает приложение?'),
+      t('The badge shows the latest version tag on GitHub. A tag can appear while the release is still a draft. Standard builds offer updates only after a stable release is published. Check <strong>Settings → General settings → Version history</strong> for recent changes.',
+        'Значок показывает самый большой номер версии среди тегов на GitHub. Тег может появиться, пока выпуск ещё в черновиках. Обычные сборки предлагают обновление после публикации стабильного выпуска. Посмотрите, что изменилось, в разделе <strong>Настройки → Основные → История изменений</strong>.'),
+      'how-updates-work', t('How updates work', 'Как работают обновления')],
     [t('What can others see when I share my screen?', 'Будет ли видно окно при демонстрации экрана?'),
       t('Privacy mode asks macOS and Windows to exclude the panel from capture. Some tools can still show it. Linux has no capture exclusion. Test your screen sharing app before a call.',
         'В режиме конфиденциальности Artёmio просит macOS и Windows исключить окно из захвата. Некоторые программы всё равно могут его показать. В Linux такой защиты нет. Проверьте демонстрацию до встречи.'),
