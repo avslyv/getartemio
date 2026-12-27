@@ -1,0 +1,84 @@
+{
+  "name": "Artёmio · MCP → Google Calendar",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "artemio-calendar",
+        "authentication": "bearerAuth"
+      },
+      "id": "947ee0f0-f888-46c8-99ac-00000ef1ce39",
+      "name": "MCP Server Trigger",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "6376d023-568b-42de-a7fb-0eb6a637be5d"
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "create",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "REPLACE_CALENDAR_ID"
+        },
+        "start": "={{ $fromAI('start', 'Start date and time in RFC 3339 with seconds and Z or an explicit UTC offset', 'string') }}",
+        "end": "={{ ((start, end, title) => { const valid = value => /^\\d{4}-\\d{2}-\\d{2}T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:Z|[+-](?:0\\d|1[0-3]):[0-5]\\d|[+-]14:00)$/.test(value) && DateTime.fromISO(value).isValid; return title.trim() && valid(start) && valid(end) && DateTime.fromISO(end) > DateTime.fromISO(start) ? end : 'Invalid meeting title or time range'; })($fromAI('start', 'Start date and time in RFC 3339 with seconds and Z or an explicit UTC offset', 'string'), $fromAI('end', 'End date and time in RFC 3339 with seconds and Z or an explicit UTC offset, after the start', 'string'), $fromAI('title', 'Meeting title', 'string')).toDateTime() }}",
+        "useDefaultReminders": true,
+        "additionalFields": {
+          "summary": "={{ $fromAI('title', 'Meeting title', 'string').trim() }}",
+          "visibility": "private",
+          "sendUpdates": "none"
+        }
+      },
+      "id": "9ef0cc0c-be15-4d3a-856c-9550e823abc1",
+      "name": "schedule_meeting",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 230,
+        "color": 5,
+        "content": "## Artёmio → Google Calendar · MCP\nConnect Google Calendar and choose the destination calendar. Set **Bearer Auth** on MCP Server Trigger, publish and copy its Production URL. In Artёmio enable MCP, choose **Connect n8n**, enter the URL and token, then allow schedule_meeting.\n\nApprove the title and both times with UTC offsets. This creates a private event without guests.\n\n`{\"title\":\"Demo\",\"start\":\"2027-05-10T10:00:00+03:00\",\"end\":\"2027-05-10T10:30:00+03:00\"}`"
+      },
+      "id": "6b045d19-75fa-4fb1-9826-7586f574775f",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -292
+      ]
+    }
+  ],
+  "connections": {
+    "schedule_meeting": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

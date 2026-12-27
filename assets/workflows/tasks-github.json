@@ -1,0 +1,134 @@
+{
+  "name": "Artёmio · action_items.created → GitHub",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-tasks-github",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "3a20fe5f-ad92-4a7c-898d-b1d0f48372cb",
+      "name": "Artёmio · action_items.created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "80acc2b9-b2c4-4b85-83e5-29dc0dac1d18"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "16fa3e5e-e8b0-4791-b2c5-2c5c55e7ac0b",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'action_items.created' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "24eaa2da-9a2a-4747-94d8-6bb092847e14",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "issue",
+        "operation": "create",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "REPLACE_OWNER"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "REPLACE_REPOSITORY"
+        },
+        "title": "={{ 'Meeting tasks · ' + $json.body.at }}",
+        "body": "={{ $json.body.data.text }}"
+      },
+      "id": "498523e9-87f4-46d9-a203-1823967e4a46",
+      "name": "Create one issue for the team",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 230,
+        "color": 5,
+        "content": "## Artёmio → GitHub · action_items.created\nConnect GitHub and set the repository owner and name. Each approved list becomes one issue. Check repository visibility before publishing.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "a5845526-96a8-4d68-9eae-3aa689b75a0c",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -292
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · action_items.created": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Create one issue for the team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

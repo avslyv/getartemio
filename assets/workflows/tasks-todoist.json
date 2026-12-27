@@ -1,0 +1,194 @@
+{
+  "name": "Artёmio · action_items.created → Todoist",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-tasks-todoist",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "72d60d60-e9cf-4b6f-ac97-25e189537cd5",
+      "name": "Artёmio · action_items.created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "93142c7c-69d7-49d8-a186-c0960cecc8ab"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "643894fc-a19c-440a-aed6-f4bae4a75f68",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'action_items.created' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e3b5dd09-2d51-4589-b245-7cc1d91c53ae",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "707d9320-b289-41f4-9a1f-dabd3f94f7f1",
+              "name": "parts",
+              "type": "array",
+              "value": "={{ $json.body.data.text.match(/[\\s\\S]{1,8000}/gu).map((text, i, all) => ({ text, title: 'Meeting tasks · ' + $json.body.at + (all.length > 1 ? ' (' + (i + 1) + '/' + all.length + ')' : '') })) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4ee35a08-fe86-490e-805d-5aced7bd6f1a",
+      "name": "Prepare task descriptions",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "parts",
+        "options": {
+          "destinationFieldName": "part"
+        }
+      },
+      "id": "19dc7e98-6879-426f-9110-4e6e542837a2",
+      "name": "One item per task",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "apiKey",
+        "resource": "task",
+        "operation": "create",
+        "project": {
+          "__rl": true,
+          "mode": "list",
+          "value": "REPLACE_PROJECT_ID"
+        },
+        "content": "={{ $json.part.title }}",
+        "labels": [],
+        "options": {
+          "description": "={{ $json.part.text }}"
+        }
+      },
+      "id": "cb40f817-e2a0-42f4-b823-f664b8571553",
+      "name": "Create a Todoist task",
+      "type": "n8n-nodes-base.todoist",
+      "typeVersion": 2.2,
+      "position": [
+        1000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 230,
+        "color": 5,
+        "content": "## Artёmio → Todoist · action_items.created\nConnect Todoist and choose a project. Each approved list becomes a task with the list in its description. Long lists are split into numbered tasks. No due date or assignee is added.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "86b0e6fd-f1d5-4740-b93c-024b15f1dfca",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -292
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · action_items.created": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Prepare task descriptions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare task descriptions": {
+      "main": [
+        [
+          {
+            "node": "One item per task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per task": {
+      "main": [
+        [
+          {
+            "node": "Create a Todoist task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

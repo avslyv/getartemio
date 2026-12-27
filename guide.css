@@ -37,6 +37,9 @@ search input { width: 100%; background: #f7f8fe; border: 1px solid #e0e1ec; bord
 .prose img[src*="/icons/"] { width: 1.15em; border-radius: 0 }
 .prose img[src*="/badges/"] { border-radius: 0; margin: 2px 0 }
 .guide-banner img { width: 100%; aspect-ratio: 1600 / 625; margin-bottom: 8px }
+.guide-platforms { text-align: center }
+.guide-platforms a[data-badge] { display: inline-flex; align-items: center; min-height: 64px; font-size: 15px }
+.guide-platforms a[data-badge] img { max-height: 64px; max-width: 100%; border-radius: 0 }
 .guide-badges { text-align: center; line-height: 1; font-size: 0 }
 .guide-badges a { display: inline-block; vertical-align: middle; max-width: calc(100% - 6px); margin: 3px }
 .prose .guide-badges img { display: block; border-radius: 0; margin: 0 }

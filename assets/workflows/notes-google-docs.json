@@ -1,0 +1,134 @@
+{
+  "name": "Artёmio · notes.created → Google Docs",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-notes-google-docs",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "12c90d48-1bce-46ae-bd81-2b66d634c8af",
+      "name": "Artёmio · notes.created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "f6d6b3ff-54ff-4e17-86b0-96a6a0fcf364"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b630a0c8-7c87-4b10-88d9-693fce88a1e5",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'notes.created' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "408911cb-d561-4ff7-ac78-3ddc504e2073",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "document",
+        "operation": "update",
+        "documentURL": "REPLACE_DOCUMENT_URL",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "object": "text",
+              "action": "insert",
+              "insertSegment": "body",
+              "locationChoice": "endOfSegmentLocation",
+              "text": "={{ '\\nArtёmio · ' + $json.body.at + '\\n' + $json.body.data.text + '\\n' }}"
+            }
+          ]
+        },
+        "updateFields": {}
+      },
+      "id": "4206dce2-0406-4e83-8171-e064117cdff9",
+      "name": "Append session notes",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 230,
+        "color": 5,
+        "content": "## Artёmio → Google Docs · notes.created\nConnect Google Docs and paste the URL of a writable document. Each update appends a dated copy of the complete notes.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "3f3ff1c8-f193-408c-b465-e8c3e1c92aa0",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -292
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · notes.created": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Append session notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "name": "Artёmio · notes.created → Google Drive",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-notes-google-drive",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "fcc0f9fa-e874-4df9-90fa-9a8d9870315e",
+      "name": "Artёmio · notes.created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "9234741f-6180-4139-833c-b9af430cd840"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a1f81071-39a0-49fb-9ff8-2c23022e540f",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'notes.created' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a491a071-6146-4880-a4b2-df19cd2503af",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "createFromText",
+        "content": "={{ $json.body.data.text }}",
+        "name": "={{ 'Session notes ' + $json.body.at.replace(/:/g, '-') + '.txt' }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "REPLACE_FOLDER_ID"
+        },
+        "options": {
+          "convertToGoogleDocument": false
+        }
+      },
+      "id": "622f2943-662e-4fc7-887c-fb80e356284a",
+      "name": "Save notes as a text file",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 230,
+        "color": 5,
+        "content": "## Artёmio → Google Drive · notes.created\nConnect Google Drive and choose a drive and a folder. Check who can access that folder. Each approved update creates a new dated UTF-8 text file with the full notes.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "c4579305-5f6a-48bf-b775-89990c3447b4",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -292
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · notes.created": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Save notes as a text file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

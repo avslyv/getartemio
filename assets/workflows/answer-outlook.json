@@ -1,0 +1,173 @@
+{
+  "name": "Artёmio · answer.shared → Outlook",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-answer-outlook",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "b52f5c0d-2bd0-4c19-8a39-86317ec10c09",
+      "name": "Artёmio · answer.shared",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "6b8e8224-15f8-4264-bb76-21213ab3bd4f"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e9415177-e175-4138-a1e8-c5ebdc6a2462",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'answer.shared' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9ea10f81-e88f-43f4-8ab6-c095f6c805cd",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "microsoftOutlookOAuth2Api",
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ 'Follow-up · ' + $json.body.at }}",
+        "bodyContent": "={{ $json.body.data.text }}",
+        "additionalFields": {
+          "bodyContentType": "Text"
+        }
+      },
+      "id": "113f1714-c65f-4fd7-a3a0-46220f2317d0",
+      "name": "Save the answer as a draft",
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "path": "artemio-outlook",
+        "authentication": "bearerAuth"
+      },
+      "id": "95d65387-8cc2-4368-af1a-38c40a64fb05",
+      "name": "MCP Server Trigger",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "1811ab4d-b9a6-419f-ba89-755ec678cee1"
+    },
+    {
+      "parameters": {
+        "authentication": "microsoftOutlookOAuth2Api",
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $fromAI('subject', 'Subject of the unsent email draft', 'string') }}",
+        "bodyContent": "={{ $fromAI('body', 'Plain text for the unsent email draft without recipients', 'string') }}",
+        "additionalFields": {
+          "bodyContentType": "Text"
+        }
+      },
+      "id": "66866bad-c376-426c-b0d0-a41f14e2a7c5",
+      "name": "draft_outlook_email",
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        260,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 270,
+        "color": 5,
+        "content": "## Artёmio → Outlook · answer.shared\nConnect the same Outlook mailbox to both Outlook nodes. Both paths save a plain text draft without recipients. Review and send in Outlook. For MCP, set Bearer Auth with a separate token on MCP Server Trigger. Add its Production URL in Artёmio via Connect n8n and allow draft_outlook_email.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "77ad9c0b-0194-40a9-87ae-0fe68d697cc8",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -330
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · answer.shared": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Save the answer as a draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "draft_outlook_email": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

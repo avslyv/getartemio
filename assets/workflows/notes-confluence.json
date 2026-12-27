@@ -1,0 +1,138 @@
+{
+  "name": "Artёmio · notes.created → Confluence",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-notes-confluence",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "0dca8d8a-9021-4243-b0ca-71d66f7036fd",
+      "name": "Artёmio · notes.created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "57a96438-ffb9-49c1-97ee-9db7a91d95a6"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "41067986-6bf9-4d4f-8328-7c04cb1b429d",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'notes.created' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "74933b3b-6cc8-46ba-b99b-d2d13bd9f928",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "cloudOAuth2",
+        "resource": "page",
+        "operation": "create",
+        "site": {
+          "__rl": true,
+          "mode": "list",
+          "value": "REPLACE_SITE_ID"
+        },
+        "space": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_SPACE_ID"
+        },
+        "title": "={{ 'Session notes · ' + $json.body.at }}",
+        "bodyFormat": "plainText",
+        "bodyPlainText": "={{ $json.body.data.text }}",
+        "options": {
+          "createAsDraft": true
+        }
+      },
+      "id": "7dfc55f3-8111-440b-80dc-fe077c7567af",
+      "name": "Create a Confluence draft",
+      "type": "n8n-nodes-base.confluence",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 230,
+        "color": 5,
+        "content": "## Artёmio → Confluence · notes.created\nConnect Confluence Cloud, choose your site and set the space ID. Each approved note creates a draft. Review it in Confluence before publishing.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "442776d0-a5f7-48a7-a138-68562b800a18",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -292
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · notes.created": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Create a Confluence draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

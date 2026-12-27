@@ -1,0 +1,171 @@
+{
+  "name": "Artёmio · answer.shared → Gmail",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-answer-gmail",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "5a462283-354c-4d08-9123-fb39be4f75e7",
+      "name": "Artёmio · answer.shared",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "15826f3c-e1a9-465b-b94f-dcd3abe6a832"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "684a7206-7a85-4c9f-b7ec-59676cbffa12",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'answer.shared' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6a345300-9405-45c9-9c03-fd149723e479",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ 'Follow-up · ' + $json.body.at }}",
+        "emailType": "text",
+        "message": "={{ $json.body.data.text }}",
+        "options": {}
+      },
+      "id": "05aa3983-9e16-41c1-b4ef-90a225b3ce6d",
+      "name": "Save the answer as a Gmail draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "path": "artemio-gmail",
+        "authentication": "bearerAuth"
+      },
+      "id": "f3292840-5e05-450a-9ed8-eecbea7056ec",
+      "name": "MCP Server Trigger",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "821a91bc-58fb-4a88-9cbf-ac1fc3e60c0d"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $fromAI('subject', 'Subject of the Gmail draft', 'string') }}",
+        "emailType": "text",
+        "message": "={{ $fromAI('body', 'Plain text for the unsent Gmail draft without recipients', 'string') }}",
+        "options": {}
+      },
+      "id": "c8e9abca-6068-4120-989f-6f83e1abd16c",
+      "name": "create_gmail_draft",
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 270,
+        "color": 5,
+        "content": "## Artёmio → Gmail · answer.shared\nConnect the same Gmail account on both Gmail nodes. Both paths save a plain text draft without recipients. Review and send in Gmail. For MCP, set Bearer Auth with a separate token on MCP Server Trigger. Add its Production URL in Artёmio via Connect n8n and allow create_gmail_draft.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "336c8e7a-4d0d-4c0a-aa18-929afc9645f8",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -330
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · answer.shared": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Save the answer as a Gmail draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create_gmail_draft": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

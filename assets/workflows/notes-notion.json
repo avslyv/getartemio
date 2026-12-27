@@ -1,0 +1,132 @@
+{
+  "name": "Artёmio · notes.created → Notion",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-notes-notion",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "b1a36f3d-5ae7-4a89-941d-b87ff8c6ad5c",
+      "name": "Artёmio · notes.created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "173eb370-d5bd-468b-a51e-ab8b2048bdea"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "aeac7cef-8364-4670-a9a4-62a0e90ef7b5",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'notes.created' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5e23e27b-e1b5-4062-89cc-7267a995f372",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "apiKey",
+        "resource": "page",
+        "operation": "create",
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_PARENT_PAGE_ID"
+        },
+        "title": "={{ 'Session notes · ' + $json.body.at }}",
+        "contentType": "json",
+        "blocksJson": "={{ JSON.stringify([{ object: 'block', type: 'paragraph', paragraph: { rich_text: $json.body.data.text.match(/[\\s\\S]{1,1000}/gu).map(content => ({ type: 'text', text: { content } })) } }]) }}",
+        "simple": false,
+        "options": {}
+      },
+      "id": "867c4b48-914e-46d0-821f-a38a3e77a919",
+      "name": "Create a Notion page",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 230,
+        "color": 5,
+        "content": "## Artёmio → Notion · notes.created\nConnect Notion and grant the integration access to the parent page. Set its page ID. Each approved note creates a new child page with plain text.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "aa2dd85d-02ee-4a71-ac09-cc042f1115d5",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -292
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · notes.created": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Create a Notion page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

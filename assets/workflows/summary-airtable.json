@@ -1,0 +1,189 @@
+{
+  "name": "Artёmio · summary.created → Airtable",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-summary-airtable",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "0f0c115b-b3b4-4680-86ae-6a4c922ac176",
+      "name": "Artёmio · summary.created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "8f3833f8-1218-42a3-abd6-b88cc1eea93d"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "834a3db1-b48c-4ea7-be75-aaffb959a72c",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'summary.created' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "fe3381b1-3842-4a4d-a166-91422030352a",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f83dd4c7-0f92-470e-b224-cee4f9ad3a71",
+              "name": "event_id",
+              "type": "string",
+              "value": "={{ $json.body.id }}"
+            },
+            {
+              "id": "76b86f04-d42a-4665-aee3-641505ad653e",
+              "name": "created_at",
+              "type": "string",
+              "value": "={{ $json.body.at }}"
+            },
+            {
+              "id": "3b54c6b9-03b1-4fa6-8170-5cf282ffdb17",
+              "name": "summary",
+              "type": "string",
+              "value": "={{ $json.body.data.text }}"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": false
+      },
+      "id": "e778b2d1-11a5-449d-a668-d61db9d56d41",
+      "name": "Select the three summary fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "airtableTokenApi",
+        "resource": "record",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "REPLACE_BASE_ID"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "REPLACE_TABLE_ID"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "typecast": false
+        }
+      },
+      "id": "09c64784-c412-46cf-81f0-d1380958b24f",
+      "name": "Create a summary record",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 230,
+        "color": 5,
+        "content": "## Artёmio → Airtable · summary.created\nCreate three Airtable fields: event_id (primary, single line text), created_at (single line text for UTC time) and summary (long text). Connect Airtable, choose a base and table, and keep automatic column mapping.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "3f6d6498-7694-42b4-a464-9bb75027b77d",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -292
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · summary.created": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Select the three summary fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select the three summary fields": {
+      "main": [
+        [
+          {
+            "node": "Create a summary record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

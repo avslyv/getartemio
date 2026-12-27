@@ -13,27 +13,41 @@ if (location.protocol === 'file:') {
     if (a.protocol === 'file:' && a.pathname.endsWith('/')) a.pathname += 'index.html'
   }
 }
+// A deferred script can run before the browser applies :target on a direct visit.
+function hashTarget() {
+  if (!location.hash) return null
+  try {
+    return document.getElementById(decodeURIComponent(location.hash.slice(1)))
+  } catch {
+    return null
+  }
+}
+
 // The web fonts and the collapsed mobile contents change the height above deep links.
-const initialTarget = $(':target')
+const initialTarget = hashTarget()
 window.addEventListener('load', async () => {
   await document.fonts.ready
-  if (initialTarget && initialTarget === $(':target') && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  if (initialTarget && initialTarget === hashTarget() && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
     initialTarget.scrollIntoView({behavior: 'instant'})
   }
   document.documentElement.classList.add('ready')
 
   // Remote status images should never delay the guide or its initial deep link.
-  for (const link of $$('.guide-badges [data-badge]')) {
+  for (const link of $$('a[data-badge]')) {
     const badge = new Image()
     badge.alt = link.textContent
     badge.referrerPolicy = 'no-referrer'
-    badge.onload = () => link.replaceChildren(badge)
+    badge.onload = () => {
+      if (badge.naturalWidth > 1) link.replaceChildren(badge)
+    }
     badge.src = link.dataset.badge
   }
 })
 
 function syncLanguageLink() {
   switcher.hash = location.hash
+  const section = hashTarget()?.closest('details')
+  if (section) section.open = true
 }
 syncLanguageLink()
 window.addEventListener('hashchange', syncLanguageLink)
@@ -356,7 +370,10 @@ if ($('.prose')) {
   let current = -1
   function highlight() {
     const cutoff = header.offsetHeight + 60
-    const i = headings.findLastIndex(h => h.getBoundingClientRect().top <= cutoff)
+    const i = headings.findLastIndex(h => {
+      const rect = h.getBoundingClientRect()
+      return rect.height > 0 && rect.top <= cutoff
+    })
     if (i === current) return
     links[current]?.removeAttribute('aria-current')
     current = i

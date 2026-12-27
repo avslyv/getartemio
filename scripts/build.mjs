@@ -23,24 +23,76 @@ function save(page) {
 
 const slug = text => text.trim().toLowerCase().replace(/[^\p{L}\d -]/gu, '').replace(/\s+/g, '-')
 
-// Include the linked guides locally so search and language switching cover them too.
+const content = file => readFileSync(resolve(site, 'content', file), 'utf8')
+
+// Keep one set of section links for both languages. The app ships the meeting
+// tools chapter in English and the detailed sync instructions in Russian.
 function guideSource(ru) {
   let source = read(ru ? 'README.ru.md' : 'README.md')
-  for (const topic of ['releases', 'prompts']) {
-    const path = `docs/${topic}${ru ? '-ru' : ''}.md`
-    const chapter = read(path)
+  const buildHeading = ru ? '## Сборка и запуск на macOS' : '## Build and run'
+  source = source.replace(buildHeading, content(ru ? 'first-launch.ru.md' : 'first-launch.md') + '\n' + buildHeading)
+  const sections = ru ? [
+    ['**Размер окна.', 'Окна и рабочие пространства'],
+    ['**Фоновые задачи.', 'Фоновые задачи и MCP'],
+    ['**KDE Plasma.', 'Команды рабочего стола и оформление'],
+    ['**Мои заметки.', 'Личные заметки и холсты'],
+    ['**Суфлёр.', 'Суфлёр и подготовка выступления'],
+    ['<details>\n<summary><strong>Запись,', 'Запись, снимки экрана и чат']
+  ] : [
+    ['**Window size.', 'Windows and workspaces'],
+    ['**Background tasks.', 'Background tasks and MCP'],
+    ['**KDE Plasma.', 'Desktop actions and appearance'],
+    ['**My notes.', 'Personal notes and canvases'],
+    ['**Teleprompter.', 'Teleprompter scripts'],
+    ['<details>\n<summary><strong>Recording,', 'Recording, screenshots and chat']
+  ]
+  for (const [start, title] of sections) {
+    source = source.replace('\n' + start, '\n### ' + title + '\n\n' + start)
+  }
+  if (!ru) {
+    source = source.replace('**Encrypted sync.**', '**[Encrypted sync](#encrypted-history-sync).**')
+      .replace('Incognito chats, file attachments, drafts, project access and settings stay local.',
+        'Incognito chats, drafts and project permissions stay local. Choose [optional data](#optional-data) on each device to sync images, document text or selected settings.')
+  }
+  const chapters = [
+    ['docs/meeting-tools.md', ru ? content('meeting-tools.ru.md') : read('docs/meeting-tools.md')],
+    [ru ? 'docs/n8n.ru.md' : 'docs/n8n.md'],
+    ['docs/sync.ru.md', ru ? read('docs/sync.ru.md') : content('sync.md')],
+    [ru ? 'docs/releases-ru.md' : 'docs/releases.md'],
+    [ru ? 'docs/prompts-ru.md' : 'docs/prompts.md']
+  ]
+  let extra = ''
+  for (const [path, chapter = read(path)] of chapters) {
     const title = chapter.match(/^# (.+)$/m)[1]
     source = source.replaceAll(`](${path})`, `](#${slug(title)})`)
-    // Nest the chapter under an h2 and resolve its links from the app root.
-    source += '\n\n' + chapter.replace(/^(#+) /gm, '#$1 ').replaceAll('](../', '](')
+    const markdown = chapter
+      .replace(/^\[(Русский|English)\]\(n8n(?:\.ru)?\.md\).*$/m, '')
+      .replaceAll('](../', '](')
+      .replace(/\]\(README(?:\.ru)?\.md#/g, '](#')
+      .replace('](release-notes.md)', '](docs/release-notes.md)')
+    // Nest actual headings only. Agenda examples use # inside fenced code.
+    extra += marked.parse(markdown, { walkTokens(token) {
+      if (token.type === 'heading') token.depth++
+    } })
   }
-  return source
+  const html = marked.parse(source) + extra
+  return parseHTML(`<!doctype html><html><body>${html}</body></html>`).document
 }
 
 const sources = [guideSource(false), guideSource(true)]
-// The landing page also uses individual OS icons, now absent from the READMEs.
-const media = new Set(sources.flatMap(source =>
-  Array.from(source.matchAll(/docs\/((?:media|icons|badges)\/[\w-]+\.(?:png|webp|gif|mp4|svg))/g), m => m[1])
+const workflows = new Map()
+for (const doc of sources) {
+  for (const link of doc.querySelectorAll('a[href^="src/main/n8n/workflows/"]')) {
+    const file = link.getAttribute('href')
+    if (!/^src\/main\/n8n\/workflows\/[a-z0-9-]+\.json$/.test(file)) throw new Error(`Invalid n8n path: ${file}`)
+    workflows.set(file, 'assets/workflows/' + file.split('/').pop())
+  }
+}
+mkdirSync(resolve(site, 'assets/workflows'), { recursive: true })
+for (const [file, dest] of workflows) copyFileSync(resolve(app, file), resolve(site, dest))
+
+const media = new Set(sources.flatMap(document =>
+  Array.from(document.body.innerHTML.matchAll(/docs\/((?:media|icons|badges)\/[\w-]+\.(?:png|webp|gif|mp4|svg))/g), m => m[1])
 ))
 for (const name of platforms) media.add(`icons/${name.toLowerCase()}.svg`)
 for (const path of media) {
@@ -61,20 +113,29 @@ for (const [file, name] of notices) {
   copyFileSync(resolve(app, file), resolve(site, 'assets/notices', name))
 }
 
-const headings = sources.map(source => Array.from(source.matchAll(/^(#{2,3})\s+(.+)$/gm), m => ({
-  level: m[1].length, id: slug(m[2]), title: m[2]
+const headings = sources.map(document => Array.from(document.body.querySelectorAll('h2,h3'), h => ({
+  level: Number(h.localName[1]), id: slug(h.textContent), title: h.textContent
 })))
 if (headings[0].length !== headings[1].length || headings[0].some((h, i) => h.level !== headings[1][i].level)) {
   throw new Error('The English and Russian heading structures must match for language switching.')
 }
 
-function readme(source, ru) {
+function readme(document, ru) {
   const base = ru ? '../../' : '../'
   const home = siteUrl + pagePath(ru)
-  const { document } = parseHTML(`<!doctype html><html><body>${marked.parse(source)}</body></html>`)
   const body = document.body
+  for (const label of body.querySelectorAll('li > strong:first-child')) {
+    if (label.textContent === 'Obsidian.') label.parentElement.id = 'obsidian'
+  }
+  const storage = ru ? 'Локальные данные и перенос истории' : 'Local storage and migration'
+  for (const summary of body.querySelectorAll('summary')) {
+    if (summary.textContent === storage) summary.id = 'local-storage-and-migration'
+  }
   const titles = headings[Number(ru)]
-  const ids = new Map(titles.map(({id}, i) => [id, headings[0][i].id]))
+  const ids = new Map(titles.map(({id}, i) => {
+    const anchor = headings[0][i].id
+    return [id, anchor === 'preparing-a-release-for-a-separate-feed' ? 'preparing-a-release' : anchor]
+  }))
   for (const h of body.querySelectorAll('h2,h3')) h.id = ids.get(slug(h.textContent))
   for (const el of body.querySelectorAll('[align],[valign],[width]')) {
     el.removeAttribute('align')
@@ -98,8 +159,9 @@ function readme(source, ru) {
   const intro = badges.nextElementSibling
   intro.className = 'guide-intro'
   const description = intro.textContent.trim().replace(/\s+/g, ' ')
-  // Keep the link readable even when the external badge service is unavailable.
-  for (const img of badges.querySelectorAll('img[src^="https://"]')) {
+  // Both the tag splash and the badges can be unavailable during a build.
+  body.querySelector('img[src="docs/icons/macos.svg"]')?.closest('p')?.classList.add('guide-platforms')
+  for (const img of body.querySelectorAll('.guide-badges img[src^="https://"], .guide-platforms img[src^="https://"]')) {
     const link = img.closest('a')
     // The repository page accepts stars even before /stargazers is available.
     if (link.href.endsWith('/stargazers')) link.href = link.href.slice(0, -'/stargazers'.length)
@@ -123,6 +185,9 @@ function readme(source, ru) {
       a.setAttribute('aria-current', 'page')
     } else if (href.startsWith(home)) {
       a.setAttribute('href', '../' + href.slice(home.length))
+    } else if (workflows.has(href)) {
+      a.setAttribute('href', base + workflows.get(href))
+      a.setAttribute('download', '')
     } else if (notices.has(href)) {
       a.setAttribute('href', base + 'assets/notices/' + notices.get(href))
     } else if (href.startsWith('docs/media/')) {
@@ -213,4 +278,4 @@ ${urls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}
 </urlset>
 `
 writeFileSync(resolve(site, 'sitemap.xml'), sitemap)
-console.log(`Generated ${urls.length} pages, sitemap.xml and ${media.size} assets.`)
+console.log(`Generated ${urls.length} pages, sitemap.xml, ${media.size} media assets and ${workflows.size} n8n templates.`)

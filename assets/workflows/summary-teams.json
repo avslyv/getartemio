@@ -1,0 +1,199 @@
+{
+  "name": "Artёmio · summary.created → Microsoft Teams",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-summary-teams",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "17c558a0-2302-45a8-a7ce-006fcc11fd07",
+      "name": "Artёmio · summary.created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "545f541c-1ba1-44f5-8d62-587e217bbe43"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8f89935e-44b6-40ff-8e63-fdb28dd480bf",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'summary.created' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f223eb11-b255-4a9c-b301-636390bc90e1",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a66eb7c9-ce41-4908-abe0-74fa85b17dd4",
+              "name": "parts",
+              "type": "array",
+              "value": "={{ $json.body.data.text.match(/[\\s\\S]{1,8000}/gu) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dfa87066-fe5f-46e5-8a6c-2da251dd4a52",
+      "name": "Prepare plain text messages",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "parts",
+        "options": {
+          "destinationFieldName": "part"
+        }
+      },
+      "id": "5821d3da-18d6-4682-8c07-bc1f3f032b22",
+      "name": "One item per message",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "microsoftTeamsOAuth2Api",
+        "resource": "channelMessage",
+        "operation": "create",
+        "teamId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "REPLACE_TEAM_ID"
+        },
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "REPLACE_CHANNEL_ID"
+        },
+        "contentType": "text",
+        "message": "={{ $json.part }}",
+        "options": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "0ec0537d-4ec3-4640-9ea8-838c3b55cd44",
+      "name": "Post the summary to a channel",
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 230,
+        "color": 5,
+        "content": "## Artёmio → Microsoft Teams · summary.created\nConnect a Microsoft Teams user through OAuth2. Choose a team and channel where this user can post. Check the channel membership. Long summaries are split into plain text messages.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "419fdc92-2032-4f19-932e-08891846d1f7",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -292
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · summary.created": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Prepare plain text messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare plain text messages": {
+      "main": [
+        [
+          {
+            "node": "One item per message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per message": {
+      "main": [
+        [
+          {
+            "node": "Post the summary to a channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

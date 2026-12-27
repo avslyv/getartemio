@@ -1,0 +1,188 @@
+{
+  "name": "Artёmio · action_items.created → Trello",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-tasks-trello",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "6e485b05-2800-4b59-afc4-10923fa3dfe6",
+      "name": "Artёmio · action_items.created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "7b0a110b-37d8-4f68-9e5f-0cdbdf867d9a"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "26684762-3548-4aac-ae30-8c1584e08008",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'action_items.created' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e5965845-bab3-4bdd-bfd0-e2639aba3cf6",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3486f47c-6c2f-4fbc-ba27-a80765bd06a6",
+              "name": "parts",
+              "type": "array",
+              "value": "={{ $json.body.data.text.match(/[\\s\\S]{1,8000}/gu).map((text, i, all) => ({ text, title: 'Meeting tasks · ' + $json.body.at + (all.length > 1 ? ' (' + (i + 1) + '/' + all.length + ')' : '') })) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e6037849-aaf2-4b75-b105-10f6094638f9",
+      "name": "Prepare card descriptions",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "parts",
+        "options": {
+          "destinationFieldName": "part"
+        }
+      },
+      "id": "52fcd106-a5a3-448d-ba29-94f2a6124d5d",
+      "name": "One item per card",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "apiKey",
+        "resource": "card",
+        "operation": "create",
+        "listId": "REPLACE_LIST_ID",
+        "name": "={{ $json.part.title }}",
+        "description": "={{ $json.part.text }}",
+        "additionalFields": {}
+      },
+      "id": "094b8dca-698a-4132-9ed9-927a0985ef52",
+      "name": "Create a Trello card",
+      "type": "n8n-nodes-base.trello",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 230,
+        "color": 5,
+        "content": "## Artёmio → Trello · action_items.created\nConnect Trello and enter the destination list ID. Each approved list becomes a card. Long lists are split into numbered cards so the entire text fits.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "bf7802af-a0fb-4110-9979-525356232031",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -292
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · action_items.created": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Prepare card descriptions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare card descriptions": {
+      "main": [
+        [
+          {
+            "node": "One item per card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per card": {
+      "main": [
+        [
+          {
+            "node": "Create a Trello card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

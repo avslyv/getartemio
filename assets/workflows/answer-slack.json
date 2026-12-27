@@ -1,0 +1,255 @@
+{
+  "name": "Artёmio · answer.shared → Slack",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "artemio-answer-slack",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "noResponseBody": true
+        }
+      },
+      "id": "6eb7d271-5ab0-46a2-befa-f4d024599a13",
+      "name": "Artёmio · answer.shared",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "17d1283d-5330-427e-b190-c79b90abb69f"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e3e44c77-878a-4c4b-83fd-4f4bd19d9d14",
+              "leftValue": "={{ $json.body?.version === 1 && $json.body.test === false && $json.body.event === 'answer.shared' && typeof $json.body.data?.text === 'string' && $json.body.data.text.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "40419273-e5dc-4f7a-8da3-b3a9107aeedc",
+      "name": "Skip tests and unrelated events",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1474a71c-2bb6-4b94-8283-4f631a8ee1d7",
+              "name": "parts",
+              "type": "array",
+              "value": "={{ $json.body.data.text.match(/[\\s\\S]{1,2000}/gu) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0abb3749-9964-4c79-9d50-bed532e929cf",
+      "name": "Prepare plain text messages",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "parts",
+        "options": {
+          "destinationFieldName": "part"
+        }
+      },
+      "id": "6eec3295-7205-4aac-a51b-c9640bf3ea6f",
+      "name": "One item per message",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_CHANNEL_ID"
+        },
+        "messageType": "text",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "link_names": false,
+          "mrkdwn": false,
+          "unfurl_links": false,
+          "unfurl_media": false
+        },
+        "text": "={{ $json.part }}"
+      },
+      "id": "9d7077ed-5814-413b-8478-8158cd5d31e4",
+      "name": "Send approved answer",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.6,
+      "position": [
+        1000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "path": "artemio-slack",
+        "authentication": "bearerAuth"
+      },
+      "id": "ad4a9cad-c533-472a-a1b6-a9ab89711ea2",
+      "name": "MCP Server Trigger",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "361616cb-af81-490d-908c-67e94a818153"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_CHANNEL_ID"
+        },
+        "messageType": "text",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "link_names": false,
+          "mrkdwn": false,
+          "unfurl_links": false,
+          "unfurl_media": false
+        },
+        "text": "={{ $fromAI('text', 'Plain text to post to the configured Slack channel', 'string') }}"
+      },
+      "id": "8985eedb-61f3-44f9-9ec4-61e9c11c7a55",
+      "name": "post_to_slack",
+      "type": "n8n-nodes-base.slackTool",
+      "typeVersion": 2.6,
+      "position": [
+        260,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "width": 860,
+        "height": 230,
+        "color": 5,
+        "content": "## Artёmio → Slack · answer.shared\nConnect Slack and set the target channel ID on both Slack nodes. Invite the bot to that channel. For MCP, set Bearer Auth on MCP Server Trigger and copy its Production URL to Artёmio. The tool posts the approved text to that channel.\n\nIn the Webhook node, add **Header Auth** with name `Authorization` and value `Bearer YOUR_TOKEN`. Publish and copy the Production URL to Artёmio. Enter only the token in Artёmio. Test events stop at the filter."
+      },
+      "id": "97c8cd59-1af7-4c1d-8cf8-661c723ac580",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -292
+      ]
+    }
+  ],
+  "connections": {
+    "Artёmio · answer.shared": {
+      "main": [
+        [
+          {
+            "node": "Skip tests and unrelated events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip tests and unrelated events": {
+      "main": [
+        [
+          {
+            "node": "Prepare plain text messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare plain text messages": {
+      "main": [
+        [
+          {
+            "node": "One item per message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per message": {
+      "main": [
+        [
+          {
+            "node": "Send approved answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "post_to_slack": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}
