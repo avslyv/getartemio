@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { runInNewContext } from 'node:vm'
 import { DOMParser, parseHTML } from 'linkedom'
 
 const root = new URL('../', import.meta.url)
@@ -20,6 +21,26 @@ test('sitemap lists each published page exactly once', () => {
   assert.equal(sitemap.documentElement.getAttribute('xmlns'), 'http://www.sitemaps.org/schemas/sitemap/0.9')
   const urls = Array.from(sitemap.querySelectorAll('urlset > url > loc'), loc => loc.textContent)
   assert.deepEqual(urls.sort(), paths.map(path => publicRoot + path).sort())
+})
+
+test('the interview switches from the custom play button to native controls on first click', () => {
+  const home = pages.get(new URL('index.html', root).href)
+  const {document, window} = parseHTML(home.querySelector('.header').outerHTML + home.querySelector('#interviews').outerHTML)
+  const video = document.querySelector('#interview-video')
+  const play = document.querySelector('.interview-play')
+  assert.ok(play.hidden && video.hasAttribute('controls'))
+
+  // Linkedom treats video as a generic element.
+  video.controls = video.hasAttribute('controls')
+  video.play = async () => {}
+  runInNewContext(readFileSync(new URL('site.js', root), 'utf8'), {
+    document, window, location: new URL(publicRoot), matchMedia: () => ({matches: true}), innerHeight: 800
+  })
+  assert.equal(video.controls, false)
+  assert.equal(play.hidden, false)
+  play.click()
+  assert.equal(play.hidden, true)
+  assert.equal(video.controls, true)
 })
 
 for (const [url, document] of pages) {

@@ -253,21 +253,22 @@ for (const media of $$('video[loop], img[data-gif]')) {
 }
 
 function setupInterview(player) {
+  const play = $('.interview-play')
+  // Safari draws its own play button over the poster when controls are enabled.
+  player.controls = false
+  play.hidden = false
+  play.addEventListener('click', start)
+
   function start() {
+    player.controls = true
+    if (document.activeElement === play) player.focus({preventScroll: true})
+    play.hidden = true
     player.play().catch(() => { /* Keep native controls available if playback is blocked. */ })
     const bounds = player.getBoundingClientRect()
     if (bounds.top < header.offsetHeight || bounds.bottom > innerHeight) {
       player.scrollIntoView({block: 'center', behavior: reduced.matches ? 'instant' : 'smooth'})
     }
   }
-
-  const play = $('.interview-play')
-  play.hidden = false
-  play.addEventListener('click', start)
-  player.addEventListener('playing', () => {
-    if (document.activeElement === play) player.focus({preventScroll: true})
-    play.hidden = true
-  }, {once: true})
 
   const chapters = $$('[data-chapter]')
   if (!chapters.length) return
